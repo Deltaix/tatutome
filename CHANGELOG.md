@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `TextMeshPro` and `YarnSpinner` assets
+- `BootScene` (replacing SampleScene)
+- Game Controller (main loop)
+- Bedroom scene (temporary lobby)
+- Bedroom Controller with change of days
+- New bedroom scene to editor build settings
+- New folders for assets
 - First commit: Project and repo created!
 
 ### Changed
