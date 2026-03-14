@@ -9,8 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Outline and text for the 'Next day' button
 - `TextMeshPro` and `YarnSpinner` assets
-- `BootScene` (replacing SampleScene)
+- `BootScene` (replacing `SampleScene`)
 - Game Controller (main loop)
 - Bedroom scene (temporary lobby)
 - Bedroom Controller with change of days
@@ -21,7 +22,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 ### Removed
-
-- Roadmap `TODO.sh`
 
 ### Fixed
