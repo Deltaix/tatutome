@@ -1,18 +1,11 @@
-using TMPro;
 using UnityEngine;
 
 public class BedroomController : MonoBehaviour
 {
-    [SerializeField] private TMP_Text dayText;
 
     private void Start()
     {
-        UpdateDayText();
-    }
-
-    private void UpdateDayText()
-    {
-        dayText.text = "Day " + GameManager.Instance.currentDay;
+        UIManager.Instance.LoadSceneUI("BedroomScene");
     }
 
     public void OnBedClick()

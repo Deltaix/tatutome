@@ -5,12 +5,12 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    public int currentDay;
+    private int currentDay;
 
     private void Awake()
     {
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        DontDestroyOnLoad(this);
     }
 
     public void Start()
@@ -19,9 +19,21 @@ public class GameManager : MonoBehaviour
         StartDay();
     }
 
+    public int GetCurrentDay()
+    {
+        return currentDay;
+    }
+
     public void StartDay()
     {
-        SceneManager.LoadScene("BedroomScene");
+        if (SceneManager.GetActiveScene().name != "BedroomScene")
+        {
+            SceneManager.LoadScene("BedroomScene");
+        }
+        else
+        {
+            UIManager.Instance.UpdateDayCounter();
+        }
     }
 
     public void EndDay()
