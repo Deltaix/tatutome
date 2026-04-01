@@ -10,6 +10,6 @@ public class BedroomController : MonoBehaviour
 
     public void OnBedClick()
     {
-        GameManager.Instance.EndDay();
+        DialogueManager.Instance.StartNode("LaptopDialogue");
     }
 }

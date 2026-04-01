@@ -58,7 +58,6 @@ public class UIManager : MonoBehaviour
         if (bedroomController != null)
         {
             nextDayButton.onClick.AddListener(bedroomController.OnBedClick);
-            Debug.Log("DONE!!");
         }
         else
         {
