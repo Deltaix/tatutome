@@ -32,6 +32,7 @@ public class UIManager : MonoBehaviour
         }
 
         currentUI = Instantiate(uiPrefab, canvas.transform);
+        currentUI.transform.SetAsFirstSibling();
         
         switch (sceneName)
         {
