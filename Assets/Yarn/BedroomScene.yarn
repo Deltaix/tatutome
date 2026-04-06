@@ -1,10 +1,10 @@
 ﻿title: BedDialogue
 ---
 Protag: I should go to sleep...
-    -> End the day
+-> End the day
     Protag: Tomorrow will be a new day.
-    <<endDay>>
-    -> Cancel
+    <<end_day>>
+-> Cancel
     Protag: Still got lots to do.
 ===
 

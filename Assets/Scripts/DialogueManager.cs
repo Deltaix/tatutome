@@ -24,8 +24,8 @@ public class DialogueManager : MonoBehaviour
         await dialogueRunner.StartDialogue(nodeName);
     }
 
-    [YarnCommand("endDay")]
-    public void EndDay()
+    [YarnCommand("end_day")]
+    public static void EndDay()
     {
         GameManager.Instance.EndDay();
     }
