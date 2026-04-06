@@ -12,4 +12,24 @@ public class BedroomController : MonoBehaviour
     {
         DialogueManager.Instance.StartNode("BedDialogue");
     }
+
+    public void OnLaptopClick()
+    {
+        DialogueManager.Instance.StartNode("LaptopDialogue");
+    }
+
+    public void OnWindowClick()
+    {
+        DialogueManager.Instance.StartNode("WindowDialogue");
+    }
+
+    public void OnShelfClick()
+    {
+        DialogueManager.Instance.StartNode("ShelfDialogue");
+    }
+
+    public void OnSofaClick()
+    {
+        DialogueManager.Instance.StartNode("SofaDialogue");
+    }
 }

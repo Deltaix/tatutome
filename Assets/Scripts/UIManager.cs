@@ -51,14 +51,24 @@ public class UIManager : MonoBehaviour
     private void HookBedroomButtons()
     {
         Button nextDayButton = GameObject.Find("NextDayButton")?.GetComponent<Button>();
-        if (nextDayButton == null)
+        Button laptopButton = GameObject.Find("LaptopButton")?.GetComponent<Button>();
+        Button windowButton = GameObject.Find("WindowButton")?.GetComponent<Button>();
+        Button shelfButton = GameObject.Find("ShelfButton")?.GetComponent<Button>();
+        Button sofaButton = GameObject.Find("SofaButton")?.GetComponent<Button>();
+
+        if (nextDayButton == null || laptopButton == null || windowButton == null || shelfButton == null || sofaButton == null)
         {
-            Debug.LogError("NextDayButton not found");
+            Debug.LogError("Some button not found");
         }
+
         BedroomController bedroomController = GameObject.Find("BedroomController")?.GetComponent<BedroomController>();
         if (bedroomController != null)
         {
             nextDayButton.onClick.AddListener(bedroomController.OnBedClick);
+            laptopButton.onClick.AddListener(bedroomController.OnLaptopClick);
+            windowButton.onClick.AddListener(bedroomController.OnWindowClick);
+            shelfButton.onClick.AddListener(bedroomController.OnShelfClick);
+            sofaButton.onClick.AddListener(bedroomController.OnSofaClick);
         }
         else
         {
