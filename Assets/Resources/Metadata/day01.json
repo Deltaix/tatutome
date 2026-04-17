@@ -1,0 +1,57 @@
+{
+  "weather": "CLOUDY",
+  "specialEvents": [],
+  "notifications": ["NEW_PLACE_UNLOCKED"],
+  "periods": [
+    {
+      "time": "day",
+      "locations": [
+        {
+          "name": "COFFEE_SHOP",
+          "actions": ["BUY", "WORK"],
+          "characters": [
+            {
+              "name": "SIGILISM",
+              "dialogueNode": null
+            },
+            {
+              "name": "REALISM",
+              "dialogueNode": null
+            },
+            {
+              "name": "COFFEE_NPC_1",
+              "dialogueNode": "COFFEE_NPC_START"
+            }
+          ]
+        },
+        {
+          "name": "CLOTHES_SHOP",
+          "actions": ["BUY"],
+          "characters": [
+            {
+              "name": "CLOTHES_SELLER",
+              "dialogueNode": "CLOTHES_SELLER_START"
+            }
+          ],
+          "stock": ["SHIRT_01, PANTS_01, PANTS_02"]
+        }
+      ]
+    },
+    {
+      "time": "night",
+      "locations": [
+        {
+          "name": "CLOTHES_SHOP",
+          "actions": ["BUY"],
+          "characters": [
+            {
+              "name": "CLOTHES_SELLER",
+              "dialogueNode": "CLOTHES_SELLER_START"
+            }
+          ],
+          "stock": ["SHIRT_01, PANTS_01, PANTS_02"]
+        }
+      ]
+    }
+  ]
+}
