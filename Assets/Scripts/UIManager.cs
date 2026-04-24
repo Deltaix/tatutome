@@ -112,6 +112,6 @@ public class UIManager : MonoBehaviour
 
     private void OnMapsClick()
     {
-        Debug.Log("Map clicked");
+        GameObject.Find("Map").GetComponent<Image>().enabled = true;
     }
 }
