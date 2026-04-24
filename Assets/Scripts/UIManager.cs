@@ -40,6 +40,25 @@ public class UIManager : MonoBehaviour
                 LoadBedroomSceneUI();
                 break;
         }        
+
+        LoadPhoneUI();
+    }
+
+    private void LoadPhoneUI()
+    {
+        GameObject phoneUIPrefab = Resources.Load<GameObject>("UI/PhoneUIPrefab");
+        if (phoneUIPrefab == null)
+        {
+            Debug.LogError("Phone button prefab not found");
+            return;
+        }
+        currentUI = Instantiate(phoneUIPrefab);
+        currentUI.transform.SetParent(canvas.transform, false);
+
+        Button phoneButton = GameObject.Find("PhoneButton")?.GetComponent<Button>();
+        phoneButton.onClick.AddListener(OnPhoneClick);
+        Button mapsButton = GameObject.Find("MapsButton")?.GetComponent<Button>();
+        mapsButton.onClick.AddListener(OnMapsClick);
     }
 
     private void LoadBedroomSceneUI()
@@ -83,5 +102,16 @@ public class UIManager : MonoBehaviour
         {
             tmpTextComponent.text = "Day " + GameManager.Instance.GetCurrentDay();
         }
+    }
+
+    private void OnPhoneClick()
+    {
+        GameObject phone = GameObject.Find("Phone");
+        phone.GetComponent<OpenCloseWindow>().ToggleOpenClose();
+    }
+
+    private void OnMapsClick()
+    {
+        Debug.Log("Map clicked");
     }
 }
