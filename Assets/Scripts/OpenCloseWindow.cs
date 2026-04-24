@@ -52,8 +52,7 @@ public class OpenCloseWindow : MonoBehaviour
 
     private void Start()
     {
-        windowRectTransform.anchoredPosition = new Vector2(windowRectTransform.anchoredPosition.x, windowRectTransform.anchoredPosition.y);
-        _initialPosition = windowRectTransform.anchoredPosition;
+        _initialPosition = window.transform.position;
         InitializeOffsetPositions();
     }
 
@@ -99,7 +98,7 @@ public class OpenCloseWindow : MonoBehaviour
             window.gameObject.SetActive(true);
 
         Debug.Log("animating");
-        _currentPosition = windowRectTransform.anchoredPosition;
+        _currentPosition = window.transform.position;
 
         float elapsedTime = 0;
 
@@ -114,7 +113,7 @@ public class OpenCloseWindow : MonoBehaviour
             float evaluationAtTime = easingCurve.Evaluate(elapsedTime / animationDuration);
             Debug.Log("evaluationAtTime: " + evaluationAtTime);
 
-            windowRectTransform.anchoredPosition = Vector2.Lerp(_currentPosition, targetPosition, evaluationAtTime);
+            window.transform.position = Vector2.Lerp(_currentPosition, targetPosition, evaluationAtTime);
 
             windowCanvasGroup.alpha = open
                 ? Mathf.Lerp(0f, 1f, evaluationAtTime)
@@ -124,7 +123,7 @@ public class OpenCloseWindow : MonoBehaviour
             yield return null;
         }
 
-        windowRectTransform.anchoredPosition = targetPosition;
+        window.transform.position = targetPosition;
 
         windowCanvasGroup.alpha = open ? 1 : 0;
         windowCanvasGroup.interactable = open;
@@ -133,7 +132,7 @@ public class OpenCloseWindow : MonoBehaviour
         if (!open)
         {
             window.gameObject.SetActive(false);
-            windowRectTransform.anchoredPosition = _initialPosition;
+            window.transform.position = _initialPosition;
         }
     }
 }
