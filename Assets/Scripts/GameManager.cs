@@ -17,7 +17,6 @@ public class GameManager : MonoBehaviour
     public void Start()
     {
         currentDay = 1;
-        LoadDayData();
         StartDay();
     }
 
@@ -36,6 +35,8 @@ public class GameManager : MonoBehaviour
         {
             UIManager.Instance.UpdateDayCounter();
         }
+
+        LoadDayData();
     }
 
     private void LoadDayData()
@@ -47,23 +48,38 @@ public class GameManager : MonoBehaviour
         Debug.Log("weather: " + currentDayData.weather);
         Debug.Log("special events: " + currentDayData.specialEvents);
         Debug.Log("notifications: " + currentDayData.notifications);
-        Debug.Log("period[0] -> time: " + currentDayData.periods[0].time);
-        Debug.Log("period[0] -> availableLocations: " + currentDayData.periods[0].availableLocations);
-
-        Dictionary<string, Location> locations = new Dictionary<string, Location>();
-
-        foreach (string locationName in currentDayData.locationsNames) {
-            TextAsset locationDataJson = Resources.Load<TextAsset>("Metadata/" + locationName);
-            Location loadedLocation = JsonUtility.FromJson<Location>(locationDataJson.text);
-            locations.Add(locationName, loadedLocation);
+        if (currentDayData.periods.Length > 0) {
+            Debug.Log("period[0] -> time: " + currentDayData.periods[0].time);
+            Debug.Log("period[0] -> availableLocations: " + currentDayData.periods[0].availableLocations);
         }
 
-        Debug.Log("locationsNames[0] " + currentDayData.locationsNames[0]);
-        Debug.Log("location name: " + locations[currentDayData.locationsNames[0]].name);
-        Debug.Log("location actions[0]: " + locations[currentDayData.locationsNames[0]].actions[0]);
-        Debug.Log("location character[0] name: " + locations[currentDayData.locationsNames[0]].characters[0].name);
-        Debug.Log("location stock[0]: " + locations[currentDayData.locationsNames[0]].stock[0]);
-        Debug.Log("location interactions[0]: " + locations[currentDayData.locationsNames[0]].interactions[0]);
+        Dictionary<string, Location> locations = new Dictionary<string, Location>();
+        HashSet<string> locationNames = new HashSet<string>();
+        string locationNameTest = "";
+
+        foreach (Period period in currentDayData.periods) {
+            foreach (AvailableLocations location in period.availableLocations)
+            {
+                string locationName = location.locationName;
+                if (!locationNames.Contains(locationName)) {
+                    locationNames.Add(locationName);
+
+                    TextAsset locationDataJson = Resources.Load<TextAsset>("Metadata/" + locationName);
+                    Location loadedLocation = JsonUtility.FromJson<Location>(locationDataJson.text);
+                    locations.Add(locationName, loadedLocation);
+                }
+                locationNameTest = locationName;
+            }
+        }
+
+        if (locationNameTest != "") {
+            Debug.Log("location name: " + locations[locationNameTest].name);
+            Debug.Log("location actions: " + locations[locationNameTest].actions[0]);
+            if (locations[locationNameTest].characters.Length > 0)
+                Debug.Log("location character name: " + locations[locationNameTest].characters[0]?.name);
+            Debug.Log("location stock: " + locations[locationNameTest].stock[0]);
+            Debug.Log("location interactions: " + locations[locationNameTest].interactions[0]);
+        }
     }
 
     public void EndDay()
@@ -78,7 +94,6 @@ public class GameManager : MonoBehaviour
         public string weather;
         public string[] specialEvents;
         public string[] notifications;
-        public string[] locationsNames;
         public Period[] periods;
     }
 
@@ -86,7 +101,14 @@ public class GameManager : MonoBehaviour
     public class Period
     {
         public string time;
-        public string[] availableLocations;
+        public AvailableLocations[] availableLocations;
+    }
+
+    [System.Serializable]
+    public class AvailableLocations
+    {
+        public string locationName;
+        public string[] extraCharacters;
     }
 
     [System.Serializable]
