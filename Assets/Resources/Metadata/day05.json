@@ -1,0 +1,29 @@
+{
+  "weather": "SUNNY",
+  "specialEvents": [],
+  "notifications": ["CLOTHES_SHOP_NOTIFICATION"],
+  "periods": [
+    {
+      "time": "day",
+      "availableLocations": [
+        {
+          "locationName": "",
+          "characters": ["SIGILISM"]
+        }
+      ]
+    },
+    {
+      "time": "night",
+      "availableLocations": [
+        {
+          "locationName": "PARK",
+          "characters": []
+        },
+        {
+          "locationName": "CONCERT_HALL",
+          "characters": []
+        }
+      ]
+    }
+  ]
+}

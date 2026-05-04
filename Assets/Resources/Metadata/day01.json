@@ -1,16 +1,6 @@
 {
-  "weather": "CLOUDY",
-  "specialEvents": [],
-  "notifications": ["NEW_PLACE_UNLOCKED"],
-  "locationsNames": ["COFFEE_SHOP", "CLOTHES_SHOP"],
-  "periods": [
-    {
-      "time": "day",
-      "availableLocations": ["COFFEE_SHOP", "CLOTHES_SHOP"]
-    },
-    {
-      "time": "night",
-      "availableLocations": ["CLOTHES_SHOP"]
-    }
-  ]
+  "weather": "SUNNY",
+  "specialEvents": ["INTRO"],
+  "notifications": [],
+  "periods": []
 }

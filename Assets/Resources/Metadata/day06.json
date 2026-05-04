@@ -1,0 +1,37 @@
+{
+  "weather": "SUNNY",
+  "specialEvents": [],
+  "notifications": ["GYM_NOTIFICATION"],
+  "periods": [
+    {
+      "time": "day",
+      "availableLocations": [
+        {
+          "locationName": "COFFEE_SHOP",
+          "characters": []
+        },
+        {
+          "locationName": "PARK",
+          "characters": []
+        },
+        {
+          "locationName": "GYM",
+          "characters": ["BLACKOUT"]
+        }
+      ]
+    },
+    {
+      "time": "night",
+      "availableLocations": [
+        {
+          "locationName": "PARK",
+          "characters": []
+        },
+        {
+          "locationName": "CONCERT_HALL",
+          "characters": []
+        }
+      ]
+    }
+  ]
+}

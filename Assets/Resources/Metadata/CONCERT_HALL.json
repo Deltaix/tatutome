@@ -1,0 +1,7 @@
+{
+  "name": "CONCERT_HALL",
+  "actions": [],
+  "characters": [],
+  "stock": [],
+  "interactions": ["STAGE", "BAR"]
+}

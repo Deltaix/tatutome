@@ -7,6 +7,6 @@
       "dialogueNode": "CLOTHES_SELLER_START"
     }
   ],
-  "stock": ["SHIRT_01, PANTS_01, PANTS_02"],
+  "stock": ["SHIRT_01", "PANTS_01", "PANTS_02"],
   "interactions": ["DOOR", "COUNTER", "STAIRS"]
 }
