@@ -8,15 +8,15 @@
       "availableLocations": [
         {
           "locationName": "COFFEE_SHOP",
-          "characters": []
+          "extraCharacters": []
         },
         {
           "locationName": "PARK",
-          "characters": []
+          "extraCharacters": []
         },
         {
           "locationName": "GYM",
-          "characters": []
+          "extraCharacters": []
         }
       ]
     },
@@ -25,7 +25,7 @@
       "availableLocations": [
         {
           "locationName": "CONCERT_HALL",
-          "characters": []
+          "extraCharacters": []
         }
       ]
     }

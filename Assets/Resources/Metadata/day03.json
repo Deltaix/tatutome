@@ -8,11 +8,11 @@
       "availableLocations": [
         {
           "locationName": "COFFEE_SHOP",
-          "characters": []
+          "extraCharacters": []
         },
         {
           "locationName": "PARK",
-          "characters": ["REALISM"]
+          "extraCharacters": ["REALISM"]
         }
       ]
     },
@@ -21,7 +21,7 @@
       "availableLocations": [
         {
           "locationName": "PARK",
-          "characters": []
+          "extraCharacters": []
         }
       ]
     }

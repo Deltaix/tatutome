@@ -8,7 +8,7 @@
       "availableLocations": [
         {
           "locationName": "COFFEE_SHOP",
-          "characters": ["PATCHWORK"]
+          "extraCharacters": ["PATCHWORK"]
         }
       ]
     },

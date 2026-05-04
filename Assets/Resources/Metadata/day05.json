@@ -8,7 +8,7 @@
       "availableLocations": [
         {
           "locationName": "",
-          "characters": ["SIGILISM"]
+          "extraCharacters": ["SIGILISM"]
         }
       ]
     },
@@ -17,11 +17,11 @@
       "availableLocations": [
         {
           "locationName": "PARK",
-          "characters": []
+          "extraCharacters": []
         },
         {
           "locationName": "CONCERT_HALL",
-          "characters": []
+          "extraCharacters": []
         }
       ]
     }
