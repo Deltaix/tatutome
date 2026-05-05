@@ -1,12 +1,13 @@
-using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
 using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
     [SerializeField]
     private Canvas canvas;
+
     [SerializeField]
     private Animator transition;
     private GameObject currentUI;
@@ -36,13 +37,13 @@ public class UIManager : MonoBehaviour
 
         currentUI = Instantiate(uiPrefab, canvas.transform);
         currentUI.transform.SetAsFirstSibling();
-        
+
         switch (sceneName)
         {
             case "BedroomScene":
                 LoadBedroomSceneUI();
                 break;
-        }        
+        }
 
         LoadPhoneUI();
     }
@@ -78,12 +79,20 @@ public class UIManager : MonoBehaviour
         Button shelfButton = GameObject.Find("ShelfButton")?.GetComponent<Button>();
         Button sofaButton = GameObject.Find("SofaButton")?.GetComponent<Button>();
 
-        if (nextDayButton == null || laptopButton == null || windowButton == null || shelfButton == null || sofaButton == null)
+        if (
+            nextDayButton == null
+            || laptopButton == null
+            || windowButton == null
+            || shelfButton == null
+            || sofaButton == null
+        )
         {
             Debug.LogError("Some button not found");
         }
 
-        BedroomController bedroomController = GameObject.Find("BedroomController")?.GetComponent<BedroomController>();
+        BedroomController bedroomController = GameObject
+            .Find("BedroomController")
+            ?.GetComponent<BedroomController>();
         if (bedroomController != null)
         {
             nextDayButton.onClick.AddListener(bedroomController.OnBedClick);
@@ -97,11 +106,14 @@ public class UIManager : MonoBehaviour
             Debug.LogError("BedroomController not found");
         }
     }
-    
+
     public void UpdateDayCounter()
     {
         GameObject dayCounterObject = GameObject.Find("DayCounter");
-        if (dayCounterObject != null && dayCounterObject.TryGetComponent<TMP_Text>(out TMP_Text tmpTextComponent))
+        if (
+            dayCounterObject != null
+            && dayCounterObject.TryGetComponent<TMP_Text>(out TMP_Text tmpTextComponent)
+        )
         {
             tmpTextComponent.text = "Day " + GameManager.Instance.GetCurrentDay();
         }

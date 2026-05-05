@@ -1,13 +1,15 @@
-using UnityEngine;
 using System;
 using System.Collections;
+using UnityEngine;
 
 public class OpenCloseWindow : MonoBehaviour
 {
     [SerializeField]
     private GameObject window;
+
     [SerializeField]
     private RectTransform windowRectTransform;
+
     [SerializeField]
     private CanvasGroup windowCanvasGroup;
 
@@ -16,12 +18,11 @@ public class OpenCloseWindow : MonoBehaviour
         Top,
         Bottom,
         Left,
-        Right
+        Right,
     }
 
     private AnimateToDirection openDirection = AnimateToDirection.Top;
     private AnimateToDirection closeDirection = AnimateToDirection.Bottom;
-
 
     private Vector2 distanceToAnimate = new Vector2(100, 100);
     private AnimationCurve easingCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
@@ -113,7 +114,11 @@ public class OpenCloseWindow : MonoBehaviour
             float evaluationAtTime = easingCurve.Evaluate(elapsedTime / animationDuration);
             Debug.Log("evaluationAtTime: " + evaluationAtTime);
 
-            window.transform.position = Vector2.Lerp(_currentPosition, targetPosition, evaluationAtTime);
+            window.transform.position = Vector2.Lerp(
+                _currentPosition,
+                targetPosition,
+                evaluationAtTime
+            );
 
             windowCanvasGroup.alpha = open
                 ? Mathf.Lerp(0f, 1f, evaluationAtTime)

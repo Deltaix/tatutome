@@ -1,7 +1,7 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Collections.Generic;
-using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
@@ -49,23 +49,30 @@ public class GameManager : MonoBehaviour
         Debug.Log("weather: " + currentDayData.weather);
         Debug.Log("special events: " + currentDayData.specialEvents);
         Debug.Log("notifications: " + currentDayData.notifications);
-        if (currentDayData.periods.Length > 0) {
+        if (currentDayData.periods.Length > 0)
+        {
             Debug.Log("period[0] -> time: " + currentDayData.periods[0].time);
-            Debug.Log("period[0] -> availableLocations: " + currentDayData.periods[0].availableLocations);
+            Debug.Log(
+                "period[0] -> availableLocations: " + currentDayData.periods[0].availableLocations
+            );
         }
 
         Dictionary<string, Location> locations = new Dictionary<string, Location>();
         HashSet<string> locationNames = new HashSet<string>();
         string locationNameTest = "";
 
-        foreach (Period period in currentDayData.periods) {
+        foreach (Period period in currentDayData.periods)
+        {
             foreach (AvailableLocations location in period.availableLocations)
             {
                 string locationName = location.locationName;
-                if (!locationNames.Contains(locationName)) {
+                if (!locationNames.Contains(locationName))
+                {
                     locationNames.Add(locationName);
 
-                    TextAsset locationDataJson = Resources.Load<TextAsset>("Metadata/" + locationName);
+                    TextAsset locationDataJson = Resources.Load<TextAsset>(
+                        "Metadata/" + locationName
+                    );
                     Location loadedLocation = JsonUtility.FromJson<Location>(locationDataJson.text);
                     locations.Add(locationName, loadedLocation);
                 }
@@ -73,11 +80,14 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        if (locationNameTest != "") {
+        if (locationNameTest != "")
+        {
             Debug.Log("location name: " + locations[locationNameTest].name);
             Debug.Log("location actions: " + locations[locationNameTest].actions[0]);
             if (locations[locationNameTest].characters.Length > 0)
-                Debug.Log("location character name: " + locations[locationNameTest].characters[0]?.name);
+                Debug.Log(
+                    "location character name: " + locations[locationNameTest].characters[0]?.name
+                );
             Debug.Log("location stock: " + locations[locationNameTest].stock[0]);
             Debug.Log("location interactions: " + locations[locationNameTest].interactions[0]);
         }
