@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
@@ -82,10 +83,18 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private IEnumerator LoadScene(string sceneName)
+    {
+        yield return StartCoroutine(UIManager.Instance.PlayTransition(true));
+        SceneManager.LoadScene(sceneName);
+        StartDay();
+        yield return StartCoroutine(UIManager.Instance.PlayTransition(false));
+    }
+
     public void EndDay()
     {
         currentDay++;
-        StartDay();
+        StartCoroutine(LoadScene("ParkScene"));
     }
 
     [System.Serializable]

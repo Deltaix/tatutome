@@ -1,11 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 using TMPro;
 
 public class UIManager : MonoBehaviour
 {
     [SerializeField]
     private Canvas canvas;
+    [SerializeField]
+    private Animator transition;
     private GameObject currentUI;
     public static UIManager Instance;
 
@@ -102,6 +105,16 @@ public class UIManager : MonoBehaviour
         {
             tmpTextComponent.text = "Day " + GameManager.Instance.GetCurrentDay();
         }
+    }
+
+    public IEnumerator PlayTransition(bool fadeIn)
+    {
+        if (fadeIn)
+            transition.SetTrigger("Start");
+        else
+            transition.SetTrigger("End");
+
+        yield return new WaitForSeconds(1.5f);
     }
 
     private void OnPhoneClick()
