@@ -31,4 +31,9 @@ public class BedroomController : MonoBehaviour
     {
         DialogueManager.Instance.StartNode("SofaDialogue");
     }
+
+    public void OnMinigameClick()
+    {
+        GameManager.Instance.LoadMinigame();
+    }
 }

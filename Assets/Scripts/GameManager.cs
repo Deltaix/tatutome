@@ -93,18 +93,24 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private IEnumerator LoadScene(string sceneName)
+    public void LoadMinigame()
     {
-        yield return StartCoroutine(UIManager.Instance.PlayTransition(true));
+        StartCoroutine(LoadScene("MinigameScene"));
+    }
+
+    private async Awaitable LoadScene(string sceneName)
+    {
+        await UIManager.Instance.PlayTransition(true);
         SceneManager.LoadScene(sceneName);
-        StartDay();
-        yield return StartCoroutine(UIManager.Instance.PlayTransition(false));
+        UIManager.Instance.LoadSceneUI(sceneName);
+        await UIManager.Instance.PlayTransition(false);
     }
 
     public void EndDay()
     {
         currentDay++;
         StartCoroutine(LoadScene("ParkScene"));
+        StartDay();
     }
 
     [System.Serializable]

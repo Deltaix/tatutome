@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,6 +29,8 @@ public class UIManager : MonoBehaviour
             return;
         }
 
+        ClearOldSceneUI();
+
         GameObject uiPrefab = Resources.Load<GameObject>($"UI/{sceneName}UIPrefab");
 
         if (uiPrefab == null)
@@ -42,10 +46,12 @@ public class UIManager : MonoBehaviour
         {
             case "BedroomScene":
                 LoadBedroomSceneUI();
+                LoadPhoneUI();
+                break;
+            case "MinigameScene":
+                LoadMinigameSceneUI();
                 break;
         }
-
-        LoadPhoneUI();
     }
 
     private void LoadPhoneUI()
@@ -71,6 +77,11 @@ public class UIManager : MonoBehaviour
         UpdateDayCounter();
     }
 
+    private void LoadMinigameSceneUI()
+    {
+        HookMinigameButtons();
+    }
+
     private void HookBedroomButtons()
     {
         Button nextDayButton = GameObject.Find("NextDayButton")?.GetComponent<Button>();
@@ -78,6 +89,7 @@ public class UIManager : MonoBehaviour
         Button windowButton = GameObject.Find("WindowButton")?.GetComponent<Button>();
         Button shelfButton = GameObject.Find("ShelfButton")?.GetComponent<Button>();
         Button sofaButton = GameObject.Find("SofaButton")?.GetComponent<Button>();
+        Button minigameButton = GameObject.Find("MinigameButton")?.GetComponent<Button>();
 
         if (
             nextDayButton == null
@@ -85,6 +97,7 @@ public class UIManager : MonoBehaviour
             || windowButton == null
             || shelfButton == null
             || sofaButton == null
+            || minigameButton == null
         )
         {
             Debug.LogError("Some button not found");
@@ -100,10 +113,41 @@ public class UIManager : MonoBehaviour
             windowButton.onClick.AddListener(bedroomController.OnWindowClick);
             shelfButton.onClick.AddListener(bedroomController.OnShelfClick);
             sofaButton.onClick.AddListener(bedroomController.OnSofaClick);
+            minigameButton.onClick.AddListener(bedroomController.OnMinigameClick);
         }
         else
         {
             Debug.LogError("BedroomController not found");
+        }
+    }
+
+    private void HookMinigameButtons()
+    {
+        List<GameObject> buttons = new List<GameObject>();
+        foreach (GameObject gameObject in currentUI.transform)
+        {
+            if (gameObject.name.Contains("Button"))
+            {
+                buttons.Add(gameObject);
+            }
+        }
+
+        if (buttons.Count == 0)
+        {
+            Debug.LogError("No buttons found");
+        }
+
+        MinigameController minigameController = GameObject
+            .Find("MinigameController")
+            ?.GetComponent<MinigameController>();
+
+        if (minigameController != null)
+        {
+            minigameController.HookButtons(buttons);
+        }
+        else
+        {
+            Debug.LogError("MinigameController not found");
         }
     }
 
@@ -112,21 +156,21 @@ public class UIManager : MonoBehaviour
         GameObject dayCounterObject = GameObject.Find("DayCounter");
         if (
             dayCounterObject != null
-            && dayCounterObject.TryGetComponent<TMP_Text>(out TMP_Text tmpTextComponent)
+            && dayCounterObject.TryGetComponent(out TMP_Text tmpTextComponent)
         )
         {
             tmpTextComponent.text = "Day " + GameManager.Instance.GetCurrentDay();
         }
     }
 
-    public IEnumerator PlayTransition(bool fadeIn)
+    public async Task PlayTransition(bool fadeIn)
     {
         if (fadeIn)
             transition.SetTrigger("Start");
         else
             transition.SetTrigger("End");
 
-        yield return new WaitForSeconds(1.5f);
+        await Awaitable.WaitForSecondsAsync(1.5f);
     }
 
     private void OnPhoneClick()
@@ -138,5 +182,16 @@ public class UIManager : MonoBehaviour
     private void OnMapsClick()
     {
         GameObject.Find("Map").GetComponent<Image>().enabled = true;
+    }
+
+    private void ClearOldSceneUI()
+    {
+        foreach (Transform child in canvas.transform)
+        {
+            if (child.gameObject.name.Contains("UIPrefab"))
+            {
+                Destroy(child.gameObject);
+            }
+        }
     }
 }
