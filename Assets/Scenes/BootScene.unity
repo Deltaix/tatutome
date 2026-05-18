@@ -1322,7 +1322,7 @@ GameObject:
   - component: {fileID: 7227784382502005842}
   - component: {fileID: 8150228082401614381}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: Global Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
