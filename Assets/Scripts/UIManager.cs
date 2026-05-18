@@ -33,14 +33,11 @@ public class UIManager : MonoBehaviour
 
         GameObject uiPrefab = Resources.Load<GameObject>($"UI/{sceneName}UIPrefab");
 
-        if (uiPrefab == null)
+        if (uiPrefab != null)
         {
-            Debug.LogError($"Invalid name, no prefab called {sceneName}UIPrefab found");
-            return;
+            currentUI = Instantiate(uiPrefab, canvas.transform);
+            currentUI.transform.SetAsFirstSibling();
         }
-
-        currentUI = Instantiate(uiPrefab, canvas.transform);
-        currentUI.transform.SetAsFirstSibling();
 
         switch (sceneName)
         {
@@ -79,7 +76,7 @@ public class UIManager : MonoBehaviour
 
     private void LoadMinigameSceneUI()
     {
-        HookMinigameButtons();
+        // HookMinigameButtons();
     }
 
     private void HookBedroomButtons()

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.UI;
 
 public class MinigameController : MonoBehaviour
@@ -9,6 +10,10 @@ public class MinigameController : MonoBehaviour
     private int cookiesHeld;
     private int coffeesHeld;
     private bool coffeePrepared;
+    private NavMeshAgent agent;
+
+    [SerializeField]
+    Transform target;
 
     // private Character;
     // private CustomerPrefab;
@@ -18,6 +23,14 @@ public class MinigameController : MonoBehaviour
         score = 0;
         cookiesHeld = 0;
         coffeesHeld = 0;
+        agent = GetComponent<NavMeshAgent>();
+        agent.updateRotation = false;
+        agent.updateUpAxis = false;
+    }
+
+    private void Update()
+    {
+        agent.SetDestination(target.position);
     }
 
     public void HookButtons(List<GameObject> buttons)
