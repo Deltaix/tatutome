@@ -17,7 +17,6 @@ public class PlayerController : MonoBehaviour
     void OnTriggerEnter2D(Collider2D col)
     {
         positionName = col.gameObject.name;
-        Debug.Log(positionName);
         controller.ChangePosition(positionName);
     }
 
