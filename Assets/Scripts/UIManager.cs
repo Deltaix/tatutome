@@ -118,36 +118,6 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void HookMinigameButtons()
-    {
-        List<GameObject> buttons = new List<GameObject>();
-        foreach (GameObject gameObject in currentUI.transform)
-        {
-            if (gameObject.name.Contains("Button"))
-            {
-                buttons.Add(gameObject);
-            }
-        }
-
-        if (buttons.Count == 0)
-        {
-            Debug.LogError("No buttons found");
-        }
-
-        MinigameController minigameController = GameObject
-            .Find("MinigameController")
-            ?.GetComponent<MinigameController>();
-
-        if (minigameController != null)
-        {
-            minigameController.HookButtons(buttons);
-        }
-        else
-        {
-            Debug.LogError("MinigameController not found");
-        }
-    }
-
     public void UpdateDayCounter()
     {
         GameObject dayCounterObject = GameObject.Find("DayCounter");
