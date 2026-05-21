@@ -1,27 +1,54 @@
+// TODO: Change class to singleton?
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class MinigameController : MonoBehaviour
 {
     private List<GameObject> buttons;
     private int score;
-    private short cookiesHeld;
-    private short coffeesHeld;
+    private int cookiesHeld;
+    private int coffeesHeld;
     private bool coffeePrepared;
-    private short foodAvailable;
+    private int foodAvailable;
     private float prepareFoodInterval;
     private NavMeshAgent agent;
     private GameObject character;
     private string lastPositionName;
     private string targetPositionName;
 
-    // private CustomerPrefab;
+    public float minTimeToSpawn = 2f;
+    public float maxTimeToSpawn = 5f;
+    private float nextSpawn;
+    private float spawnElapsedTime;
+    private int maxClients = 8;
+    private int currentClients = 0;
 
+    // TODO: get by default without serialize?
+    [SerializeField]
+    private GameObject customerPrefab;
+
+    // TODO: optimize this?
+    [SerializeField]
+    private List<GameObject> allSeats;
+    private List<int> freeSeats;
+
+    private Dictionary<string, List<GameObject>> clientsByTable;
+
+    private Vector3 spawnerPosition;
+
+    // TODO: Clear Start grouping lines in functions
+    // TODO: Replace with Awake?
     public void Start()
     {
+        buttons = new List<GameObject>();
+        // allSeats = new List<GameObject>();
+        freeSeats = new List<int>();
+        clientsByTable = new Dictionary<string, List<GameObject>>();
         score = 0;
         cookiesHeld = 0;
         coffeesHeld = 0;
@@ -32,10 +59,25 @@ public class MinigameController : MonoBehaviour
         agent = character.GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
         agent.updateUpAxis = false;
+        spawnElapsedTime = 0f;
+        nextSpawn = Random.Range(minTimeToSpawn, maxTimeToSpawn);
+        spawnerPosition = GameObject.Find("Spawner").transform.position;
+        InitializeSeats();
     }
 
     public void Update()
     {
+        if (currentClients < maxClients)
+        {
+            spawnElapsedTime += Time.deltaTime;
+            if (spawnElapsedTime >= nextSpawn)
+            {
+                Instantiate(customerPrefab, spawnerPosition, Quaternion.identity);
+                currentClients++;
+                nextSpawn = Random.Range(minTimeToSpawn, maxTimeToSpawn);
+                spawnElapsedTime = 0f;
+            }
+        }
         if (foodAvailable < 5)
         {
             prepareFoodInterval += Time.deltaTime;
@@ -76,7 +118,6 @@ public class MinigameController : MonoBehaviour
     {
         targetPositionName = target.name;
         MoveCharacterTo(target.position);
-        CheckOrder();
     }
 
     public void ChangePosition(string position)
@@ -84,14 +125,17 @@ public class MinigameController : MonoBehaviour
         if (position == targetPositionName || position == "")
         {
             lastPositionName = position;
-            switch (position)
+            if (position == "Food")
             {
-                case "Food":
-                    GetCookie();
-                    break;
-                case "Coffee":
-                    GetCoffee();
-                    break;
+                GetCookie();
+            }
+            else if (position == "Coffee")
+            {
+                GetCoffee();
+            }
+            else if (position.Contains("Table"))
+            {
+                CheckOrder();
             }
         }
     }
@@ -147,5 +191,71 @@ public class MinigameController : MonoBehaviour
         GameObject.Find("CoffeeButton").GetComponentInChildren<TMP_Text>().text = newText;
     }
 
-    private void CheckOrder() { }
+    public GameObject GetRandomSeat()
+    {
+        int randomIndex = Random.Range(0, freeSeats.Count);
+        int seatNumber = freeSeats[randomIndex];
+
+        GameObject seat = allSeats[seatNumber - 1];
+        freeSeats.RemoveAt(randomIndex);
+        return seat;
+    }
+
+    public void SetTable(GameObject client, int tableNumber)
+    {
+        string tableKey = "Table" + tableNumber;
+
+        if (clientsByTable.ContainsKey(tableKey))
+        {
+            clientsByTable[tableKey].Add(client);
+        }
+        else
+        {
+            clientsByTable[tableKey] = new List<GameObject> { client };
+        }
+    }
+
+    private void CheckOrder()
+    {
+        foreach (GameObject client in clientsByTable[lastPositionName])
+        {
+            ClientController clientController = client.GetComponent<ClientController>();
+            ClientController.Order order = clientController.GetOrder();
+            string typeOfCoffee = order.typeOfCoffee;
+            int numberOfFoods = order.numberOfFoods;
+
+            if (typeOfCoffee != "none" && coffeesHeld > 0)
+            {
+                coffeesHeld--;
+                order.coffeeServed = true;
+            }
+
+            if (numberOfFoods > 0 && cookiesHeld > 0)
+            {
+                int used = Math.Min(numberOfFoods, cookiesHeld);
+
+                numberOfFoods -= used;
+                cookiesHeld -= used;
+
+                if (numberOfFoods <= 0)
+                {
+                    order.foodServed = true;
+                }
+            }
+
+            if (order.coffeeServed && order.foodServed)
+            {
+                Debug.Log("order completed!");
+            }
+        }
+    }
+
+    private void InitializeSeats()
+    {
+        for (int i = 1; i < 9; i++)
+        {
+            // allSeats.Add(GameObject.Find("Seat" + i));
+            freeSeats.Add(i);
+        }
+    }
 }

@@ -4,13 +4,13 @@ public class TriggerFinder : MonoBehaviour
 {
     private string positionName;
 
-    [SerializeField]
     MinigameController controller;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         positionName = "";
+        controller = GameObject.Find("MinigameController").GetComponent<MinigameController>();
     }
 
     // Update is called once per frame
