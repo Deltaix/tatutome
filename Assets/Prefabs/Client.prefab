@@ -11,11 +11,11 @@ GameObject:
   - component: {fileID: 7366613017871417029}
   - component: {fileID: 5316351111661486071}
   - component: {fileID: 787876944143930918}
-  - component: {fileID: 8365288844108831443}
   - component: {fileID: 2195362939516600696}
   - component: {fileID: 1001594303166906459}
   - component: {fileID: 7815090370282398142}
-  m_Layer: 5
+  - component: {fileID: 1467633242142958480}
+  m_Layer: 6
   m_Name: Client
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -110,8 +110,8 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: -1372625422
   m_Radius: 0.5
-  m_Speed: 5
-  m_Acceleration: 8
+  m_Speed: 3
+  m_Acceleration: 15
   avoidancePriority: 50
   m_AngularSpeed: 500
   m_StoppingDistance: 0
@@ -121,34 +121,7 @@ NavMeshAgent:
   m_Height: 1.0000019
   m_BaseOffset: 0.50000095
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
---- !u!50 &8365288844108831443
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 844344763908152071}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
+  m_ObstacleAvoidanceType: 0
 --- !u!114 &2195362939516600696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,7 +164,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -209,3 +182,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b3262ed780621a489dee449dc1b1a1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!50 &1467633242142958480
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 844344763908152071}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
