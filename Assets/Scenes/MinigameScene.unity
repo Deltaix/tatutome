@@ -577,7 +577,7 @@ GameObject:
   - component: {fileID: 133696742}
   - component: {fileID: 133696743}
   - component: {fileID: 133696744}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -683,7 +683,7 @@ NavMeshAgent:
   m_Height: 1.0000019
   m_BaseOffset: 0.50000095
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
+  m_ObstacleAvoidanceType: 0
 --- !u!50 &133696742
 Rigidbody2D:
   serializedVersion: 5
@@ -753,7 +753,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -784,7 +784,7 @@ Transform:
   m_GameObject: {fileID: 237475868}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.22, y: 1.4, z: 0}
+  m_LocalPosition: {x: -13.24, y: 1.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -801,7 +801,7 @@ GameObject:
   - component: {fileID: 245852485}
   - component: {fileID: 245852486}
   - component: {fileID: 245852487}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Table3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1145,7 +1145,7 @@ GameObject:
   - component: {fileID: 280449420}
   - component: {fileID: 280449421}
   - component: {fileID: 280449422}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Table2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1275,7 +1275,7 @@ GameObject:
   - component: {fileID: 347251769}
   - component: {fileID: 347251768}
   m_Layer: 5
-  m_Name: Coffee Button
+  m_Name: CoffeeButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1870,7 +1870,7 @@ GameObject:
   - component: {fileID: 614901738}
   - component: {fileID: 614901740}
   - component: {fileID: 614901739}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Seat5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2169,7 +2169,7 @@ GameObject:
   - component: {fileID: 681172397}
   - component: {fileID: 681172399}
   - component: {fileID: 681172398}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Seat7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2297,7 +2297,7 @@ GameObject:
   - component: {fileID: 714626558}
   - component: {fileID: 714626560}
   - component: {fileID: 714626559}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Seat4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2665,7 +2665,7 @@ GameObject:
   - component: {fileID: 799056357}
   - component: {fileID: 799056358}
   - component: {fileID: 799056359}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Table1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3168,7 +3168,7 @@ GameObject:
   - component: {fileID: 997412642}
   - component: {fileID: 997412643}
   - component: {fileID: 997412644}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Seat1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3296,7 +3296,7 @@ GameObject:
   - component: {fileID: 1023833799}
   - component: {fileID: 1023833801}
   - component: {fileID: 1023833800}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Seat8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3894,7 +3894,7 @@ GameObject:
   - component: {fileID: 1275759040}
   - component: {fileID: 1275759042}
   - component: {fileID: 1275759041}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Seat3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4154,7 +4154,7 @@ GameObject:
   - component: {fileID: 1400821313}
   - component: {fileID: 1400821315}
   - component: {fileID: 1400821314}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Seat6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4282,7 +4282,7 @@ GameObject:
   - component: {fileID: 1436034867}
   - component: {fileID: 1436034868}
   - component: {fileID: 1436034869}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Food
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4655,7 +4655,7 @@ GameObject:
   - component: {fileID: 1700661711}
   - component: {fileID: 1700661712}
   - component: {fileID: 1700661713}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Coffee
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4783,7 +4783,7 @@ GameObject:
   - component: {fileID: 1776523945}
   - component: {fileID: 1776523947}
   - component: {fileID: 1776523946}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Seat2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5127,7 +5127,7 @@ GameObject:
   - component: {fileID: 2014772479}
   - component: {fileID: 2014772480}
   - component: {fileID: 2014772481}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Table4
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
 public class MinigameController : MonoBehaviour
@@ -63,6 +64,7 @@ public class MinigameController : MonoBehaviour
         nextSpawn = Random.Range(minTimeToSpawn, maxTimeToSpawn);
         spawnerPosition = GameObject.Find("Spawner").transform.position;
         InitializeSeats();
+        InitializeClientsByTable();
     }
 
     public void Update()
@@ -72,8 +74,16 @@ public class MinigameController : MonoBehaviour
             spawnElapsedTime += Time.deltaTime;
             if (spawnElapsedTime >= nextSpawn)
             {
-                Instantiate(customerPrefab, spawnerPosition, Quaternion.identity);
-                currentClients++;
+                NavMeshHit closestHit;
+                if (NavMesh.SamplePosition(spawnerPosition, out closestHit, 500, 1))
+                {
+                    Instantiate(customerPrefab, closestHit.position, Quaternion.identity);
+                    currentClients++;
+                }
+                else
+                {
+                    Debug.Log("FAILED");
+                }
                 nextSpawn = Random.Range(minTimeToSpawn, maxTimeToSpawn);
                 spawnElapsedTime = 0f;
             }
@@ -204,6 +214,7 @@ public class MinigameController : MonoBehaviour
     public void SetTable(GameObject client, int tableNumber)
     {
         string tableKey = "Table" + tableNumber;
+        Debug.Log("key: " + tableKey);
 
         if (clientsByTable.ContainsKey(tableKey))
         {
@@ -217,7 +228,8 @@ public class MinigameController : MonoBehaviour
 
     private void CheckOrder()
     {
-        foreach (GameObject client in clientsByTable[lastPositionName])
+        List<GameObject> clients = new List<GameObject>(clientsByTable[lastPositionName]);
+        foreach (GameObject client in clients)
         {
             ClientController clientController = client.GetComponent<ClientController>();
             ClientController.Order order = clientController.GetOrder();
@@ -230,23 +242,42 @@ public class MinigameController : MonoBehaviour
                 order.coffeeServed = true;
             }
 
-            if (numberOfFoods > 0 && cookiesHeld > 0)
+            if (numberOfFoods > 0)
             {
-                int used = Math.Min(numberOfFoods, cookiesHeld);
-
-                numberOfFoods -= used;
-                cookiesHeld -= used;
-
-                if (numberOfFoods <= 0)
+                if (cookiesHeld > 0)
                 {
-                    order.foodServed = true;
+                    int used = Math.Min(numberOfFoods, cookiesHeld);
+
+                    numberOfFoods -= used;
+                    cookiesHeld -= used;
+                    if (numberOfFoods <= 0)
+                    {
+                        order.foodServed = true;
+                    }
                 }
+            }
+            else
+            {
+                order.foodServed = true;
             }
 
             if (order.coffeeServed && order.foodServed)
             {
                 Debug.Log("order completed!");
+                NavMeshHit closestHit;
+                if (NavMesh.SamplePosition(spawnerPosition, out closestHit, 500, 1))
+                    StartCoroutine(clientController.Leave(closestHit.position));
+                string tableKey = "Table" + clientController.GetTableNumber();
+                clientsByTable[tableKey].Remove(client);
+                freeSeats.Add(clientController.GetSeatNumber());
+                currentClients--;
             }
+            else
+            {
+                string coffeeWaiting = order.coffeeServed ? "" : " and a coffee";
+                Debug.Log("still waiting for " + numberOfFoods + " foods" + coffeeWaiting);
+            }
+            Debug.Log("I now have " + cookiesHeld + " cookies and " + coffeesHeld);
         }
     }
 
@@ -256,6 +287,15 @@ public class MinigameController : MonoBehaviour
         {
             // allSeats.Add(GameObject.Find("Seat" + i));
             freeSeats.Add(i);
+        }
+    }
+
+    private void InitializeClientsByTable()
+    {
+        for (int i = 1; i <= 4; i++)
+        {
+            string key = "Table" + i;
+            clientsByTable[key] = new List<GameObject>();
         }
     }
 }

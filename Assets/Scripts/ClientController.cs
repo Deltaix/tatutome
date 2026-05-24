@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -20,17 +20,13 @@ public class ClientController : MonoBehaviour
         agent.updateUpAxis = false;
         seat = minigameController.GetRandomSeat();
         agent.SetDestination(seat.transform.position);
-        CreateOrder();
     }
-
-    // Update is called once per frame
-    void Update() { }
 
     void OnTriggerEnter2D(Collider2D col)
     {
         if (col.gameObject.name == seat.name)
         {
-            tableNumber = seat.name[seat.name.Length - 1];
+            tableNumber = (GetSeatNumber() + 1) / 2;
             CreateOrder();
         }
     }
@@ -62,6 +58,42 @@ public class ClientController : MonoBehaviour
         Debug.Log(
             "my order, coffee: " + order.typeOfCoffee + ", number of foods: " + order.numberOfFoods
         );
+    }
+
+    public IEnumerator Leave(Vector3 spawnerPosition)
+    {
+        agent.SetDestination(spawnerPosition);
+        while (!ReachedPosition())
+        {
+            yield return null;
+        }
+        Destroy(gameObject);
+    }
+
+    public int GetTableNumber()
+    {
+        return tableNumber;
+    }
+
+    public int GetSeatNumber()
+    {
+        return int.Parse(seat.name[^1].ToString());
+    }
+
+    private bool ReachedPosition()
+    {
+        if (!agent.pathPending)
+        {
+            if (agent.remainingDistance <= agent.stoppingDistance)
+            {
+                if (!agent.hasPath || agent.velocity.sqrMagnitude == 0f)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     public struct Order
