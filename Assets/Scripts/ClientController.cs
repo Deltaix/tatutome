@@ -104,6 +104,11 @@ public class ClientController : MonoBehaviour
         return int.Parse(seat.name[^1].ToString());
     }
 
+    public float GetPatience()
+    {
+        return patience;
+    }
+
     private bool ReachedPosition()
     {
         if (!agent.pathPending)

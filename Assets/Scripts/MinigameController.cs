@@ -37,9 +37,7 @@ public class MinigameController : MonoBehaviour
     [SerializeField]
     private List<GameObject> allSeats;
     private List<int> freeSeats;
-
     private Dictionary<string, List<GameObject>> clientsByTable;
-
     private Vector3 spawnerPosition;
 
     // TODO: Clear Start grouping lines in functions
@@ -190,6 +188,7 @@ public class MinigameController : MonoBehaviour
         }
     }
 
+    // TODO: Should be hooked on start instead of using GameObject
     private void UpdateFoodText()
     {
         GameObject.Find("FoodButton").GetComponentInChildren<TMP_Text>().text =
@@ -199,6 +198,11 @@ public class MinigameController : MonoBehaviour
     private void UpdateCoffeeText(string newText)
     {
         GameObject.Find("CoffeeButton").GetComponentInChildren<TMP_Text>().text = newText;
+    }
+
+    private void UpdateScoreText()
+    {
+        GameObject.Find("ScoreText").GetComponent<TMP_Text>().text = "SCORE: " + score;
     }
 
     public GameObject GetRandomSeat()
@@ -264,6 +268,7 @@ public class MinigameController : MonoBehaviour
             if (order.coffeeServed && order.foodServed)
             {
                 Debug.Log("order completed!");
+                AddScore(clientController.GetPatience());
                 StartCoroutine(clientController.Leave());
             }
             else
@@ -298,5 +303,23 @@ public class MinigameController : MonoBehaviour
             string key = "Table" + i;
             clientsByTable[key] = new List<GameObject>();
         }
+    }
+
+    private void AddScore(float patience)
+    {
+        if (patience >= 70)
+        {
+            score += 500;
+        }
+        else if (patience >= 30)
+        {
+            score += 300;
+        }
+        else
+        {
+            score += 100;
+        }
+
+        UpdateScoreText();
     }
 }
