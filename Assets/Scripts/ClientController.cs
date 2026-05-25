@@ -9,9 +9,13 @@ public class ClientController : MonoBehaviour
     private Order order;
     private GameObject seat;
     private int tableNumber;
+    private float patience;
+    private bool seated;
+    private Vector3 spawnerPosition;
 
     void Start()
     {
+        spawnerPosition = transform.position;
         minigameController = GameObject
             .Find("MinigameController")
             .GetComponent<MinigameController>();
@@ -20,6 +24,19 @@ public class ClientController : MonoBehaviour
         agent.updateUpAxis = false;
         seat = minigameController.GetRandomSeat();
         agent.SetDestination(seat.transform.position);
+        seated = false;
+    }
+
+    void Update()
+    {
+        if (seated)
+        {
+            patience -= Time.deltaTime * (100 / 20); // <-- Change the "20" for the number of seconds you want the clients to wait
+            if (patience <= 0)
+            {
+                StartCoroutine(Leave());
+            }
+        }
     }
 
     void OnTriggerEnter2D(Collider2D col)
@@ -28,6 +45,7 @@ public class ClientController : MonoBehaviour
         {
             tableNumber = (GetSeatNumber() + 1) / 2;
             CreateOrder();
+            seated = true;
         }
     }
 
@@ -58,16 +76,22 @@ public class ClientController : MonoBehaviour
         Debug.Log(
             "my order, coffee: " + order.typeOfCoffee + ", number of foods: " + order.numberOfFoods
         );
+        patience = 100;
     }
 
-    public IEnumerator Leave(Vector3 spawnerPosition)
+    public IEnumerator Leave()
     {
-        agent.SetDestination(spawnerPosition);
-        while (!ReachedPosition())
+        NavMeshHit closestHit;
+        if (NavMesh.SamplePosition(spawnerPosition, out closestHit, 500, 1))
         {
-            yield return null;
+            minigameController.ClearSeat(GetSeatNumber(), "Table" + tableNumber, gameObject);
+            agent.SetDestination(closestHit.position);
+            while (!ReachedPosition())
+            {
+                yield return null;
+            }
+            Destroy(gameObject);
         }
-        Destroy(gameObject);
     }
 
     public int GetTableNumber()
@@ -98,6 +122,7 @@ public class ClientController : MonoBehaviour
 
     public struct Order
     {
+        // TODO: enum?
         public string typeOfCoffee;
         public int numberOfFoods;
         public bool coffeeServed;

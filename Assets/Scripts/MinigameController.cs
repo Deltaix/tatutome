@@ -264,13 +264,7 @@ public class MinigameController : MonoBehaviour
             if (order.coffeeServed && order.foodServed)
             {
                 Debug.Log("order completed!");
-                NavMeshHit closestHit;
-                if (NavMesh.SamplePosition(spawnerPosition, out closestHit, 500, 1))
-                    StartCoroutine(clientController.Leave(closestHit.position));
-                string tableKey = "Table" + clientController.GetTableNumber();
-                clientsByTable[tableKey].Remove(client);
-                freeSeats.Add(clientController.GetSeatNumber());
-                currentClients--;
+                StartCoroutine(clientController.Leave());
             }
             else
             {
@@ -279,6 +273,13 @@ public class MinigameController : MonoBehaviour
             }
             Debug.Log("I now have " + cookiesHeld + " cookies and " + coffeesHeld);
         }
+    }
+
+    public void ClearSeat(int seatNumber, string tableKey, GameObject client)
+    {
+        clientsByTable[tableKey].Remove(client);
+        freeSeats.Add(seatNumber);
+        currentClients--;
     }
 
     private void InitializeSeats()
