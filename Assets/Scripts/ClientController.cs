@@ -13,6 +13,9 @@ public class ClientController : MonoBehaviour
     private bool seated;
     private Vector3 spawnerPosition;
 
+    [SerializeField]
+    private float seconds = 20f;
+
     void Start()
     {
         spawnerPosition = transform.position;
@@ -31,7 +34,7 @@ public class ClientController : MonoBehaviour
     {
         if (seated)
         {
-            patience -= Time.deltaTime * (100 / 20); // <-- Change the "20" for the number of seconds you want the clients to wait
+            patience -= Time.deltaTime * (100 / seconds);
             if (patience <= 0)
             {
                 StartCoroutine(Leave());
