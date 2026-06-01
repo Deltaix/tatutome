@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 68d0a0ae8e142184ba816736b6d1e6ad
+guid: 1467664f28d55174b92a5d3bda9f7cd2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4981260051075287344
-    second: thumb-1920-1061724_0
+      213: -136092148857344859
+    second: BlackBackground_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: thumb-1920-1061724_0
+      name: BlackBackground_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1920
-        height: 1080
+        height: 1280
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 039cf26ef9df02540800000000000000
-      internalID: 4981260051075287344
+      spriteID: 5ac63a269e08c1ef0800000000000000
+      internalID: -136092148857344859
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      thumb-1920-1061724_0: 4981260051075287344
+      BlackBackground_0: -136092148857344859
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
