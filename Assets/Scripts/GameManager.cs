@@ -91,6 +91,11 @@ public class GameManager : MonoBehaviour
             Debug.Log("location stock: " + locations[locationNameTest].stock[0]);
             Debug.Log("location interactions: " + locations[locationNameTest].interactions[0]);
         }
+
+        if (currentDay == 1)
+        {
+            DialogueManager.Instance.StartNode("Intro");
+        }
     }
 
     public void LoadMinigame()
