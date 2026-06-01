@@ -31,14 +31,6 @@ public class UIManager : MonoBehaviour
 
         ClearOldSceneUI();
 
-        GameObject uiPrefab = Resources.Load<GameObject>($"UI/{sceneName}UIPrefab");
-
-        if (uiPrefab != null)
-        {
-            currentUI = Instantiate(uiPrefab, canvas.transform);
-            currentUI.transform.SetAsFirstSibling();
-        }
-
         switch (sceneName)
         {
             case "BedroomScene":

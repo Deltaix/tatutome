@@ -1,7 +1,27 @@
 using UnityEngine;
+using Yarn.Unity;
+using UnityEngine.UI;
 
 public class BedroomController : MonoBehaviour
 {
+    public static BedroomController Instance { get; private set; }
+
+    [SerializeField]
+    private Image background;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+
     private void Start()
     {
         UIManager.Instance.LoadSceneUI("BedroomScene");
@@ -35,5 +55,19 @@ public class BedroomController : MonoBehaviour
     public void OnMinigameClick()
     {
         GameManager.Instance.LoadMinigame();
+    }
+
+    [YarnCommand("change_background")]
+    public static void StaticChangeBackground(string backgroundName)
+    {
+        if (Instance != null)
+            Instance.ChangeBackground(backgroundName);
+    }
+
+    private void ChangeBackground(string backgroundName)
+    {
+        Sprite sprite = Resources.Load<Sprite>($"Backgrounds/{backgroundName}");
+        background.sprite = sprite;
+        background.transform.SetAsFirstSibling();
     }
 }
