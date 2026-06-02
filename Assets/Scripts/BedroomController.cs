@@ -1,7 +1,6 @@
 using UnityEngine;
 using Yarn.Unity;
 using UnityEngine.UI;
-using System.Threading.Tasks;
 
 public class BedroomController : MonoBehaviour
 {
@@ -59,7 +58,7 @@ public class BedroomController : MonoBehaviour
     }
 
     [YarnCommand("change_background")]
-    public static async Task StaticChangeBackground(string backgroundName)
+    public static async Awaitable StaticChangeBackground(string backgroundName)
     {
         if (Instance != null)
             await Instance.ChangeBackground(backgroundName);

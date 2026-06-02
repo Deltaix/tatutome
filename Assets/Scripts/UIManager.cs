@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,7 +32,7 @@ public class UIManager : MonoBehaviour
         {
             case "BedroomScene":
                 LoadBedroomSceneUI();
-                LoadPhoneUI();
+                // LoadPhoneUI();
                 break;
             case "MinigameScene":
                 LoadMinigameSceneUI();
@@ -62,7 +59,7 @@ public class UIManager : MonoBehaviour
 
     private void LoadBedroomSceneUI()
     {
-        HookBedroomButtons();
+        // HookBedroomButtons();
         UpdateDayCounter();
     }
 
@@ -122,12 +119,9 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public async Task PlayTransition(bool fadeIn)
+    public async Awaitable PlayTransition(bool fadeIn)
     {
-        if (fadeIn)
-            transition.SetTrigger("Start");
-        else
-            transition.SetTrigger("End");
+        transition.SetTrigger(fadeIn ? "Start" : "End");
 
         await Awaitable.WaitForSecondsAsync(1.5f);
     }
