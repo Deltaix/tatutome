@@ -1,6 +1,7 @@
 using UnityEngine;
 using Yarn.Unity;
 using UnityEngine.UI;
+using System.Threading.Tasks;
 
 public class BedroomController : MonoBehaviour
 {
@@ -58,16 +59,19 @@ public class BedroomController : MonoBehaviour
     }
 
     [YarnCommand("change_background")]
-    public static void StaticChangeBackground(string backgroundName)
+    public static async Task StaticChangeBackground(string backgroundName)
     {
         if (Instance != null)
-            Instance.ChangeBackground(backgroundName);
+            await Instance.ChangeBackground(backgroundName);
     }
 
-    private void ChangeBackground(string backgroundName)
+    private async Awaitable ChangeBackground(string backgroundName)
     {
-        Sprite sprite = Resources.Load<Sprite>($"Backgrounds/{backgroundName}");
+        string backgroundResource = backgroundName + "Background";
+        await UIManager.Instance.PlayTransition(true);
+        Sprite sprite = Resources.Load<Sprite>($"Backgrounds/{backgroundResource}");
         background.sprite = sprite;
         background.transform.SetAsFirstSibling();
+        await UIManager.Instance.PlayTransition(false);
     }
 }
