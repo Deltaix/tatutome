@@ -2,12 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
     private int currentDay;
+    private List<Button> buttonsOnScene;
 
     private void Awake()
     {
@@ -18,6 +20,7 @@ public class GameManager : MonoBehaviour
     public void Start()
     {
         currentDay = 1;
+        buttonsOnScene = new List<Button>();
         StartDay();
     }
 
@@ -26,11 +29,13 @@ public class GameManager : MonoBehaviour
         return currentDay;
     }
 
-    public void StartDay()
+    // TODO: reduce awaitables
+    public async void StartDay()
     {
         if (SceneManager.GetActiveScene().name != "BedroomScene")
         {
             SceneManager.LoadScene("BedroomScene");
+            await LoadScene("BedroomScene");
         }
         else
         {
@@ -98,9 +103,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void LoadMinigame()
+    public async void LoadMinigame()
     {
-        StartCoroutine(LoadScene("MinigameScene"));
+        await LoadScene("MinigameScene");
     }
 
     private async Awaitable LoadScene(string sceneName)
@@ -111,11 +116,32 @@ public class GameManager : MonoBehaviour
         await UIManager.Instance.PlayTransition(false);
     }
 
-    public void EndDay()
+    public async void EndDay()
     {
         currentDay++;
-        StartCoroutine(LoadScene("ParkScene"));
+        await LoadScene("ParkScene");
         StartDay();
+    }
+
+    public void ToggleButtons(bool activate)
+    {
+        // TODO: Constants with arrays of buttons? or another approach
+        AddButtonToScene(GameObject.Find("PhoneButton")?.GetComponent<Button>());
+        buttonsOnScene.RemoveAll(item => item == null);
+        foreach (Button button in buttonsOnScene)
+        {
+            button.gameObject.SetActive(activate);
+        }
+    }
+
+    public void AddButtonToScene(Button button)
+    {
+        AddButtonsToScene(new List<Button> { button });
+    }
+
+    public void AddButtonsToScene(List<Button> buttons)
+    {
+        buttonsOnScene.AddRange(buttons);
     }
 
     [System.Serializable]

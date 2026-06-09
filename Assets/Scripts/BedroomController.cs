@@ -1,6 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
-using Yarn.Unity;
 using UnityEngine.UI;
+using Yarn.Unity;
 
 public class BedroomController : MonoBehaviour
 {
@@ -8,6 +9,9 @@ public class BedroomController : MonoBehaviour
 
     [SerializeField]
     private Image background;
+
+    [SerializeField]
+    private List<Button> buttons;
 
     private void Awake()
     {
@@ -25,6 +29,7 @@ public class BedroomController : MonoBehaviour
     private void Start()
     {
         UIManager.Instance.LoadSceneUI("BedroomScene");
+        GameManager.Instance.AddButtonsToScene(buttons);
     }
 
     public void OnBedClick()
@@ -72,5 +77,10 @@ public class BedroomController : MonoBehaviour
         background.sprite = sprite;
         background.transform.SetAsFirstSibling();
         await UIManager.Instance.PlayTransition(false);
+    }
+
+    public List<Button> GetButtons()
+    {
+        return buttons;
     }
 }

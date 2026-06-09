@@ -29,4 +29,26 @@ public class DialogueManager : MonoBehaviour
     {
         GameManager.Instance.EndDay();
     }
+
+    private void OnEnable()
+    {
+        dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);
+        dialogueRunner.onNodeStart.AddListener(OnNodeStart);
+    }
+
+    private void OnDisable()
+    {
+        dialogueRunner.onNodeComplete.RemoveListener(OnNodeComplete);
+        dialogueRunner.onNodeStart.RemoveListener(OnNodeStart);
+    }
+
+    private void OnNodeComplete(string nodeName)
+    {
+        GameManager.Instance.ToggleButtons(true);
+    }
+
+    private void OnNodeStart(string nodeName)
+    {
+        GameManager.Instance.ToggleButtons(false);
+    }
 }
