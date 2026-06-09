@@ -32,7 +32,7 @@ public class UIManager : MonoBehaviour
         {
             case "BedroomScene":
                 LoadBedroomSceneUI();
-                // LoadPhoneUI();
+                LoadPhoneUI();
                 break;
             case "MinigameScene":
                 LoadMinigameSceneUI();
@@ -53,6 +53,8 @@ public class UIManager : MonoBehaviour
 
         Button phoneButton = GameObject.Find("PhoneButton")?.GetComponent<Button>();
         phoneButton.onClick.AddListener(OnPhoneClick);
+        GameManager.Instance.AddButtonToScene(phoneButton);
+        phoneButton.gameObject.SetActive(false);
         Button mapsButton = GameObject.Find("MapsButton")?.GetComponent<Button>();
         mapsButton.onClick.AddListener(OnMapsClick);
     }

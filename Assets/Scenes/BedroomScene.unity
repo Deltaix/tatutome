@@ -145,7 +145,7 @@ Transform:
   m_GameObject: {fileID: 406923316}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 209.75433, y: 272.22858, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.4977293, y: 0.4977293, z: 0.4977293}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -164,6 +164,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   background: {fileID: 8889348640710655271}
+  buttons:
+  - {fileID: 8427634548664531587}
+  - {fileID: 7536050858736584638}
+  - {fileID: 6820971944964343707}
+  - {fileID: 5824013151090751214}
+  - {fileID: 7573255820709640543}
 --- !u!1 &1068582026
 GameObject:
   m_ObjectHideFlags: 0

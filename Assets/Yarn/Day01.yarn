@@ -62,6 +62,7 @@ I laugh that off, but start thinking about it as Aisha pays for both of us.
 I really [i]could[/i] use the money, couldn't I?
 I chat idly with Aisha on the way home; she's preoccupied with her midterms coming up soon, and I'm preoccupied with the job opening.
 She encourages me to apply again, but I'm still hesitant, even as I open the door to my room that is really a spare guest room and not meant to be lived in.
+<<change_background Bedroom>>
 I'm sleeping on my friend's sofa bed at twenty-three, so I guess I [i]really[/i] need some cash flow stat.
 Of course I already have been looking for a job, but it's been...
 Well. Not a lot of job openings for a college dropout, truth be told.
@@ -78,7 +79,10 @@ Besides, I love her down, but...
 Well. She reminds me of what I left behind, is all.
 Sighing, I decide to check my phone and look at the job listing after all.
 //aquí puedes abrir el teléfono y ver tus notis y pues estará la del café.
-// <<show_phone true>>
+===
+
+title: CoffeeShopOpeningNotification
+---
 IF YOU CAN MAKE A HALF-DECENT LATTE, PLEASE RESPOND TO THIS AD.
 A Latte of Love recently reopened its doors bigger and better than ever, and we are in dire need of new baristas.
 Please send your CV to h0tcoffeeX0X0@bigmail.com or come by the shop to be considered!
@@ -95,7 +99,6 @@ But they might've received offers already...
 Well. I could always go by tomorrow and ask.
 I love the coffee there anyway, so I might as well go and ask and then get myself a treat for being such a brave girl.
 Okay! I should probably get to bed early then.
-// <<show_phone false>>
 // Not really necessary --> <<jump Day2>>
 //this unlocks the café and you get to interact with stuff at home if you want. I'll do flavour text for that stuff
 ===
