@@ -73,10 +73,15 @@ public class BedroomController : MonoBehaviour
     {
         string backgroundResource = backgroundName + "Background";
         await UIManager.Instance.PlayTransition(true);
+        SetBackground(backgroundResource);
+        await UIManager.Instance.PlayTransition(false);
+    }
+
+    public void SetBackground(string backgroundResource)
+    {
         Sprite sprite = Resources.Load<Sprite>($"Backgrounds/{backgroundResource}");
         background.sprite = sprite;
         background.transform.SetAsFirstSibling();
-        await UIManager.Instance.PlayTransition(false);
     }
 
     public List<Button> GetButtons()

@@ -144,8 +144,7 @@ public class UIManager : MonoBehaviour
 
     public async Awaitable PlayTransition(bool fadeIn)
     {
-        transition.SetTrigger(fadeIn ? "Start" : "End");
-
+        transition.Play(fadeIn ? "Crossfade_In" : "Crossfade_Out");
         await Awaitable.WaitForSecondsAsync(1.5f);
     }
 
@@ -173,15 +172,11 @@ public class UIManager : MonoBehaviour
 
     public void RegisterSceneCanvas(CanvasGroup sceneCanvasGroup)
     {
-        Debug.Log("registering... " + sceneCanvasGroup.name);
         currentSceneCanvasGroup = sceneCanvasGroup;
     }
 
     public void SetUIInteractable(bool isInteractable)
     {
-        Debug.Log("setting UI to " + isInteractable);
-        Debug.Log("globalCanvas: " + globalCanvasGroup.name);
-        Debug.Log("currentCanvas: " + currentSceneCanvasGroup?.name);
         if (globalCanvasGroup != null)
         {
             globalCanvasGroup.alpha = isInteractable ? 1 : 0;
