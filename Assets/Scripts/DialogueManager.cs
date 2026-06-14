@@ -30,6 +30,18 @@ public class DialogueManager : MonoBehaviour
         GameManager.Instance.EndDay();
     }
 
+    [YarnCommand("enter_character")]
+    public static void EnterCharacter(string characterName)
+    {
+        UIManager.Instance.ShowCharacter(characterName, true);
+    }
+
+    [YarnCommand("exit_character")]
+    public static void ExitCharacter(string characterName)
+    {
+        UIManager.Instance.ShowCharacter(characterName, false);
+    }
+
     private void OnEnable()
     {
         dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);

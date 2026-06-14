@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,22 @@ public class UIManager : MonoBehaviour
     private Animator transition;
     private GameObject currentUI;
     public static UIManager Instance;
+
+    [SerializeField]
+    private Image characterImageHolder;
+
+    [SerializeField]
+    private Animator characterAnimator;
+
+    // TODO: change to const array in single class
+    [System.Serializable]
+    public struct CharacterSpriteMap
+    {
+        public string characterName;
+        public Sprite characterSprite;
+    }
+
+    public List<CharacterSpriteMap> characterSprites;
 
     void Awake()
     {
@@ -177,6 +194,31 @@ public class UIManager : MonoBehaviour
             currentSceneCanvasGroup.alpha = isInteractable ? 1 : 0;
             currentSceneCanvasGroup.interactable = isInteractable;
             currentSceneCanvasGroup.blocksRaycasts = isInteractable;
+        }
+    }
+
+    public void ShowCharacter(string name, bool isEntering)
+    {
+        if (isEntering)
+        {
+            Sprite foundSprite = characterSprites
+                .Find(x => x.characterName.ToLower() == name.ToLower())
+                .characterSprite;
+
+            if (foundSprite != null)
+            {
+                characterImageHolder.sprite = foundSprite;
+
+                characterAnimator.Play("Fade In");
+            }
+            else
+            {
+                Debug.LogError($"Sprite for character '{name}' not found.");
+            }
+        }
+        else
+        {
+            characterAnimator.Play("Fade Out");
         }
     }
 }

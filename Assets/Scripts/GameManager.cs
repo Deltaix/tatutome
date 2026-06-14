@@ -34,7 +34,7 @@ public class GameManager : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name != "BedroomScene")
         {
-            SceneManager.LoadScene("BedroomScene");
+            // SceneManager.LoadScene("BedroomScene");
             await LoadScene("BedroomScene");
         }
         else
