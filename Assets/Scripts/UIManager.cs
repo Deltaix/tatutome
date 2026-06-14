@@ -8,6 +8,10 @@ public class UIManager : MonoBehaviour
     private Canvas canvas;
 
     [SerializeField]
+    private CanvasGroup globalCanvasGroup;
+    private CanvasGroup currentSceneCanvasGroup;
+
+    [SerializeField]
     private Animator transition;
     private GameObject currentUI;
     public static UIManager Instance;
@@ -32,7 +36,7 @@ public class UIManager : MonoBehaviour
         {
             case "BedroomScene":
                 LoadBedroomSceneUI();
-                LoadPhoneUI();
+                // LoadPhoneUI();
                 break;
             case "MinigameScene":
                 LoadMinigameSceneUI();
@@ -147,6 +151,32 @@ public class UIManager : MonoBehaviour
             {
                 Destroy(child.gameObject);
             }
+        }
+    }
+
+    public void RegisterSceneCanvas(CanvasGroup sceneCanvasGroup)
+    {
+        Debug.Log("registering... " + sceneCanvasGroup.name);
+        currentSceneCanvasGroup = sceneCanvasGroup;
+    }
+
+    public void SetUIInteractable(bool isInteractable)
+    {
+        Debug.Log("setting UI to " + isInteractable);
+        Debug.Log("globalCanvas: " + globalCanvasGroup.name);
+        Debug.Log("currentCanvas: " + currentSceneCanvasGroup?.name);
+        if (globalCanvasGroup != null)
+        {
+            globalCanvasGroup.alpha = isInteractable ? 1 : 0;
+            globalCanvasGroup.interactable = isInteractable;
+            globalCanvasGroup.blocksRaycasts = isInteractable;
+        }
+
+        if (currentSceneCanvasGroup != null)
+        {
+            currentSceneCanvasGroup.alpha = isInteractable ? 1 : 0;
+            currentSceneCanvasGroup.interactable = isInteractable;
+            currentSceneCanvasGroup.blocksRaycasts = isInteractable;
         }
     }
 }

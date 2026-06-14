@@ -44,11 +44,11 @@ public class DialogueManager : MonoBehaviour
 
     private void OnNodeComplete(string nodeName)
     {
-        GameManager.Instance.ToggleButtons(true);
+        UIManager.Instance.SetUIInteractable(true);
     }
 
     private void OnNodeStart(string nodeName)
     {
-        GameManager.Instance.ToggleButtons(false);
+        UIManager.Instance.SetUIInteractable(false);
     }
 }
