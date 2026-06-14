@@ -1,6 +1,6 @@
 title: Day2
 ---
-//pantalla en negro
+<<change_background Black>>
 BEEP. BEEP. BEEP. BEEP.
 I mutter a curse under my breath, but categorically refuse to open my eyes. I slap the air, blindly, until I hit my phone screen by complete accident and the persistent sound stops.
 Ah, bliss. I roll over on the bed, nuzzling my cheek to the pillow.
@@ -13,8 +13,9 @@ Protag: I'm up, I'm up!
 I still remember the last time I tried to pull this. Aisha did come in the room and dragged me out by my feet. My butt was sore for a week. So I [i]am[/i] up.
 I didn't sleep as much as I would've liked, to be honest. I was a little nervous, I think, and I was - dreaming.
 //escenario baño. podemos dejar escoger el escenario en casa
-// <<change_background Bathroom>>
+<<change_background Bathroom>>
 Aisha is still using the bathroom this morning. She's finishing up her makeup, as stylish and beautiful as ever.
+<<enter_character Aisha>>
 Aisha: Look who dragged herself out of bed! I'm so proud.
 I answer with a muffled mumble, and she laughs as she scoots over to give me an inch of space over the sink, just enough for me to wash the sleep off my eyes.
 I step back to run a quick brush through my hair as she finishes her eyeliner with a sharp flick of her wrist. 
@@ -25,6 +26,7 @@ Aisha takes one last look at herself in the mirror before nodding her satisfacti
 Aisha: Good luck! You'll do great, don't worry.
 Protag: Thanks. You have a good day in class.
 Aisha: Appreciate the sentiment, bestie, but you know I never do.
+<<exit_character Aisha>>
 I snort, and then she's off. To class.
 The same class I should be at.
 That's how we first met - we took the same bus, back when I still lived at my other apartment. She was always really nice to me, even back then.

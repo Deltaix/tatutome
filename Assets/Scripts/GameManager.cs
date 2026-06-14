@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Yarn;
 
 public class GameManager : MonoBehaviour
 {
@@ -37,10 +38,7 @@ public class GameManager : MonoBehaviour
             // SceneManager.LoadScene("BedroomScene");
             await LoadScene("BedroomScene");
         }
-        else
-        {
-            UIManager.Instance.UpdateDayCounter();
-        }
+        UIManager.Instance.UpdateDayCounter();
 
         LoadDayData();
     }
@@ -101,6 +99,10 @@ public class GameManager : MonoBehaviour
         {
             DialogueManager.Instance.StartNode("Intro");
         }
+        else if (currentDay == 2)
+        {
+            DialogueManager.Instance.StartNode("Day2");
+        }
     }
 
     public async void LoadMinigame()
@@ -111,16 +113,22 @@ public class GameManager : MonoBehaviour
     private async Awaitable LoadScene(string sceneName)
     {
         await UIManager.Instance.PlayTransition(true);
-        SceneManager.LoadScene(sceneName);
-        UIManager.Instance.LoadSceneUI(sceneName);
+        if (SceneManager.GetActiveScene().name != sceneName)
+        {
+            SceneManager.LoadScene(sceneName);
+            UIManager.Instance.LoadSceneUI(sceneName);
+        }
         await UIManager.Instance.PlayTransition(false);
     }
 
     public async void EndDay()
     {
         currentDay++;
-        await LoadScene("ParkScene");
-        StartDay();
+        await UIManager.Instance.PlayTransition(true);
+        BedroomController.Instance.SetBackground("BlackBackground");
+        UIManager.Instance.UpdateDayCounter();
+        LoadDayData();
+        await UIManager.Instance.PlayTransition(false);
     }
 
     public void ToggleButtons(bool activate)
