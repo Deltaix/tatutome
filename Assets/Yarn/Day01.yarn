@@ -82,6 +82,7 @@ Besides, I love her down, but...
 Well. She reminds me of what I left behind, is all.
 Sighing, I decide to check my phone and look at the job listing after all.
 //aquí puedes abrir el teléfono y ver tus notis y pues estará la del café.
+<<add_notification CoffeeShopOpeningNotification>>
 ===
 
 title: CoffeeShopOpeningNotification

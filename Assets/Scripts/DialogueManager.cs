@@ -5,6 +5,7 @@ public class DialogueManager : MonoBehaviour
 {
     private DialogueRunner dialogueRunner;
     public static DialogueManager Instance;
+    private static string notification;
 
     void Awake()
     {
@@ -42,6 +43,12 @@ public class DialogueManager : MonoBehaviour
         UIManager.Instance.ShowCharacter(characterName, false);
     }
 
+    [YarnCommand("add_notification")]
+    public static void AddNotification(string notificationName)
+    {
+        notification = notificationName;
+    }
+
     private void OnEnable()
     {
         dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);
@@ -56,11 +63,18 @@ public class DialogueManager : MonoBehaviour
 
     private void OnNodeComplete(string nodeName)
     {
+        if (nodeName == notification)
+            notification = "";
         UIManager.Instance.SetUIInteractable(true);
     }
 
     private void OnNodeStart(string nodeName)
     {
         UIManager.Instance.SetUIInteractable(false);
+    }
+
+    public void ReadNotification()
+    {
+        StartNode(notification);
     }
 }

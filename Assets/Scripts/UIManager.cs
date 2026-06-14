@@ -148,15 +148,20 @@ public class UIManager : MonoBehaviour
         await Awaitable.WaitForSecondsAsync(1.5f);
     }
 
-    private void OnPhoneClick()
+    public void OnPhoneClick()
     {
         GameObject phone = GameObject.Find("Phone");
         phone.GetComponent<OpenCloseWindow>().ToggleOpenClose();
     }
 
-    private void OnMapsClick()
+    public void OnMapsClick()
     {
         GameObject.Find("Map").GetComponent<Image>().enabled = true;
+    }
+
+    public void OnMsgClick()
+    {
+        DialogueManager.Instance.ReadNotification();
     }
 
     private void ClearOldSceneUI()
@@ -168,6 +173,8 @@ public class UIManager : MonoBehaviour
                 Destroy(child.gameObject);
             }
         }
+
+        RegisterSceneCanvas(null);
     }
 
     public void RegisterSceneCanvas(CanvasGroup sceneCanvasGroup)
