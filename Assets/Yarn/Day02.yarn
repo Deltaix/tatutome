@@ -44,6 +44,7 @@ Okay! Let's start the day.
 
 title: CafeDay2
 ---
+<<change_background Coffee>>
 There are quite a few people here in the morning.
 Protag: Hi. I'll have...
 -> An espresso. Double.
@@ -60,66 +61,68 @@ Protag: By the way...
     <<set $gentle -= 1>>
     Barista: Oh, thank goodness, I thought no one would ever ask!
 Barista: When can you start?
-<<if $gentle <= 2>>
+<<if $gentle <= 49>>
     Protag: Oh, tomorrow. Today, even.
 <<endif>>
-<<if $gentle >= 1>>
+<<if $gentle >= 50>>
     Protag: Oh - whenever you'd like! I thought...
     I thought it'd be harder, truth be told.
 <<endif>>
 Barista: Perfect! Thank fucking god I'm not working another shift alone - you start tomorrow. Now move, please.
 Protag: Tomorrow. Great. Oh -
 Right. I'm blocking the line. As soon as I scoot over, I notice the man behind me.
-Protag: Realism! Sorry, I'm holding you up, aren't I?
-Realism: It's not a problem.
+<<enter_character Adam>>
+Protag: Adam! Sorry, I'm holding you up, aren't I?
+Adam: It's not a problem.
 He orders a large americano - no sugar - and turns to look me over thoughtfully.
-Realism: You're looking for a job?
+Adam: You're looking for a job?
 Protag: Yeah. Well - I think I just got one, actually.
-Realism: Huh. The hiring process got quick these days.
+Adam: Huh. The hiring process got quick these days.
 Protag: ... I think they just really needed someone.
 One corner of his mouth lifts into a smirk.
-Realism: Or that.
+Adam: Or that.
 I'm tempted to stick my tongue out at him, but I refrain because I'm a functional adult now.
 And also he's older than me and he'll probably think it's cringe. Probably.
 Protag: I'm still happy, for the record. This'll do me good for a while.
 He takes a thoughtful sip of his coffee.
-Realism: You should learn Python.
+Adam: You should learn Python.
 Protag: Pardon?
-Realism: No, [i]Python[/i]. It's all the rage nowadays. Employers love it.
+Adam: No, [i]Python[/i]. It's all the rage nowadays. Employers love it.
 Oh, right. He's a programmer, isn't he?
 -> I don't know if that's my thing.
     //no points
     Protag: I don't really know a lot about computer stuff.
     He shrugs.
-    Realism: Suit yourself.
+    Adam: Suit yourself.
 -> I only know a little HTML.
     //half a point or something - friendship points for sure
     Protag: I tweaked my Rumblr a lot, back in the day. I used to know quite a few commands and stuff...
-    Realism: HTML is not a programming language.
+    Adam: HTML is not a programming language.
     Protag: Oh.
     He shrugs a little, nonchalantly.
-    Realism: Common mistake to make.
+    Adam: Common mistake to make.
     Protag: ... So is Python very hard?
-    Realism: Not that hard, no. Unless you're twenty or younger, in which case it seems to be impossible to get it.
+    Adam: Not that hard, no. Unless you're twenty or younger, in which case it seems to be impossible to get it.
     I laugh. I certainly hope that was a joke, even though he didn't [i]say[/i] it like it was.
 -> Should I? Would [i]you[/i] teach me?
     //flirt option.
-    Realism's smile widens, becomes a little more genuine than it was before.
-    Realism: You could sign up for my class, if you'd like. It's a flexible program.
+    Adam's smile widens, becomes a little more genuine than it was before.
+    Adam: You could sign up for my class, if you'd like. It's a flexible program.
     I smile back, coyly.
     Protag: Hm, well. I was thinking more along the lines of private lessons, but maybe I'll take you up on the offer.
-    Realism: Do that, and maybe I'll take you up on yours.
-    Realism: I always did like my students eager.
+    Adam: Do that, and maybe I'll take you up on yours.
+    Adam: I always did like my students eager.
     His voice was a little huskier just then. There's a pleasant tingle down my back when he says that, and I can't smother the smile.
-Realism: Anyway, I have to go.
+Adam: Anyway, I have to go.
 Protag: Off to work?
-Realism: More like off mining. Trying to drill [i]something[/i] into thick twenty-year-old skulls.
+Adam: More like off mining. Trying to drill [i]something[/i] into thick twenty-year-old skulls.
 Protag: Ha! Well, I wish you luck with that.
 He smiles again. I'm starting to notice that it's really a [i]very[/i] nice smile.
 Not that the large, strong arms don't help his case, honestly.
-Realism: To you as well. Don't give up on your career just yet, yes?
+Adam: To you as well. Don't give up on your career just yet, yes?
 My smile grows brighter at that.
 Protag: I won't!
+<<exit_character Adam>>
 Wow, that was nice of him to cheer me up. And I got the job!
 [i]And[/i] my drink is really yummy! Everything worked out so great, I'm almost afraid to walk out and have a bird shit on me.
 ===
