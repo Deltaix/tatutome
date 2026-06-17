@@ -122,9 +122,7 @@ public class OpenCloseWindow : MonoBehaviour
 
         while (elapsedTime < animationDuration)
         {
-            Debug.Log("elapsedTime: " + elapsedTime);
             float evaluationAtTime = easingCurve.Evaluate(elapsedTime / animationDuration);
-            Debug.Log("evaluationAtTime: " + evaluationAtTime);
 
             window.transform.position = Vector2.Lerp(
                 _currentPosition,
