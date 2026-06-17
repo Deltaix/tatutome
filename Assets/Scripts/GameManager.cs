@@ -48,6 +48,7 @@ public class GameManager : MonoBehaviour
 
     private void LoadDayData()
     {
+        /*
         string dayFileName = currentDay < 10 ? "day0" + currentDay : "day" + currentDay;
         TextAsset dayDataJson = Resources.Load<TextAsset>("Metadata/" + dayFileName);
         DayData currentDayData = JsonUtility.FromJson<DayData>(dayDataJson.text);
@@ -97,6 +98,7 @@ public class GameManager : MonoBehaviour
             Debug.Log("location stock: " + locations[locationNameTest].stock[0]);
             Debug.Log("location interactions: " + locations[locationNameTest].interactions[0]);
         }
+        */
 
         if (currentDay == 1)
         {
@@ -105,6 +107,10 @@ public class GameManager : MonoBehaviour
         else if (currentDay == 2)
         {
             DialogueManager.Instance.StartNode("Day2");
+        }
+        else if (currentDay == 3)
+        {
+            DialogueManager.Instance.StartNode("flavor_morning");
         }
     }
 
