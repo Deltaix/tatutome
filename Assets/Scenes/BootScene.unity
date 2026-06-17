@@ -3374,10 +3374,6 @@ MonoBehaviour:
     mapButton: {fileID: 391872214}
     availableAtDay: 1
     availableAtNight: 0
-  - locationName: 
-    mapButton: {fileID: 0}
-    availableAtDay: 0
-    availableAtNight: 0
 --- !u!114 &8154257311366044724
 MonoBehaviour:
   m_ObjectHideFlags: 0
