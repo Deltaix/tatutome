@@ -8,8 +8,8 @@ BEEP. BEEP. BEEP. BEEP.
 Ugh, damn it.
 <<change_background Bedroom>>
 I rub the sleep out of my eyes, groaning softly. I really don't want to get up. I don't. It's so nice and comfortable here. And [i]safe[/i] and [i]warm[/i] and...
-Aisha: Protag, you know what happens if you snooze again!
-Protag: I'm up, I'm up!
+Aisha: Iris, you know what happens if you snooze again!
+Iris: I'm up, I'm up!
 I still remember the last time I tried to pull this. Aisha did come in the room and dragged me out by my feet. My butt was sore for a week. So I [i]am[/i] up.
 I didn't sleep as much as I would've liked, to be honest. I was a little nervous, I think, and I was - dreaming.
 //escenario baño. podemos dejar escoger el escenario en casa
@@ -21,10 +21,10 @@ I answer with a muffled mumble, and she laughs as she scoots over to give me an 
 I step back to run a quick brush through my hair as she finishes her eyeliner with a sharp flick of her wrist. 
 She always looks so beautiful. Even now, applying mascara with an impatient gesture, she's well-dressed, well-accessorized, and without a braid out of place.
 Aisha: Sorry, I'm hogging, aren't I? I'll be done in a second. You going to the café today?
-Protag: Yep. Guess we'll see what happens...
+Iris: Yep. Guess we'll see what happens...
 Aisha takes one last look at herself in the mirror before nodding her satisfaction. Then, she kisses my forehead, leaving dark lipstick on it.
 Aisha: Good luck! You'll do great, don't worry.
-Protag: Thanks. You have a good day in class.
+Iris: Thanks. You have a good day in class.
 Aisha: Appreciate the sentiment, bestie, but you know I never do.
 <<exit_character Aisha>>
 I snort, and then she's off. To class.
@@ -36,8 +36,8 @@ I'd picked fashion based off of what my family didn't want me to pick, and vibes
 So of course I went against my parents, my teachers, sometimes even my own better judgement, and then I was miserable.
 Actually, miserable doesn't even begin to cover it.
 Then I see Aisha's lipstick stain on my forehead, and it makes me smile as I start to wipe it off.
-That's right. The world isn't a dark and desolate cesspool. I can do this. I can start over and be a functional adult and everything.
-Okay! Let's start the day.
+That's right. The world isn't a dark and desolate cesspool. I [i]can[/i] start over and be a functional adult and everything.
+Okay! Let's do this!
 <<jump CafeDay2>>
 //aquí puede tener opción de interactuar con escenarios y tal pero el objeto es que vayas al café
 ===
@@ -46,83 +46,87 @@ title: CafeDay2
 ---
 <<change_background Coffee>>
 There are quite a few people here in the morning.
-Protag: Hi. I'll have...
+Iris: Hi. I'll have...
 -> An espresso. Double.
     //a lo mejor este tipo de choices pueden dar puntos para x chicos o alo mejor pueden no ser nada. divertido igual
 -> One medium latte, please.
 -> A hot chocolate, please. And thank you.
 Barista: Okay, coming right up.
-Protag: By the way...
+Iris: By the way...
 -> I'm sorry to bother you, but is the part-time position still open...?
-    <<set $gentle += 1>>
+    <<set $gentleness += 5>>
     Barista: Oh my god, [i]yes[/i] it is. Please tell me you want it. Do you want it?
-    Protag: Um, yes?
+    Iris: Um, yes?
 -> I saw your ad for the part-time job. How do I apply?
-    <<set $gentle -= 1>>
+    <<set $gentleness -= 5>>
     Barista: Oh, thank goodness, I thought no one would ever ask!
 Barista: When can you start?
-<<if $gentle <= 49>>
-    Protag: Oh, tomorrow. Today, even.
-<<endif>>
-<<if $gentle >= 50>>
-    Protag: Oh - whenever you'd like! I thought...
-    I thought it'd be harder, truth be told.
-<<endif>>
-Barista: Perfect! Thank fucking god I'm not working another shift alone - you start tomorrow. Now move, please.
-Protag: Tomorrow. Great. Oh -
+Iris: Oh, um. Whenever, really? I thought...
+I thought this would be harder, truth be told. But the barista practically groans with relief.
+Barista: Thank fucking [i]god[/i] I'm not working another shift alone - you start tomorrow. Now move, please.
+Iris: Tomorrow. Great. Oh -
 Right. I'm blocking the line. As soon as I scoot over, I notice the man behind me.
 <<enter_character Adam>>
-Protag: Adam! Sorry, I'm holding you up, aren't I?
+Iris: Adam! Sorry, I'm holding you up, aren't I?
 Adam: It's not a problem.
 He orders a large americano - no sugar - and turns to look me over thoughtfully.
 Adam: You're looking for a job?
-Protag: Yeah. Well - I think I just got one, actually.
-Adam: Huh. The hiring process got quick these days.
-Protag: ... I think they just really needed someone.
+Iris: Yeah. Well - I think I just got one, actually.
+Adam: Huh. You must really have aced the ten-second interview.
+Iris: ... I think they just really needed someone.
 One corner of his mouth lifts into a smirk.
 Adam: Or that.
 I'm tempted to stick my tongue out at him, but I refrain because I'm a functional adult now.
 And also he's older than me and he'll probably think it's cringe. Probably.
-Protag: I'm still happy, for the record. This'll do me good for a while.
+Iris: I'm still happy, for the record. This'll do me good for a while.
 He takes a thoughtful sip of his coffee.
 Adam: You should learn Python.
-Protag: Pardon?
+Iris: Pardon?
 Adam: No, [i]Python[/i]. It's all the rage nowadays. Employers love it.
 Oh, right. He's a programmer, isn't he?
 -> I don't know if that's my thing.
-    //no points
-    Protag: I don't really know a lot about computer stuff.
+    <<set $adampoints-= 5>>
+    Iris: I don't really know a lot about computer stuff. It might be more trouble than it's worth.
     He shrugs.
-    Adam: Suit yourself.
+    Adam: Suit yourself. I have to go.
 -> I only know a little HTML.
-    //half a point or something - friendship points for sure
-    Protag: I tweaked my Rumblr a lot, back in the day. I used to know quite a few commands and stuff...
+    <<set $adampoints += 5>>
+    Iris: I tweaked my Rumblr a lot, back in the day. I used to know quite a few commands and stuff...
     Adam: HTML is not a programming language.
-    Protag: Oh.
+    Iris: Oh.
     He shrugs a little, nonchalantly.
     Adam: Common mistake to make.
-    Protag: ... So is Python very hard?
+    Iris: ... So is Python very hard?
     Adam: Not that hard, no. Unless you're twenty or younger, in which case it seems to be impossible to get it.
     I laugh. I certainly hope that was a joke, even though he didn't [i]say[/i] it like it was.
+    Adam: Speaking of which, I have to go.
 -> Should I? Would [i]you[/i] teach me?
-    //flirt option.
+    <<set $adampoints += 10>>
     Adam's smile widens, becomes a little more genuine than it was before.
     Adam: You could sign up for my class, if you'd like. It's a flexible program.
-    I smile back, coyly.
-    Protag: Hm, well. I was thinking more along the lines of private lessons, but maybe I'll take you up on the offer.
+   I smile back, as charmly as I can manage. Making it as clear as I can that the programming lessons would just be a nice little bonus.
+    Iris: Hm, well, I was thinking more along the lines of private lessons, but maybe I'll take you up on the offer.
     Adam: Do that, and maybe I'll take you up on yours.
     Adam: I always did like my students eager.
     His voice was a little huskier just then. There's a pleasant tingle down my back when he says that, and I can't smother the smile.
-Adam: Anyway, I have to go.
-Protag: Off to work?
+    Adam: Despite how riveting the conversation is turning out, I'm afraid I have to go.
+Iris: Off to work?
 Adam: More like off mining. Trying to drill [i]something[/i] into thick twenty-year-old skulls.
-Protag: Ha! Well, I wish you luck with that.
-He smiles again. I'm starting to notice that it's really a [i]very[/i] nice smile.
-Not that the large, strong arms don't help his case, honestly.
-Adam: To you as well. Don't give up on your career just yet, yes?
-My smile grows brighter at that.
-Protag: I won't!
+Iris: Ha! Well, I wish you luck with that.
+<<if $adampoints >= 3>>
+    He smiles again. I'm starting to notice that it's really a [i]very[/i] nice smile.
+    Not that the large, strong arms don't help his case, honestly.
+    Adam: To you as well. Don't give up on your career just yet, yes? You're still young.
+    My smile grows brighter at that.
+    Iris: What, and you're old?
+    Adam: I'm old [i]school[/i].
+    I hide my laugh behind my drink.
+    Iris: Thank you for cheering on me. Have a good day at work!
+<<endif>>
 <<exit_character Adam>>
-Wow, that was nice of him to cheer me up. And I got the job!
-[i]And[/i] my drink is really yummy! Everything worked out so great, I'm almost afraid to walk out and have a bird shit on me.
+It was nice of him to give me advice. And I got the job! It's a relief to know I'll have my needs covered for now.
+I sit down, satisfied, to text Aisha the good news. When I finally have a sip of my drink, I realize that turned out really yummy, too!
+Having this much luck in a single morning is almost suspicious. I'm a bit afraid to walk out and have a bird shit directly on my head.
+They say that's good luck too, though, so maybe things are just working out for me for once.
+This is nice. It feels nice. I'm glad I did come, after all.
 ===
