@@ -1,0 +1,92 @@
+﻿title: bellamy
+position: 12,12
+---
+Of course, the park is very busy today. I should've thought of that before I came, honestly.
+Everyone's trying to take advantage of the nice day out, but I'd hoped for a [i]quiet[/i] walk...
+//aquí podría interactuar con el point n click dese
+In this setting, Bellamy is easy enough to spot - a speck of dark hair and clothes over a background of nearly-neon green grass.
+He's wearing his headphones, no doubt hoping for a quiet reading session he wasn't getting without.
+I tap him on the shoulder, half-hoping to startle him. Ruffle his feathers a little. To my disappointment, he turns to me, completely unimpressed.
+Bellamy: Hello, Iris.
+I sigh.
+Iris: Hi. What are you reading?
+He flips the book over to show me the cover.
+Iris: What, really? [i]Pride and Prejudice[/i]?
+Bellamy: Is that a problem?
+Iris: I just hadn't pegged you for the type. And also...
+He tilts his head curiously, and I clear my throat a little.
+Iris: Well, I only ever see you reading literature by women. Is there a reason...?
+Bellamy: Is that so? I'd never noticed.
+I narrow my eyes at him. He absolutely noticed - what I'm not sure of is whether he does it on purpose.
+He's so hard to read, too. How much of it is performance and how much of it is just the way he is?
+He places one of his fingers between the pages as a sort of bookmark as he turns to look at me.
+Bellamy: I'm only about halfway through. Have you read it?
+-> "Of course I have!" (Lie)
+    <<if $charm >= 50>>
+    <<detour didulikeit>>
+    <<else>>
+    Bellamy frowns, and I immediately realize I shouldn't have said that.
+    Bellamy: You know, you really did not have to lie about it.
+    Iris: I...
+    Bellamy: I should get back to reading. If you'll excuse me.
+    Crap. I really fucked that one up, didn't I?
+    <<endif>>
+    //si te pilla mintiendo pierdes como mazo puntos con él y se acaba la conversación insta
+-> "Yes, I have." <<if $booksmart >= 50>>
+    <<detour didulikeit>>
+-> "I haven't, actually. How are you liking it so far?"
+    Bellamy: Oh, I think it's sort of brilliant. The characters are caricatures, but they are very loveable nevertheless.
+    -> I'll find it in the library, then.
+        <<set $booksmart += 5>>
+        //friendly points or wtv
+        Bellamy: Let me know if you do read it. We can compare impressions.
+        Iris: Oh, sure!
+    -> You should read some of it to me.
+        //flirt option
+        I smile, leaning my chin on my hand.
+        Iris: Maybe the romantic lines? How did that go, again - [i]most ardently...[/i]?
+        He smiles a little, holding the book thoughtfully near his chin.
+        Bellamy: That was the movie version. Besides, reading aloud would take an awfully long time.
+        Iris: An [i]awfully[/i] long time spent with you... Doesn't sound so bad if you ask me.
+        Bellamy: Hm. Perhaps I should invite you to come with next time, then.
+        Iris: Perhaps you should.
+-> "I'm not really big on reading."
+    //- points
+    Bellamy: Ah. That's a shame.
+    I pout, only slightly, because I [i]don't[/i] think it's a shame. However, it's suddenly clear that the conversation is going nowhere fast.
+Iris: All right, I've kept you from your book long enough. Be careful of the sun!
+He nods, already putting his headphones back on.
+Bellamy: I'll see you around.
+===
+
+title: didulikeit
+position: 12,237
+---
+Bellamy: Is that so? And how did you like it, if you don't mind me asking?
+-> "I really liked the social commentary."
+    <<set $booksmart += 5>>
+    //+ points
+    Iris: I think it's such an interesting depiction of how society worked at that time. Like a window into the past.
+    Bellamy raises his brows, seemingly impressed.
+    Bellamy: I thought so as well, but you've phrased it much better than I would've.
+-> "I really liked the romance."
+    <<set $innocence+= 5>>
+    Iris: Mr Darcy is going to forever be the only one to ever do it.
+    Bellamy: To ever do what?
+    Iris: It. You know. It's a figure of speech.
+    Bellamy: Ah.
+    Bellamy: The romance isn't personally my thing.
+    Iris: Really? So why are you reading a romance novel?
+    Bellamy: Just to see what all the fuss was about.
+-> (Smile, teasingly) "I'll tell you once you're done reading it."
+    //flirt, ++points
+    Bellamy: And why is that?
+    Iris: I'd love to compare impressions with you.
+    Iris: Maybe over drinks?
+    He blinks, seeming surprised at first - though not unpleasantly so. The smile is slow to spread over his mouth, but it's certainly there.
+    A very pleasing smile it is, too.
+    Bellamy: Right. Perhaps over drinks, then.
+    [i]Yes![/i] Success! I try to smother the smile down a little, not to look [i]too[/i] happy, but it's a little hard, to be honest.
+    Iris: Very gladly.
+<<return>>
+===

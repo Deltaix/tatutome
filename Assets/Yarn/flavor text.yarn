@@ -1,0 +1,127 @@
+title: flavor_morning
+---
+//cada línea sería una línea de texto q aparece cuando te despiertas, aleatoriamente
+//(en los días que no haya nada puesto ya por la mañana)
+//(igual para la demo se pueden escoger un par y ya)
+<<set $roll = dice(6)>>
+<<change_background Bedroom>>
+<<if $roll == 1>>
+    Ugh, I wanted to sleep a little bit longer...
+<<elseif $roll == 2>>
+    If I snooze one more time, Aisha is really going to kill me.
+<<elseif $roll == 3>>
+    Ow, the fucking sun is blinding today.
+<<elseif $roll == 4>>
+    I had a nightmare last night... ugh.
+<<elseif $roll == 5>>
+    I rub my eyes to blink myself awake, sighing. Another day ahead.
+<<elseif $roll == 6>>
+    I stretch my arms, feeling the soft crack of cramped muscles. Good morning to me, I guess.
+<<endif>>
+===
+
+title: flavor_night
+---
+//cada línea = una línea de texto q aparece al acabar el día e irse a cama, aleatoriamente
+//(a no ser que haya algo ya puesto por la noche, que creo que nunca lo hay en la demo)
+Whew, I'm beat today.
+I love my bed, man. Even though it's not really a bed...
+(Yawn.) Well, tomorrow's another day.
+Man, I really need to tidy up. Maybe tomorrow...
+I let myself fall upon the soft cushions, sighing. What a day.
+===
+//SUBIR STATS
+//a lo mejor en el parque se puede escoger entre hacer el workout fuera o hacer crafts fuera
+title: flavor_booksmart
+---
+That was such a hard passage to sort through. But it's always so rewarding!
+I don't think I've understood anything about the last three pages I've read, which is always a great sign.
+I actually loved that! Let me grab my notebook, I have to write this down...
+Wow, that was exhausting. I had to look up so many words.
+===
+title: flavor_musicality
+---
+I can't believe Jesse won't let me touch his guitar. I've gotten so good at it, too.
+
+I crack my knuckles, sighing with satisfaction. It's always really good to get some practice in. I really missed having an instrument...
+
+I can't believe they actually let me help backstage today! How cool.
+===
+title: flavor_fitness
+---
+Will it ever stop hurting after I'm done, or...?
+I guess I do feel stronger now... but at what cost.
+Hey, that workout actually wasn't bad.
+The best part is [i]always[/i] the shower afterwards.
+===
+title: flavor_crafts
+---
+Now just a few more stitches. Let me see, where'd I put...?
+Ugh, damn it! The thread got all tangled in the bag! This is going to take forever...
+
+I finished it! Yay! Wait, it actually looks cute. Should I post it...?
+
+Today I scrolled for two good hours pinning stuff on my Pointerest board.
+I feel like that was a good use of my time. For sure.
+
+I tried drawing again today. The design turned out like crap, but drawing was fun!
+
+I've been looking at runway videos for the past hour, but everything just seems so boring... Is it just me?
+
+Okay, maybe just a little more ruching on the sides... I hope Aisha doesn't mind my borrowing her sewing machine.
+===
+//añadir opción al piso de usar el puter para aprender a manejarte
+title: flavor_tech
+---
+Oh, man, I really don't understand. Why doesn't it work? Did I forget to close a div...?
+
+I've been looking at tutorials for too long. My head's gonna hurt, but at least I think I understand it now.
+
+Ugh, I genuinely don't get it. Should I just ask Adam...? No, no. I'll figure it out. Come on...
+
+I didn't think coding would be so hard, honestly. I mean, men do it all the time. How hard could it be?
+Pretty hard. But also, somewhat fun.
+
+I spent some time fiddling with the settings and I think I've made everything a bit faster now.
+
+I remember Aisha asked me to look at her laptop again. Let's see...
+Oh, that's a virus. Yep. This is gonna take a while.
+===
+title: flavor_Aisha
+---
+Aisha: Hey, love.
+Aisha: You know about music, right? Would you want to pick a track for this video?
+Iris: Oh, sure, what do you need?
+Aisha: I'm trying to promote the design, but I don't know what looks best.
+Iris: It depends on the vibe you're looking for. Let me see it.
+<<set $musicality += 5>>
+
+Iris: Hey, Aish.
+Aisha: Hello! What's up?
+Iris: What was that book you mentioned the other day? The one with the fairies, and...
+Aisha: Oh, and all the human girl kidnappings? Here, I'll show you. I didn't know you were into that, though?
+Iris: You know I'll read just about anything.
+<<set $booksmart += 5>>
+
+Aisha: Hey babe!
+Aisha: Do you want to help me out with this dress? I don't know if I should put the chiffon in or not.
+Iris: Oh, the chiffon always adds movement. But it's such a drag to work with.
+<<set $artistry += 5>>
+
+Aisha: Hey, Iris, could you help me out?
+Iris: What's up?
+Aisha: They asked us to make that portfolio website for class, but I'm so freaking lost.
+Iris: Oh, a website? I can probably help, yeah! Show me what you need done.
+<<set $tech += 5>>
+
+Aisha: Hey Iris! I was going to try out a pilates workout. It went viral a while ago, they say it's pretty cool!
+Her eyes brighten as she claps her hands together, as though with a sudden idea.
+Aisha: Wanna join?
+Iris: Oh. Hm.
+Aisha: Come on!
+Iris: Fine, fine!
+...
+Iris: Aisha... I can't... do any more...
+Aisha: Come on... we... (wheeze) We can do this...
+<<set $fitness += 5>>
+===
