@@ -76,6 +76,18 @@ public class OpenCloseWindow : MonoBehaviour
         _animateWindowCoroutine = StartCoroutine(AnimateWindow(_isOpen));
     }
 
+    public void CloseWindow()
+    {
+        if (_isOpen)
+            ToggleOpenClose();
+    }
+
+    public void OpenWindow()
+    {
+        if (!_isOpen)
+            ToggleOpenClose();
+    }
+
     private Vector2 GetOffset(AnimateToDirection direction)
     {
         switch (direction)

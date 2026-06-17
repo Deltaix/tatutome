@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,7 +32,19 @@ public class UIManager : MonoBehaviour
         public Sprite characterSprite;
     }
 
+    [System.Serializable]
+    public struct MapLocation
+    {
+        public string locationName;
+        public Button mapButton;
+        public bool availableAtDay;
+        public bool availableAtNight;
+    }
+
     public List<CharacterSpriteMap> characterSprites;
+    public List<MapLocation> locations;
+
+    private HashSet<string> unlockedLocations = new HashSet<string>();
 
     void Awake()
     {
@@ -154,9 +167,30 @@ public class UIManager : MonoBehaviour
         phone.GetComponent<OpenCloseWindow>().ToggleOpenClose();
     }
 
+    public void ClosePhone()
+    {
+        GameObject phone = GameObject.Find("Phone");
+        if (phone != null)
+        {
+            phone.GetComponent<OpenCloseWindow>().CloseWindow();
+        }
+    }
+
     public void OnMapsClick()
     {
-        GameObject.Find("Map").GetComponent<Image>().enabled = true;
+        RefreshMap();
+        CanvasGroup mapCanvasGroup = GameObject.Find("Map").GetComponent<CanvasGroup>();
+        mapCanvasGroup.alpha = 1;
+        mapCanvasGroup.interactable = true;
+        mapCanvasGroup.blocksRaycasts = true;
+    }
+
+    public void OnCloseMapClick()
+    {
+        CanvasGroup mapCanvasGroup = GameObject.Find("Map").GetComponent<CanvasGroup>();
+        mapCanvasGroup.alpha = 0;
+        mapCanvasGroup.interactable = false;
+        mapCanvasGroup.blocksRaycasts = false;
     }
 
     public void OnMsgClick()
@@ -221,6 +255,36 @@ public class UIManager : MonoBehaviour
         else
         {
             characterAnimator.Play("Fade Out");
+        }
+    }
+
+    public void UnlockPlace(string place)
+    {
+        Button foundButton = locations
+            .Find(x => x.locationName.ToLower() == place.ToLower())
+            .mapButton;
+
+        if (foundButton != null)
+        {
+            unlockedLocations.Add(place);
+        }
+        else
+        {
+            Debug.LogError($"Button for place '{place}' not found.");
+        }
+    }
+
+    private void RefreshMap()
+    {
+        bool isDaytime = GameManager.Instance.IsDay();
+
+        foreach (MapLocation location in locations)
+        {
+            bool hasBeenUnlocked = unlockedLocations.Contains(location.locationName);
+            bool isCorrectTime =
+                (isDaytime && location.availableAtDay) || (!isDaytime && location.availableAtNight);
+
+            location.mapButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
         }
     }
 }

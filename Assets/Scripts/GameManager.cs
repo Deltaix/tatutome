@@ -9,6 +9,9 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     private int currentDay;
+
+    // TODO: rework this
+    private bool currentTime; // True = Day, False = Night
     private List<Button> buttonsOnScene;
 
     private void Awake()
@@ -20,6 +23,7 @@ public class GameManager : MonoBehaviour
     public void Start()
     {
         currentDay = 1;
+        currentTime = true;
         buttonsOnScene = new List<Button>();
         StartDay();
     }
@@ -123,11 +127,18 @@ public class GameManager : MonoBehaviour
     public async void EndDay()
     {
         currentDay++;
+        currentTime = true;
+        UIManager.Instance.ClosePhone();
         await UIManager.Instance.PlayTransition(true);
         BedroomController.Instance.SetBackground("BlackBackground");
         UIManager.Instance.UpdateDayCounter();
         LoadDayData();
         await UIManager.Instance.PlayTransition(false);
+    }
+
+    public bool IsDay()
+    {
+        return currentTime;
     }
 
     public void ToggleButtons(bool activate)

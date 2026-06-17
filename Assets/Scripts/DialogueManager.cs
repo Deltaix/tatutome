@@ -49,6 +49,12 @@ public class DialogueManager : MonoBehaviour
         notification = notificationName;
     }
 
+    [YarnCommand("unlock")]
+    public static void Unlock(string place)
+    {
+        UIManager.Instance.UnlockPlace(place);
+    }
+
     private void OnEnable()
     {
         dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);
