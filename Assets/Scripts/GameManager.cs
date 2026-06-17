@@ -136,6 +136,11 @@ public class GameManager : MonoBehaviour
         await UIManager.Instance.PlayTransition(false);
     }
 
+    public void StartNight()
+    {
+        currentTime = false;
+    }
+
     public bool IsDay()
     {
         return currentTime;

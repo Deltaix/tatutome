@@ -5,7 +5,7 @@ public class DialogueManager : MonoBehaviour
 {
     private DialogueRunner dialogueRunner;
     public static DialogueManager Instance;
-    private static string notification;
+    private static string notification = "";
 
     void Awake()
     {
@@ -55,6 +55,12 @@ public class DialogueManager : MonoBehaviour
         UIManager.Instance.UnlockPlace(place);
     }
 
+    [YarnCommand("start_night")]
+    public void StartNight()
+    {
+        GameManager.Instance.StartNight();
+    }
+
     private void OnEnable()
     {
         dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);
@@ -81,6 +87,7 @@ public class DialogueManager : MonoBehaviour
 
     public void ReadNotification()
     {
-        StartNode(notification);
+        if (notification != "")
+            StartNode(notification);
     }
 }

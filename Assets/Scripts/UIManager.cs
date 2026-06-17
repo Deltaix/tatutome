@@ -260,18 +260,7 @@ public class UIManager : MonoBehaviour
 
     public void UnlockPlace(string place)
     {
-        Button foundButton = locations
-            .Find(x => x.locationName.ToLower() == place.ToLower())
-            .mapButton;
-
-        if (foundButton != null)
-        {
-            unlockedLocations.Add(place);
-        }
-        else
-        {
-            Debug.LogError($"Button for place '{place}' not found.");
-        }
+        unlockedLocations.Add(place);
     }
 
     private void RefreshMap()
