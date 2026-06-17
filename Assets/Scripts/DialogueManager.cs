@@ -56,7 +56,7 @@ public class DialogueManager : MonoBehaviour
     }
 
     [YarnCommand("start_night")]
-    public void StartNight()
+    public static void StartNight()
     {
         GameManager.Instance.StartNight();
     }
