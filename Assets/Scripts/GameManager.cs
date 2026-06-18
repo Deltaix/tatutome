@@ -120,6 +120,14 @@ public class GameManager : MonoBehaviour
         await LoadScene("MinigameScene");
     }
 
+    public async Awaitable LoadBedroom()
+    {
+        await LoadScene("BedroomScene");
+        await BedroomController.StaticChangeBackground("Bedroom");
+        UIManager.Instance.SetUIInteractable(true);
+        StartNight();
+    }
+
     private async Awaitable LoadScene(string sceneName)
     {
         await UIManager.Instance.PlayTransition(true);

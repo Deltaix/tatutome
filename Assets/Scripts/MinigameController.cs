@@ -24,6 +24,7 @@ public class MinigameController : MonoBehaviour
 
     public float minTimeToSpawn = 2f;
     public float maxTimeToSpawn = 5f;
+    public float minigameDuration = 10f;
     private float nextSpawn;
     private float spawnElapsedTime;
     private int maxClients = 8;
@@ -41,9 +42,17 @@ public class MinigameController : MonoBehaviour
     private Vector3 spawnerPosition;
 
     private bool tutorialRead = false;
+    private bool gameEnded = false;
+    private float currentTime = 0f;
 
     [SerializeField]
     private CanvasGroup canvasGroup;
+
+    [SerializeField]
+    private CanvasGroup scoreCanvasGroup;
+
+    [SerializeField]
+    private TMP_Text finalScoreText;
 
     // TODO: Clear Start grouping lines in functions
     // TODO: Replace with Awake?
@@ -70,12 +79,12 @@ public class MinigameController : MonoBehaviour
         InitializeClientsByTable();
 
         if (tutorialRead)
-            ActivateUI();
+            ActivateUI(true);
     }
 
     public void Update()
     {
-        if (tutorialRead)
+        if (tutorialRead && !gameEnded)
         {
             if (currentClients < maxClients)
             {
@@ -110,13 +119,34 @@ public class MinigameController : MonoBehaviour
             {
                 prepareFoodInterval = 0f;
             }
+
+            currentTime += Time.deltaTime;
+            if (currentTime >= minigameDuration)
+            {
+                gameEnded = true;
+                // ActivateUI(false);
+                ShowScore();
+            }
         }
-        else
+        else if (!tutorialRead)
         {
             tutorialRead = GameManager.Instance.IsTutorialRead();
             if (tutorialRead)
-                ActivateUI();
+                ActivateUI(true);
         }
+    }
+
+    public void ShowScore()
+    {
+        finalScoreText.text = finalScoreText.text + "\n" + score;
+        scoreCanvasGroup.alpha = 1;
+        scoreCanvasGroup.interactable = true;
+        scoreCanvasGroup.blocksRaycasts = true;
+    }
+
+    public void OnScoreClick()
+    {
+        GameManager.Instance.LoadBedroom();
     }
 
     public void OnCoffeeClick(Transform target)
@@ -165,10 +195,10 @@ public class MinigameController : MonoBehaviour
         }
     }
 
-    private void ActivateUI()
+    private void ActivateUI(bool activable)
     {
-        canvasGroup.interactable = true;
-        canvasGroup.blocksRaycasts = true;
+        canvasGroup.interactable = activable;
+        canvasGroup.blocksRaycasts = activable;
     }
 
     private void MoveCharacterTo(Vector3 position)
