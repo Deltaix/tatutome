@@ -3571,7 +3571,6 @@ GameObject:
   - component: {fileID: 3893607376828983825}
   - component: {fileID: 5871538026859187498}
   - component: {fileID: 276940077}
-  - component: {fileID: 9078442560055771722}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -3579,18 +3578,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &9078442560055771722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9078442560055771721}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 66fcb31c43752a84daea0c9f58dd8a1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaycastDebugger
 --- !u!222 &9168926569457596126
 CanvasRenderer:
   m_ObjectHideFlags: 0
