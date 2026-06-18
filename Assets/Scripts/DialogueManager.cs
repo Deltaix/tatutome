@@ -61,6 +61,12 @@ public class DialogueManager : MonoBehaviour
         GameManager.Instance.StartNight();
     }
 
+    [YarnCommand("tutorial_read")]
+    public static void TutorialRead()
+    {
+        GameManager.Instance.SetTutorialRead(true);
+    }
+
     private void OnEnable()
     {
         dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);
@@ -77,7 +83,11 @@ public class DialogueManager : MonoBehaviour
     {
         if (nodeName == notification)
             notification = "";
-        UIManager.Instance.SetUIInteractable(true);
+
+        if (nodeName != "tutorialcafe")
+        {
+            UIManager.Instance.SetUIInteractable(true);
+        }
     }
 
     private void OnNodeStart(string nodeName)

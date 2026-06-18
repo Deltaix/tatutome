@@ -40,6 +40,11 @@ public class MinigameController : MonoBehaviour
     private Dictionary<string, List<GameObject>> clientsByTable;
     private Vector3 spawnerPosition;
 
+    private bool tutorialRead = false;
+
+    [SerializeField]
+    private CanvasGroup canvasGroup;
+
     // TODO: Clear Start grouping lines in functions
     // TODO: Replace with Awake?
     public void Start()
@@ -63,42 +68,54 @@ public class MinigameController : MonoBehaviour
         spawnerPosition = GameObject.Find("Spawner").transform.position;
         InitializeSeats();
         InitializeClientsByTable();
+
+        if (tutorialRead)
+            ActivateUI();
     }
 
     public void Update()
     {
-        if (currentClients < maxClients)
+        if (tutorialRead)
         {
-            spawnElapsedTime += Time.deltaTime;
-            if (spawnElapsedTime >= nextSpawn)
+            if (currentClients < maxClients)
             {
-                NavMeshHit closestHit;
-                if (NavMesh.SamplePosition(spawnerPosition, out closestHit, 500, 1))
+                spawnElapsedTime += Time.deltaTime;
+                if (spawnElapsedTime >= nextSpawn)
                 {
-                    Instantiate(customerPrefab, closestHit.position, Quaternion.identity);
-                    currentClients++;
+                    NavMeshHit closestHit;
+                    if (NavMesh.SamplePosition(spawnerPosition, out closestHit, 500, 1))
+                    {
+                        Instantiate(customerPrefab, closestHit.position, Quaternion.identity);
+                        currentClients++;
+                    }
+                    else
+                    {
+                        Debug.Log("FAILED");
+                    }
+                    nextSpawn = Random.Range(minTimeToSpawn, maxTimeToSpawn);
+                    spawnElapsedTime = 0f;
                 }
-                else
-                {
-                    Debug.Log("FAILED");
-                }
-                nextSpawn = Random.Range(minTimeToSpawn, maxTimeToSpawn);
-                spawnElapsedTime = 0f;
             }
-        }
-        if (foodAvailable < 5)
-        {
-            prepareFoodInterval += Time.deltaTime;
-            if (prepareFoodInterval >= 5.0f)
+            if (foodAvailable < 5)
             {
-                foodAvailable++;
-                UpdateFoodText();
-                prepareFoodInterval -= 5.0f;
+                prepareFoodInterval += Time.deltaTime;
+                if (prepareFoodInterval >= 5.0f)
+                {
+                    foodAvailable++;
+                    UpdateFoodText();
+                    prepareFoodInterval -= 5.0f;
+                }
+            }
+            else
+            {
+                prepareFoodInterval = 0f;
             }
         }
         else
         {
-            prepareFoodInterval = 0f;
+            tutorialRead = GameManager.Instance.IsTutorialRead();
+            if (tutorialRead)
+                ActivateUI();
         }
     }
 
@@ -146,6 +163,12 @@ public class MinigameController : MonoBehaviour
                 CheckOrder();
             }
         }
+    }
+
+    private void ActivateUI()
+    {
+        canvasGroup.interactable = true;
+        canvasGroup.blocksRaycasts = true;
     }
 
     private void MoveCharacterTo(Vector3 position)

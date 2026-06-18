@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     // TODO: rework this
     private bool currentTime; // True = Day, False = Night
     private List<Button> buttonsOnScene;
+    private bool tutorialRead = false;
 
     private void Awake()
     {
@@ -22,7 +23,7 @@ public class GameManager : MonoBehaviour
 
     public void Start()
     {
-        currentDay = 1;
+        currentDay = 2;
         currentTime = true;
         buttonsOnScene = new List<Button>();
         StartDay();
@@ -114,7 +115,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public async void LoadMinigame()
+    public async Awaitable LoadMinigame()
     {
         await LoadScene("MinigameScene");
     }
@@ -136,7 +137,14 @@ public class GameManager : MonoBehaviour
         currentTime = true;
         UIManager.Instance.ClosePhone();
         await UIManager.Instance.PlayTransition(true);
-        BedroomController.Instance.SetBackground("BlackBackground");
+        if (currentDay == 1 || currentDay == 2)
+        {
+            BedroomController.Instance.SetBackground("BlackBackground");
+        }
+        else
+        {
+            BedroomController.Instance.SetBackground("BedroomBackground");
+        }
         UIManager.Instance.UpdateDayCounter();
         LoadDayData();
         await UIManager.Instance.PlayTransition(false);
@@ -171,6 +179,16 @@ public class GameManager : MonoBehaviour
     public void AddButtonsToScene(List<Button> buttons)
     {
         buttonsOnScene.AddRange(buttons);
+    }
+
+    public bool IsTutorialRead()
+    {
+        return tutorialRead;
+    }
+
+    public void SetTutorialRead(bool isRead)
+    {
+        tutorialRead = isRead;
     }
 
     [System.Serializable]

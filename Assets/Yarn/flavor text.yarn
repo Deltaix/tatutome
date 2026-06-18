@@ -4,7 +4,6 @@ title: flavor_morning
 //(en los días que no haya nada puesto ya por la mañana)
 //(igual para la demo se pueden escoger un par y ya)
 <<set $roll = dice(6)>>
-<<change_background Bedroom>>
 <<if $roll == 1>>
     Ugh, I wanted to sleep a little bit longer...
 <<elseif $roll == 2>>

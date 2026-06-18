@@ -60,7 +60,7 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        ClearOldSceneUI();
+        // ClearOldSceneUI();
 
         switch (sceneName)
         {
@@ -198,6 +198,18 @@ public class UIManager : MonoBehaviour
         DialogueManager.Instance.ReadNotification();
     }
 
+    public async void OnCoffeeShopClick()
+    {
+        OnCloseMapClick();
+        ClosePhone();
+        SetUIInteractable(false);
+        await GameManager.Instance.LoadMinigame();
+        if (!GameManager.Instance.IsTutorialRead())
+        {
+            DialogueManager.Instance.StartNode("tutorialcafe");
+        }
+    }
+
     private void ClearOldSceneUI()
     {
         foreach (Transform child in canvas.transform)
@@ -218,6 +230,7 @@ public class UIManager : MonoBehaviour
 
     public void SetUIInteractable(bool isInteractable)
     {
+        Debug.Log("entering set ui interactable: " + isInteractable);
         if (globalCanvasGroup != null)
         {
             globalCanvasGroup.alpha = isInteractable ? 1 : 0;
@@ -230,6 +243,16 @@ public class UIManager : MonoBehaviour
             currentSceneCanvasGroup.alpha = isInteractable ? 1 : 0;
             currentSceneCanvasGroup.interactable = isInteractable;
             currentSceneCanvasGroup.blocksRaycasts = isInteractable;
+        }
+    }
+
+    public void SetGlobalUIInteractable(bool isInteractable)
+    {
+        if (globalCanvasGroup != null)
+        {
+            globalCanvasGroup.alpha = isInteractable ? 1 : 0;
+            globalCanvasGroup.interactable = isInteractable;
+            globalCanvasGroup.blocksRaycasts = isInteractable;
         }
     }
 
