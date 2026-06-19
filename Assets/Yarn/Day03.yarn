@@ -62,7 +62,6 @@ Bellamy: I'll see you around.
 <<toggle_night Park>>
 <<change_background Bedroom>>
 <<add_notification notificacion_DIA4>>
-<<unlock Pub>>
 <<jump flavor_night>>
 ===
 

@@ -23,11 +23,18 @@ title: flavor_night
 ---
 //cada línea = una línea de texto q aparece al acabar el día e irse a cama, aleatoriamente
 //(a no ser que haya algo ya puesto por la noche, que creo que nunca lo hay en la demo)
-Whew, I'm beat today.
-I love my bed, man. Even though it's not really a bed...
-(Yawn.) Well, tomorrow's another day.
-Man, I really need to tidy up. Maybe tomorrow...
-I let myself fall upon the soft cushions, sighing. What a day.
+<<set $roll = dice(5)>>
+<<if $roll == 1>>
+    Whew, I'm beat today.
+<<elseif $roll == 2>>
+    I love my bed, man. Even though it's not really a bed...
+<<elseif $roll == 3>>
+    (Yawn.) Well, tomorrow's another day.
+<<elseif $roll == 4>>
+    Man, I really need to tidy up. Maybe tomorrow...
+<<elseif $roll == 5>>
+    I let myself fall upon the soft cushions, sighing. What a day.
+<<endif>>
 <<end_day>>
 ===
 //SUBIR STATS

@@ -33,7 +33,7 @@ public class UIManager : MonoBehaviour
     }
 
     [System.Serializable]
-    public struct MapLocation
+    public class MapLocation
     {
         public string locationName;
         public Button mapButton;
@@ -216,6 +216,14 @@ public class UIManager : MonoBehaviour
             DialogueManager.Instance.StartNode("bellamy");
     }
 
+    public async void OnPubClick()
+    {
+        LocationSelected();
+        await BedroomController.StaticChangeBackground("Pub");
+        if (GameManager.Instance.GetCurrentDay() == 4)
+            DialogueManager.Instance.StartNode("concierto");
+    }
+
     private void LocationSelected()
     {
         OnCloseMapClick();
@@ -298,10 +306,26 @@ public class UIManager : MonoBehaviour
         unlockedLocations.Add(place);
     }
 
-    public void ToggleNight(string location)
+    public void ToggleNight(string place)
     {
-        MapLocation mapLocation = locations.Find(x => x.locationName == location);
-        mapLocation.availableAtNight = !mapLocation.availableAtNight;
+        MapLocation foundLocation = new MapLocation();
+        foreach (MapLocation location in locations)
+        {
+            if (location.locationName == place)
+            {
+                foundLocation = location;
+                break;
+            }
+        }
+
+        if (foundLocation != null)
+        {
+            foundLocation.availableAtNight = false;
+        }
+        else
+        {
+            Debug.LogWarning($"Location '{place}' was not found in the list!");
+        }
     }
 
     private void RefreshMap()

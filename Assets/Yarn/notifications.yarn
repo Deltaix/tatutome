@@ -16,7 +16,8 @@ I think the park is closed today, but if it's nice out tomorrow, I should go tou
 title: notificacion_DIA4
 ---
 //DÍA 4: mensaje de texto del Jesse se tiene que ve ren el móvil. después de ver el mensaje (o mientras está el mensaje en pantalla) debería salir el texto con el q empieza Tradi demo.yarn
-heya. gig 2nite. u comin to cheer me on? ;P
+[i]heya. gig 2nite. u comin to cheer me on? ;P[/i]
+<<jump Tradi>>
 ===
 title: notificacion_DIA5
 ---
