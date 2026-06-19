@@ -224,6 +224,18 @@ public class UIManager : MonoBehaviour
             DialogueManager.Instance.StartNode("concierto");
     }
 
+    public async void OnGymClick()
+    {
+        LocationSelected();
+        await BedroomController.StaticChangeBackground("Gym");
+    }
+
+    public async void OnStreetClick()
+    {
+        LocationSelected();
+        await BedroomController.StaticChangeBackground("Street");
+    }
+
     private void LocationSelected()
     {
         OnCloseMapClick();

@@ -114,6 +114,10 @@ public class GameManager : MonoBehaviour
         {
             DialogueManager.Instance.StartNode("flavor_morning");
         }
+        else if (currentDay == 5)
+        {
+            DialogueManager.Instance.StartNode("notificacion_DIA5");
+        }
     }
 
     public async Awaitable LoadMinigame()

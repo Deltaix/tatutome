@@ -24,6 +24,7 @@ title: notificacion_DIA5
 //la prota se levanta pensando
 I saw the weather is going to be really nice today. It's almost summer, after all.
 I bet it'll be really pleasant in the area down the promenade. Maybe I should go for a walk later!
+<<unlock Street>>
 ===
 title: notificacion_DIA6
 ---
