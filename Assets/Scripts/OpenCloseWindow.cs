@@ -110,7 +110,6 @@ public class OpenCloseWindow : MonoBehaviour
         if (open)
             window.gameObject.SetActive(true);
 
-        Debug.Log("animating");
         _currentPosition = window.transform.position;
 
         float elapsedTime = 0;

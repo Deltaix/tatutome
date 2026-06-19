@@ -89,6 +89,7 @@ public class ClientController : MonoBehaviour
         {
             minigameController.ClearSeat(GetSeatNumber(), "Table" + tableNumber, gameObject);
             agent.SetDestination(closestHit.position);
+            seated = false;
             while (!ReachedPosition())
             {
                 yield return null;
@@ -114,6 +115,11 @@ public class ClientController : MonoBehaviour
 
     private bool ReachedPosition()
     {
+        if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
+        {
+            return true;
+        }
+
         if (!agent.pathPending)
         {
             if (agent.remainingDistance <= agent.stoppingDistance)

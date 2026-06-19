@@ -67,6 +67,12 @@ public class DialogueManager : MonoBehaviour
         GameManager.Instance.SetTutorialRead(true);
     }
 
+    [YarnCommand("toggle_night")]
+    public static void ToggleNight(string location)
+    {
+        UIManager.Instance.ToggleNight(location);
+    }
+
     private void OnEnable()
     {
         dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);

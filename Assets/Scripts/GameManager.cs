@@ -161,6 +161,10 @@ public class GameManager : MonoBehaviour
     public void StartNight()
     {
         currentTime = false;
+        if (currentDay == 3)
+        {
+            DialogueManager.Instance.StartNode("notificacion_DIA2");
+        }
     }
 
     public bool IsDay()

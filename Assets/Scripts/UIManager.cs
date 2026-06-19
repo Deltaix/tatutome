@@ -200,14 +200,27 @@ public class UIManager : MonoBehaviour
 
     public async void OnCoffeeShopClick()
     {
-        OnCloseMapClick();
-        ClosePhone();
-        SetUIInteractable(false);
+        LocationSelected();
         await GameManager.Instance.LoadMinigame();
         if (!GameManager.Instance.IsTutorialRead())
         {
             DialogueManager.Instance.StartNode("tutorialcafe");
         }
+    }
+
+    public async void OnParkClick()
+    {
+        LocationSelected();
+        await BedroomController.StaticChangeBackground("Park");
+        if (GameManager.Instance.GetCurrentDay() == 3)
+            DialogueManager.Instance.StartNode("bellamy");
+    }
+
+    private void LocationSelected()
+    {
+        OnCloseMapClick();
+        ClosePhone();
+        SetUIInteractable(false);
     }
 
     private void ClearOldSceneUI()
@@ -230,7 +243,6 @@ public class UIManager : MonoBehaviour
 
     public void SetUIInteractable(bool isInteractable)
     {
-        Debug.Log("entering set ui interactable: " + isInteractable);
         if (globalCanvasGroup != null)
         {
             globalCanvasGroup.alpha = isInteractable ? 1 : 0;
@@ -284,6 +296,12 @@ public class UIManager : MonoBehaviour
     public void UnlockPlace(string place)
     {
         unlockedLocations.Add(place);
+    }
+
+    public void ToggleNight(string location)
+    {
+        MapLocation mapLocation = locations.Find(x => x.locationName == location);
+        mapLocation.availableAtNight = !mapLocation.availableAtNight;
     }
 
     private void RefreshMap()
