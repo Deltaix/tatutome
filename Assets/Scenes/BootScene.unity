@@ -4469,6 +4469,10 @@ MonoBehaviour:
     characterSprite: {fileID: 21300000, guid: 573d2a0af54013a4fadd628b77a1a145, type: 3}
   - characterName: Jesse
     characterSprite: {fileID: 21300000, guid: f643e9ea37c7f114db2d7c6e981bcd99, type: 3}
+  - characterName: Robin
+    characterSprite: {fileID: 21300000, guid: 0b78511c508eccd49b754db8a5714afa, type: 3}
+  - characterName: Yue
+    characterSprite: {fileID: 21300000, guid: 2396624caa0b91f4f92f1df16157e3fe, type: 3}
   locations:
   - locationName: CoffeeShop
     mapButton: {fileID: 391872214}
