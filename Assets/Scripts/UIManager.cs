@@ -212,28 +212,46 @@ public class UIManager : MonoBehaviour
     {
         LocationSelected();
         await BedroomController.StaticChangeBackground("Park");
-        if (GameManager.Instance.GetCurrentDay() == 3)
+        if (GameManager.Instance.GetCurrentDay() == 3) {
             DialogueManager.Instance.StartNode("bellamy");
+        }
+        else
+        {
+            DialogueManager.Instance.StartNode("flavor_musicality");
+        }
     }
 
     public async void OnPubClick()
     {
         LocationSelected();
         await BedroomController.StaticChangeBackground("Pub");
-        if (GameManager.Instance.GetCurrentDay() == 4)
+        if (GameManager.Instance.GetCurrentDay() == 4) {
             DialogueManager.Instance.StartNode("concierto");
+        }
+        else if (GameManager.Instance.GetCurrentDay() == 7)
+        {
+            DialogueManager.Instance.StartNode("Day7_escenafinal");
+        }
+        else
+        {
+            DialogueManager.Instance.StartNode("flavor_booksmart");
+        }
     }
 
     public async void OnGymClick()
     {
         LocationSelected();
         await BedroomController.StaticChangeBackground("Gym");
+        if (GameManager.Instance.GetCurrentDay() == 6)
+            DialogueManager.Instance.StartNode("Gym_Day6");
     }
 
     public async void OnStreetClick()
     {
         LocationSelected();
         await BedroomController.StaticChangeBackground("Street");
+        if (GameManager.Instance.GetCurrentDay() == 5)
+            DialogueManager.Instance.StartNode("Street_Day5");
     }
 
     private void LocationSelected()
@@ -318,7 +336,7 @@ public class UIManager : MonoBehaviour
         unlockedLocations.Add(place);
     }
 
-    public void ToggleNight(string place)
+    public void ToggleTime(string place, bool isDay)
     {
         MapLocation foundLocation = new MapLocation();
         foreach (MapLocation location in locations)
@@ -332,7 +350,14 @@ public class UIManager : MonoBehaviour
 
         if (foundLocation != null)
         {
-            foundLocation.availableAtNight = false;
+            if (isDay)
+            {
+                foundLocation.availableAtDay = !foundLocation.availableAtDay;
+            }
+            else
+            {
+                foundLocation.availableAtNight = !foundLocation.availableAtNight;
+            }
         }
         else
         {

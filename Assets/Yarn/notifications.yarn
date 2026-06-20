@@ -29,20 +29,29 @@ I bet it'll be really pleasant in the area down the promenade. Maybe I should go
 title: notificacion_DIA6
 ---
 //notificación en el móvil procedente del gimnasio que se llama tipo... Bodyfit o 1 mierda así
-Hey, it's been a while! Did you get your reps in today?
-Remember one is better than none!
+[i]Hey, it's been a while! Did you get your reps in today?[/i]
+[i]Remember one is better than none![/i]
 //este sería el diálogo de la prota:
 Crap. I [i]have[/i] been neglecting the gym, haven't I? With job-seeking and everything...
 I hate these apps that call you out like that.
 Especially because it works on me. I actually feel bad. Maybe I will pop in for a workout today.
+<<unlock Gym>>
 ===
-title: notificacion_DIA7
+title: notificacion_DIA7_Pub
 ---
 //notificación del pub: Harmonic Revolution
-CANCEL YOUR PLANS FOR TONIGHT! The Bralettes are back in town for one night only!!
-Tix available at the booth while supplies last!
+[i]CANCEL YOUR PLANS FOR TONIGHT! The Bralettes are back in town for one night only!![/i]
+[i]Tix available at the booth while supplies last![/i]
+<<toggle_night Street>>
+<<return>>
+//preguntar a Sara
+===
+
+title: notificacion_DIA7_Shop
+---
 //notificación de la tienda: Black Rose
-Black Rose Vintage is back!
-The long wait is finally over! Our doors reopen Monday for all lovers of vintage and alternative fashion, finally back to bless your closets right on time for the new season.
-There will be goodies for the baddies that show up to the inauguration (only while supplies last!)
+[i]Black Rose Vintage is back![/i]
+[i]The long wait is finally over! Our doors reopen Monday for all lovers of vintage and alternative fashion, finally back to bless your closets right on time for the new season.[/i]
+[i]There will be goodies for the baddies that show up to the inauguration (only while supplies last!)[/i]
+<<return>>
 ===

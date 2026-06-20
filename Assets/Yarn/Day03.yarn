@@ -22,7 +22,7 @@ I narrow my eyes at him. He absolutely noticed - what I'm not sure of is whether
 He's so hard to read, too. How much of it is performance and how much of it is just the way he is?
 He places one of his fingers between the pages as a sort of bookmark as he turns to look at me.
 Bellamy: I'm only about halfway through. Have you read it?
--> "Of course I have!" (Lie)
+-> "Of course I have!" (Lie) <<if $booksmart < 50>>
     <<if $charm >= 50>>
     <<detour didulikeit>>
     <<else>>

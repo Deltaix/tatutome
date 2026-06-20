@@ -45,14 +45,16 @@ That was such a hard passage to sort through. But it's always so rewarding!
 I don't think I've understood anything about the last three pages I've read, which is always a great sign.
 I actually loved that! Let me grab my notebook, I have to write this down...
 Wow, that was exhausting. I had to look up so many words.
+<<change_background Bedroom>>
+<<jump flavor_night>>
 ===
 title: flavor_musicality
 ---
 I can't believe Jesse won't let me touch his guitar. I've gotten so good at it, too.
-
 I crack my knuckles, sighing with satisfaction. It's always really good to get some practice in. I really missed having an instrument...
-
 I can't believe they actually let me help backstage today! How cool.
+<<change_background Bedroom>>
+<<start_night>>
 ===
 title: flavor_fitness
 ---

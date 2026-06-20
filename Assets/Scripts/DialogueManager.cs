@@ -70,7 +70,13 @@ public class DialogueManager : MonoBehaviour
     [YarnCommand("toggle_night")]
     public static void ToggleNight(string location)
     {
-        UIManager.Instance.ToggleNight(location);
+        UIManager.Instance.ToggleTime(location, false);
+    }
+
+    [YarnCommand("toggle_day")]
+    public static void ToggleDay(string location)
+    {
+        UIManager.Instance.ToggleTime(location, true);
     }
 
     private void OnEnable()
