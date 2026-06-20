@@ -1,0 +1,140 @@
+title: Street_Day5
+---
+I love this part of the city. It's always so calming to walk in.
+You can still hear the sounds of the city, but this is close enough to the outskirts that they seem really far away. Sometimes, when it's windy enough, I feel like I can even hear the sound of the ocean.
+There are a few people out walking at this hour who likely had the same idea as me, since none of them seem in any hurry to get anywhere. The atmosphere is lazy, slow, and the air is fresh for this time of year.
+I breathe in and walk slowly, enjoying the peaceful night.
+//aquí puede haber el momento de interactuar con el point and click
+Among the few people in the area, near one of the benches, is a dark-haired young man I recognize.
+Yue's back is to me, but I notice the little gleam of the screen in his digicam in his hands. When I approach him, he seems oddly taciturn - though he [i]always[/i] seems oddly taciturn, to be fair.
+I think for a moment; he was so curt last time we spoke, I'd almost made up my mind not to speak to him again. But I think he might just be shy, rather than rude.
+Besides, I was rude to everyone back then too, and I would've liked to get the same chance for myself. So I decide to try again.
+Iris: Hey.
+Yue quickly turns around, as if startled, and there's the trace of a pout in the shape of his mouth when he realizes it's me.
+<<enter_character Yue>>
+Yue: Oh. It's you.
+-> "Uh, happy to see you too?"
+    <<set $charm -= 5>>
+    Rude.
+    Yue only frowns. Man, he's clearly [i]not[/i] happy to see me. Sometimes I really do wonder if I've done him some sort of terrible wrong that I've completely forgotten.
+    Or maybe he just doesn't like me, I guess. I do my best to make conversation, even though the air has been a little rarified by our mutual awkwardness.
+    Iris: So... did you have class today...?
+    He half-shrugs.
+    Yue: Yeah.
+    Iris: ... Were you busy, or...?
+    A glimpse of the digicam in his hands comes to my rescue.
+    Iris: Oh, you were taking pictures?
+    Yue: Obviously.
+-> "It's good to see you, Yue."
+    <<set $yuepoints += 5>>
+    <<set $gentleness += 5>>
+    Iris: Did you have class today?
+    He half-shrugs.
+    Yue: Yeah.
+    Iris: ... I'm sorry, were you busy?
+    He blinks, as though surprised.
+    Yue: Well - not exactly. Just...
+    Iris: Oh, you were taking pictures, weren't you? I'm sorry to interrupt.
+    I've always thought he doesn't like me much, and his demeanour seems to confirm this every time we meet. And yet, the look in his face noticeably softens.
+    Or maybe that's just me, wishful thinking. 
+    Yue: You don't have to apologize. Although...
+    Iris: Yes?
+Yue: You're blocking the light.
+Iris: Oh. Sorry.
+I start to step off, about to just say goodbye and give it up for lost, but he actually speaks again, which stops me right in my tracks.
+Yue: Since you're here, will you help me?
+Iris: What with?
+He places a lock of his fringe behind his ear with delicate, long fingers. The gesture [i]does[/i] seem shy, but his demeanour is anything but as he hands the digital camera to me.
+Yue: Take a picture of me. In this light.
+Iris: Oh! Sure.
+I'm a bit surprised, even as I take the camera from him. Ancient technology by today's standards, it seems unusually small and fragile in my hands. It had seemed bigger when Yue was holding it.
+He looks at me with those dark eyes of his, seemingly as mistrustful as I am that I might be clumsy enough to drop it.
+Yue: Don't touch the settings.
+Iris: I wasn't about to.
+<<if $tech >= 50>>
+I don't know too much about photography, granted. However, I [i]do[/i] realize the ISO is a bit too high, so I surreptitiously lower it to catch the light properly.
+He won't mind the lie if the picture turns out good, will he?
+I nod thoughtfully as he explains which button to push. Like I don't know.
+<<endif>>
+<<if $tech < 50>>
+I keep my fingers well away from the buttons as Yue tells me how to operate it - by, you know, pushing a button and pointing it at him.
+Sometimes I wish I were better with gadgets like this.
+<<endif>>
+Yue poses near the streetlamps, so naturally as to make it seem like he's not posing at all; the practiced air of someone who's done this a thousand times over in countless variations.
+Which he has, by the way. I've seen his socials.
+Yue: Get me from the waist up. Use the guidelines on the screen.
+Yue: And [i]don't[/i] put the finger on top of the flash.
+I stare at him dryly, my finger [i]conspicuously[/i] away from the flash. I know I'm older than him, but certainly not old enough for this kind of warning.
+-> "Hey, relax. I've got it, okay? I'll take a few and show you."
+    <<set $yuepoints += 5>>
+    <<set $gentleness += 5>>
+    Iris: If you don't like them, you can always berate me later, but let me do my thing now.
+    Yue blinks, as if caught off-guard.
+    Yue: ... You're right. Sorry.
+    I am very careful not to raise my brows and just take the damned picture, but I'm flabbergasted that he apologized at all.
+-> "Stop fussing, it's just a picture. It doesn't have to be perfect."
+    <<set $charm -= 5>>
+    <<set $yuepoints -= 10>>
+    <<jump failure>>
+-> "Hey, relax. I promise you look good."
+    <<set $yuepoints += 10>>
+    Iris: I barely need to do anything, really.
+    I smile, and - miracle of miracles - he does not frown back at me. Indeed, he...
+    Iris: Wow, Yue, you're actually smiling?
+    It's so small I might need glasses to see it.
+    Yue: I -
+    Iris: No, no, wait, I need to take a picture of this. I need to remember this moment.
+    Iris: Gosh, I should mark it on my calendar! What day is it?
+    And just like that, his frown is back. There is, however, a little blush that betrays his cool-boy persona.
+    Yue: You're being absurd. Just take the pictures.
+    I laugh a little, wave at him to start posing, do his thing. He tries to get back into the pose he'd struck before, but something seems to be bothering him. He fidgets, slightly, then looks at me with distrust etched in his face.
+    Yue: ... You meant that?
+    Iris: Of course. I wouldn't have said it if I didn't.
+    Yue: ...
+    He looks away, still blushing.
+    Yue: I see. Thank you.
+    I raise one brow.
+    Iris: You're very welcome.
+I take several pictures from different angles. I even try the thing I've seen him do from time to time and move the camera a bit, so the picture comes out blurry. It's moody.
+I must say, this lighting makes him look really pretty. It sets off the pale hue of his skin, and the digicam really captures the stark contrast with his hair.
+I show him afterwards, proud of my work. Yue cycles through the pictures, and I watch as his focused frown progressively smooths.
+Yue: Huh.
+Iris: So?
+Yue: They look good.
+I smile, self-satisfied.
+Iris: You're welcome.
+He doesn't smile, but he doesn't [i]not[/i] smile, either. He simply pushes hair out of his face and shoves the digicam in his pocket.
+Yue: Thanks. I'll see you around?
+Iris: Sure. Have a good day in class tomorrow.
+<<exit_character Yue>>
+He only nods, waves me goodbye with a small gesture of his hand, and I understand I've been dismissed. I snort, amused, and turn away to start a slow walk back home.
+I've hardly done anything, but I feel like I understand him a bit better now. Maybe he [i]is[/i] just shy, or too worried about how he's perceived, or...
+Maybe it's about me? Am I delusional if I think it's about me...?
+I don't know. But I...
+Hm. I might like to find out.
+<<change_background Bedroom>>
+<<add_notification notificacion_DIA6>>
+<<jump flavor_night>>
+===
+
+title: failure
+---
+Yue scowls at me. I bump his arm lightly with my elbow, trying to be playful about it.
+Iris: You don't have to be so perfectly polished all the time, you know. I'm sure the girls on your socials won't mind.
+He takes a step back from me, though, still scowling, and his voice when he next speaks has grown colder.
+Yue: You know, Iris, you are such a bigmouth.
+I open it, then close it, realizing I'd only be proving him right by speaking again. Then he takes the camera off my hands, a little harshly.
+Yue: I'll just do it myself.
+Iris: Hey, don't be like that. I said I'd help you, didn't I?
+Yue: You clearly don't care. Perhaps you'd rather be with someone else.
+Iris: What? I don't...
+Yue: Bye, Iris.
+<<exit_character Yue>>
+And just like that, I'm effectively dismissed from the conversation.
+I leave, feeling like I made things even more awkward between us - for no reason, either. But he didn't have to be so harsh about it, did he? I didn't think...
+Well, I suppose I just didn't think.
+Maybe Yue [i]really[/i] just doesn't like me.
+<<change_background Bedroom>>
+<<add_notification notificacion_DIA6>>
+<<jump flavor_night>>
+===

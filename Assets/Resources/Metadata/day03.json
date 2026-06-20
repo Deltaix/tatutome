@@ -1,0 +1,29 @@
+{
+  "weather": "SUNNY",
+  "specialEvents": [],
+  "notifications": ["PARK_NOTIFICATION"],
+  "periods": [
+    {
+      "time": "day",
+      "availableLocations": [
+        {
+          "locationName": "COFFEE_SHOP",
+          "extraCharacters": []
+        },
+        {
+          "locationName": "PARK",
+          "extraCharacters": ["REALISM"]
+        }
+      ]
+    },
+    {
+      "time": "night",
+      "availableLocations": [
+        {
+          "locationName": "PARK",
+          "extraCharacters": []
+        }
+      ]
+    }
+  ]
+}

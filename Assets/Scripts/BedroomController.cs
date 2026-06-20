@@ -1,11 +1,35 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using Yarn.Unity;
 
 public class BedroomController : MonoBehaviour
 {
+    public static BedroomController Instance { get; private set; }
+
+    [SerializeField]
+    private Image background;
+
+    [SerializeField]
+    private List<Button> buttons;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
 
     private void Start()
     {
         UIManager.Instance.LoadSceneUI("BedroomScene");
+        GameManager.Instance.AddButtonsToScene(buttons);
     }
 
     public void OnBedClick()
@@ -31,5 +55,37 @@ public class BedroomController : MonoBehaviour
     public void OnSofaClick()
     {
         DialogueManager.Instance.StartNode("SofaDialogue");
+    }
+
+    public void OnMinigameClick()
+    {
+        GameManager.Instance.LoadMinigame();
+    }
+
+    [YarnCommand("change_background")]
+    public static async Awaitable StaticChangeBackground(string backgroundName)
+    {
+        if (Instance != null)
+            await Instance.ChangeBackground(backgroundName);
+    }
+
+    private async Awaitable ChangeBackground(string backgroundName)
+    {
+        string backgroundResource = backgroundName + "Background";
+        await UIManager.Instance.PlayTransition(true);
+        SetBackground(backgroundResource);
+        await UIManager.Instance.PlayTransition(false);
+    }
+
+    public void SetBackground(string backgroundResource)
+    {
+        Sprite sprite = Resources.Load<Sprite>($"Backgrounds/{backgroundResource}");
+        background.sprite = sprite;
+        background.transform.SetAsFirstSibling();
+    }
+
+    public List<Button> GetButtons()
+    {
+        return buttons;
     }
 }

@@ -5,6 +5,7 @@ public class DialogueManager : MonoBehaviour
 {
     private DialogueRunner dialogueRunner;
     public static DialogueManager Instance;
+    private static string notification = "";
 
     void Awake()
     {
@@ -28,5 +29,87 @@ public class DialogueManager : MonoBehaviour
     public static void EndDay()
     {
         GameManager.Instance.EndDay();
+    }
+
+    [YarnCommand("enter_character")]
+    public static void EnterCharacter(string characterName)
+    {
+        UIManager.Instance.ShowCharacter(characterName, true);
+    }
+
+    [YarnCommand("exit_character")]
+    public static void ExitCharacter(string characterName)
+    {
+        UIManager.Instance.ShowCharacter(characterName, false);
+    }
+
+    [YarnCommand("add_notification")]
+    public static void AddNotification(string notificationName)
+    {
+        notification = notificationName;
+    }
+
+    [YarnCommand("unlock")]
+    public static void Unlock(string place)
+    {
+        UIManager.Instance.UnlockPlace(place);
+    }
+
+    [YarnCommand("start_night")]
+    public static void StartNight()
+    {
+        GameManager.Instance.StartNight();
+    }
+
+    [YarnCommand("tutorial_read")]
+    public static void TutorialRead()
+    {
+        GameManager.Instance.SetTutorialRead(true);
+    }
+
+    [YarnCommand("toggle_night")]
+    public static void ToggleNight(string location)
+    {
+        UIManager.Instance.ToggleTime(location, false);
+    }
+
+    [YarnCommand("toggle_day")]
+    public static void ToggleDay(string location)
+    {
+        UIManager.Instance.ToggleTime(location, true);
+    }
+
+    private void OnEnable()
+    {
+        dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);
+        dialogueRunner.onNodeStart.AddListener(OnNodeStart);
+    }
+
+    private void OnDisable()
+    {
+        dialogueRunner.onNodeComplete.RemoveListener(OnNodeComplete);
+        dialogueRunner.onNodeStart.RemoveListener(OnNodeStart);
+    }
+
+    private void OnNodeComplete(string nodeName)
+    {
+        if (nodeName == notification)
+            notification = "";
+
+        if (nodeName != "tutorialcafe")
+        {
+            UIManager.Instance.SetUIInteractable(true);
+        }
+    }
+
+    private void OnNodeStart(string nodeName)
+    {
+        UIManager.Instance.SetUIInteractable(false);
+    }
+
+    public void ReadNotification()
+    {
+        if (notification != "")
+            StartNode(notification);
     }
 }

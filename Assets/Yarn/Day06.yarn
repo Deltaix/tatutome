@@ -1,0 +1,201 @@
+//i dont know why the play this node is not showing in these ones
+title: Gym_Day6
+---
+It's been a while since I last came. I've been slacking off a little, what with looking for a job and all, but I really do like to come here.
+It's not top of the line, certainly - a far cry from the more modern gyms in the city center, full of newfangled machines and... air conditioning...
+But it's cozy here! There are never too many people, of course, and...
+It's cheaper. It's just cheaper.
+The girl at the desk - Emma, I think? - is admittedly a perk. She's always really enthusiastic and supportive. When I come in, she stops what she's doing to greet me by name.
+Receptionist: Oh hey, Iris! It's good to see you!
+I'm about to reply when I notice the person who's at the desk, filling out what I can only assume are the sign-up forms. I can't believe my eyes at first, and by the look of it, neither can he.
+For a full five seconds, we stare at each other in silence, until our brains catch up to what we're actually seeing.
+Iris: Robin??
+<<enter_character Robin>>
+Robin: Iris? What the fuck?
+Iris: What the fuck yourself! What are you doing here?
+Robin: What are [i]you[/i] doing here!
+His ears are going red, and I can't help but stare at him, completely dumbfounded. He's the last person I ever expected to meet at the [i]gym[/i].
+Bellamy or Adam, for sure. I know they come here quite often, and - well. It shows. But Robin? Back in school, the gym teacher didn't know who he was, he skipped so often.
+Iris: I'm - going to work out. Obviously.
+Robin blushes harder.
+Robin: Now? You're going to work out now?
+I stare at him in disbelief. Emma the receptionist clears her throat, the smile stubbornly still on her face.
+Receptionist: Ah, so... I take it you know each other?
+-> "Unfortunately."
+    <<set $gentleness -= 5>>
+    Robin rolls his eyes at the receptionist. She does not lose her smile, but she's clearly starting to doubt whether the fact that we know each other is a good thing.
+    To be fair, I feel the same way.
+    Iris: I know him from school.
+    Robin: And she's just as small as she was back then.
+    I look at the breadth of his shoulders with an unimpressed brow.
+    Iris: So are you.
+    Robin: Shut up.
+    He turns back to Emma, who by now looks like she very much wants the conversation to end, and fills out the rest of the forms.
+-> "We're friends."
+    <<set $sociability += 5>>
+    //+points
+    Or we used to be, anyway, back then. But the gym's receptionist doesn't have to know all our life history, does she?
+    Receptionist: Is that so, how nice!
+    Robin: Uh.
+    Receptionist: Then you can work out together!
+    Robin: Uh, I don't know if...
+    Iris: Oh, that's fine, I don't think we will.
+    Robin looks at me questioningly.
+    Iris: I bet he couldn't keep up.
+    Robin: What? No way. I totally could.
+    I turn to Emma, confidentially.
+    Iris: He totally couldn't. Took him the entire hour to run the mile. I always had to carry his backpack when he got tired.
+    Emma blinks at me, the smile faltering a little, but Robin scoffs, ears reddening.
+    Robin: Would you stop lying to people?
+    Receptionist: Um, if you could just...
+    She points at the places still left to fill in the forms, and Robin hurries to finish filling them in. I laugh, feeling a little sheepish.
+-> (Blush) "We, uh..."
+    <<set $charm -= 5>>
+    I don't know why I can't finish the sentence. It's a perfectly innocuous question. But... it's just more complicated than I'd like, with Robin.
+    We [i]do[/i] know each other from way back, and things used to be so easy then. Now, though, after so many years...
+    It feels like I don't know him after all.
+    Seeing me stammer, Robin smiles.
+    <<set $robinpoints += 10>>
+    Robin: We went to school together.
+    Receptionist: Aw, really? How nice. Now you can work out together.
+    I feel myself blush harder.
+    Iris: Oh, I don't know if...
+    Robin: Maybe we will. Won't we, Iris?
+    I look at him with my brows raised, but he's already gone back to finishing the forms on the table, an easy smile on his face now.
+I stare at him as I wait for him to finish, for the receptionist to hand him his key. I should get on and start my routine for the day, but I still find myself lingering.
+Iris: ... So what made you decide to come?
+Robin: Nothing.
+I roll my eyes and make to leave.
+Iris: Yeah, okay, Robin. Good talk.
+Robin: No, wait, I...
+He curses under his breath, scratching his neck sheepishly.
+Robin: I just... saw you doing it, so I thought...
+-> Because of me? That feels a little strange.
+    <<set $robinpoints -= 10>>
+    <<set $charm -= 5>>
+    Iris: Oh.
+    I say that, and stand there awkwardly. I didn't think he - I mean, that's...
+    I didn't know he still gave a shit, honestly. It feels... it's just confusing, honestly. He's so hot one day and so cold the next, and we haven't really spoken since...
+    He scowls, his lips shaping into a pout.
+    Robin: Well, you don't have to look so put off about it.
+    Iris: I'm not! I'm just - surprised, I guess?
+    Iris: We haven't really talked all that much since...
+    Robin: What, since we were at school?
+    He scoffs a little, shaking his head.
+    Robin: You know, if you don't want to talk to me, you can just say that.
+    Iris: No, that isn't...
+    But he doesn't even let me finish the sentence.
+    Robin: It's fine. We can't go back to the way it was. I understand that.
+    Robin: Have a good workout, yeah?
+    <<exit_character Robin>>
+    And just like that, he leaves.
+    <<jump end>>
+-> Because of me? That's so cute.
+    //flirt
+    <<set $robinpoints += 10>>
+    Iris: Aw, Robin! Cute.
+    Robin grimaces, his nose wrinkling.
+    Robin: Cute?
+    Iris: Don't tell me you actually want to be workout buddies! I'm so touched!
+    Robin: Oh my god, shut up. I'll just never come back here again.
+    I laugh, noticing the way his ears have reddened again.
+    Iris: No, no, come on. I'd love to work out with you, if you want.
+    Robin: ... What, for real?
+    Iris: Of course! I'd love to catch up as well.
+    He seems to think on this for a moment, then nods, as though convincing himself of something.
+    Robin: Yeah. Yeah, we could do that.
+Robin: ... So what's up with you? I haven't seen you in a while.
+Iris: Well, I...
+I don't know if I should go too much into it, to be honest. Robin is a good guy, but we haven't... I mean, I don't know if we're really [i]friends[/i] anymore.
+-> Vent to him a little.
+    Iris: Well, to be honest, it's been hard. I found a job at the café...
+    Robin: Oh, that's good, isn't it? The café in your street?
+    Iris: Yeah. But it's not going to cut it for rent, and I really wanted to move out of Aisha's house. You know, leave her alone and have my own space and everything.
+    Robin: So why don't you?
+    I pause.
+    Iris: Sorry, why don't I what?
+    Robin: Move out. You said you wanted your space, no? So just look for something and move.
+    I stare at him for a second.
+    You know, sometimes I almost forget he comes from an affluent background. It's good to see that he's still so ready to remind me.
+    Iris: Robin.
+    Robin: What?
+    Iris: ... 
+    Robin: ...
+    I'm really gonna have to tell him directly, aren't I?
+    Iris: I don't have the money to move out.
+    Robin: Oh.
+    Robin: Well, you know I'd be happy to help you out, right?
+    Iris: Help me out with [i]rent[/i]. Don't be absurd.
+    God. How can someone be so out of touch with reality? I almost envy him.
+    Robin: I'm serious.
+    Iris: I know you're serious. It's still a no, you idiot.
+    Robin shrugs, as if this somehow were just me being ridiculous and not a perfectly rational thing to say.
+    Robin: All right. You know where to find me, though.
+    Iris: I know where to find you for more incredibly out of touch takes, yes.
+    Robin: And if you need any help.
+    I soften a little at this, smiling.
+    Iris: And that. Now I'm going to go because it's getting late.
+    Robin: Okay, okay, fine. Have a good workout, yeah?
+    <<exit_character Robin>>
+    I watch him leave with my hands on my hips. I'm still not sure I'll ever understand this man, or if we're even really friends, but his heart is probably in the right place after all.
+    <<jump end>>
+-> Say something neutral and change the subject.
+    Iris: Ah, you know. I'm fine. I got a job at the café for now.
+    Robin: Oh, that's good, isn't it? The café in your street?
+    Iris: Yeah. It's something to do, and I could always use the money.
+    I shrug, nonchalantly. I sort of don't want to go into any more detail about it. Much less at the entrance of the gym.
+    Iris: How about you?
+    Robin looks at me suspiciously.
+    Iris: What?
+    Robin: You don't actually want to talk to me, do you?
+    Iris: I...
+    It's not that, not really, but before I can explain myself, he only shakes his head.
+    <<if $robinpoints <= 3>>
+        Robin: It's fine. We can't go back to the way it was. I understand that.
+        Robin: Have a good workout, yeah?
+        <<exit_character Robin>>
+        He turns his back on me and leaves, just like that.
+        I almost want to stop him, but I have no idea what I'd even say. He's right, after all. It can't go back to the way it was.
+        <<jump end>>
+    <<endif>>
+    <<if $robinpoints >= 3>>
+        Robin: It's fine. We can't go back to the way it was. I understand that.
+        Iris: I...
+        He looks at me, and there is a sort of earnestness in his face that I have rarely ever seen.
+        Robin: But I want to try, Iris. Do you?
+        Iris: I...
+        -> "I'd like that."
+            <<set $robinpoints += 10>>
+            He smiles, brighter than I remember him ever smiling before.
+            Robin: Okay. Good.
+            Almost tentatively, I smile back.
+            Iris: Yeah?
+            Robin: Yeah. I'll talk to you soon, okay?
+            I put a lock of hair behind my ear, suddenly a little embarrassed. His entire face changes when he's smiling. He looks - cute.
+            Iris: Okay. See you.
+            Robin: Have a good workout!
+            <<exit_character Robin>>
+            He turns to leave, and I am left watching, wondering what all of this possibly means.
+            <<jump end>>
+        -> "I don't know."
+            <<set $robinpoints -= 10>>
+            Robin winces, and I have to look away, embarrassed.
+            I just don't - this is not something I'd expected to think about before pulling barbells. It feels - unfair, almost.
+            Robin: Fine. Yeah.
+            Before I can think of anything else to say, he turns to leave.
+            Robin: Have a good workout.
+            <<exit_character Robin>>
+            Just like that. I almost want to stop him, but he's right, after all. It can't go back to the way it was.
+            <<jump end>>
+    <<endif>>
+===
+title: end
+---
+I sigh, hoisting my gym bag up on my shoulder, and finally walk into the gym. I'm determined to put the whole thing out of my mind and do well for myself today, even if I can barely remember my routine by now.
+<<set $fitness += 10>>
+Ugh. Everything hurts like a bitch.
+Note to self - do [i]not[/i] stop going to the gym for so long again.
+<<toggle_day CoffeeShop>>
+<<start_night>>
+<<change_background Bedroom>>
+===

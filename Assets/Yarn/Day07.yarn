@@ -1,0 +1,307 @@
+title: Day7_morning
+---
+I stretch my arms as high as they'll go, my back cramping in protest. Damn, I really need to go to the gym more.
+Or else stop sleeping on a sofa bed. I guess that'd work too.
+I sigh, and as I roll the kinks out of my neck, my phone dings with a notification.
+//enseñar notif
+<<detour notificacion_DIA7_Pub>>
+Oh, the Bralettes? I've never seen them live, but I listen to them on Spoofy sometimes. They're like, really popular for an underground band.
+Iris: Hey, Aish, did you see? The Bralettes are playing the Hare tonight.
+Aisha: What!
+She bursts into my pseudo-room, her eyes sparkling.
+<<enter_character Aisha>>
+Aisha: I fucking love the Bralettes! Can we go? Please? Are there even still tickets left?
+Iris: Oh, I didn't know you liked them that much. If you want, I have free ti-
+Aisha squeals and immediately jumps on top of me, smothering me into a hug.
+Aisha: FOR REAL? Oh, Iris, I knew you'd pull through! I knew you had to be my bestie for a reason!
+I try to speak, but I'm smothered in Aisha's strong arms and a mouthful of her braids.
+Aisha: How exciting! Oh, but what are we going to wear? I have to pull up an outfit immediately!
+Iris: You don't need to wear anything special - you know the Hare's sort of lowkey.
+Aisha: Bah, nonsense. People pull up in questionable outfits, sure, but they pull up hard. Besides, when have you ever seen [i]me[/i] be lowkey?
+<<exit_character Aisha>>
+Fair point. Then I'll need to pull up in a decent outfit too...
+Ugh, but I really have nothing to wear lately. Maybe now that I have a half-decent salary I can actually start renovating my closet.
+Speaking of...
+//poner de nuevo el teléfono
+I've heard there's this vintage boutique... I think Aisha mentioned it a couple times. Aha!
+//enseñar la noti de la tienda
+<<detour notificacion_DIA7_Shop>>
+There it is! Wow, they have quite a few followers... And it's still closed. Crap.
+Unfortunate that I can't get me a new outfit for tonight, but that just means I'll really have to check it out on Monday!
+===
+
+title: Day7_escenafinal
+---
+<<change_background Pub>>
+The queue for the Hare is longer than I'd expected. It seems the Bralettes [i]are[/i] quite as popular as the notification suggested. The whole time we've been here waiting, though, Aisha has been smiling so wide that I wonder her cheeks don't hurt.
+<<enter_character Aisha>>
+Aisha: It's been a while since we last went out together, hasn't it?
+Iris: Huh. I don't think we ever [i]did[/i] go partying together...
+Aisha: Exactly!
+That makes me laugh. I'm happy to see her so enthusiastic. Truth be told, I'm...
+-> A little nervous.
+    <<set $sociability -= 5>>
+    Precisely because it's the first time in a good while. I don't even know if I ever went out partying at all after I moved here. But whenever an event like this happens at the pub on a weekend, everyone in the area always comes out to enjoy it.
+    It's a very nice feeling of community, and it's always good to see so many people I know. Because I have, actually, come to meet a lot of new people, and that's been really helping me come back out of my shell.
+    It's still a little difficult to socialize, of course, but... it's comforting to think there'll be people I know. And there's always Aisha, of course.
+    Iris: Thank you for coming with me today.
+    I know there's lots of other friends she could be hanging out with, but it's gratifying to be chosen.
+    Aisha: Aw, don't be silly! You know I love hanging out with you.
+    Aisha: Besides, you got us free tickets!
+    I smile, feeling a little full of myself. I'm proud to be treating her to something for once.
+    Iris: I'm just really good at networking.
+-> Excited to hang out and see everyone.
+    <<set $sociability += 5>>
+    My heartbeat is loud in my ears, but not from anxiety at all. Whenever an event like this happens at the pub on a weekend, everyone in the area always comes out to enjoy it.
+    It's a very nice feeling of community, and it's always good to see so many people I know. Because I have, actually, come to meet a lot of new people, and that's been really helping me come back out of my shell.
+    Iris: I'm excited too.
+    Aisha: I mean, The Bralettes, Iris! Ahh, I can't wait! I can't believe you got us free tickets.
+    I smile, feeling a little full of myself. I'm proud to be treating her to something for once.
+    Iris: I'm just really good at networking.
+-> Excited to see someone in particular.
+    <<set $innocence += 5>>
+    Whenever an event like this happens at the pub on a weekend, everyone in the area always comes out to enjoy it. It's a very nice feeling of community, and it's always good to see so many people I know.
+    Because I have, actually, come to meet a lot of new people, and that's been really helping me come back out of my shell. But...
+    I find myself hoping, heart fluttering, for a certain person to be there tonight. It'd be good to talk again, and maybe... well, it's not entirely delusional to think of more. Or is it...?
+    I suddenly yelp, startled by Aisha poking an index finger into my side.
+    Aisha: Are you blushing?
+    Iris: What? No!
+    Aisha: Holy shit, you totally are. And just who are you blushing over, I wonder?
+    Iris: I was [i]not[/i]! Over anybody!
+    Aisha: Oh, sure, keep your secrets, doll. You know I'll find out eventually.
+    She will, too - but she doesn't have to know right now. This is... it's nothing. It's silly. I'm being silly, that's all.
+I hand the bouncer both of our pretty pink tickets, courtesy of Jesse. I know he meant for me to use these to see him play, but I'm sure he won't mind... or, what he doesn't know won't hurt him.
+The bouncer stamps the backs of both our hands and hands us the free drink vouchers, which Aisha appreciatively raises her brows at.
+Aisha: The drinks too? You've certainly got friends in high places, love!
+Iris: Dealing with Jesse [i]had[/i] to have some sort of perk.
+The low bass of the kick drum greets us as soon as we're through the door. The Bralettes are already all set on stage, doing the sound checks. The room is a lot fuller than it was the other day, the air electric and pepole abuzz with laughter and excitement.
+I'd never seen them live, so I'm a little surprised to see four girls barely older than us onstage. They're all dressed in black, but each with their own distinct style. The singer, a girl who I'm sure must be practically my age, looks just like the protagonist of a shoujo manga, with her deep red lipstick and gothy jewelry.
+Look at that. Young people, just like me, finding something to live for. Pursuing their dreams...
+Aisha's voice near my ear shakes me off.
+Aisha: Hey, do you mind if we go up to the front? I would really like to see them up close!
+Iris: Oh, sure. You go ahead, though! I wanna look around a bit first.
+Aisha: Okay! Will you get us drinks? Pretty please?
+I smile, taking her voucher from her hand.
+Iris: Yeah, sure. Rum-coke?
+Aisha: You know it, bestie! Thanks a bunch!
+<<exit_character Aisha>>
+And off to the front she goes, with a little pep in her step. Right then, the concert starts, and the room boils with cheers and applause.
+Singer: Good night, Hare - you already know who the fuck we are! Let's fucking roll! One, two -
+They are loud and proud, without a doubt. People are going crazy for their first song, which is one of their better-known singles. Even through the throng of people, I can see the shape of Aisha's braids jumping up and down near the stage.
+I have some time to myself before she'll miss me.
+// preguntar a Sara
+Oh wow, looks like everyone is here tonight. Who should I talk to?
+-> Jesse
+    <<jump Jesseconvo>>
+-> Robin
+    <<jump Robinconvo>>
+-> Bellamy
+    <<jump Bellamyconvo>>
+-> Adam
+    <<jump Adamconvo>>
+-> Yue
+    <<jump Yueconvo>>
+-> Aisha
+    <<jump Aishaconvo>>
+//Point and cliqué, están todos los chiquitos hanging out aquí, puedes decidir hablar con uno. también puedes hablar con aisha si eres amiga
+===
+title: Jesseconvo
+---
+<<enter_character Jesse>>
+<<if $jessepoints >= 10>>
+    Jesse: Well look who decided to spend a Friday night out for a change.
+    He smiles brilliantly, showing me all of his very white teeth. His canines are rather sharp; it makes him look... oh.
+    I swallow. It makes him look [i]good[/i].
+    Jesse: And just when I'm not onstage! I'm hurt, Sharpie. Real hurt.
+    I shake my head, recovering as smoothly as I can.
+    Iris: Oh, I'm sure you'll get over it quick once a pretty enough girl makes doe eyes at you.
+    Jesse smiles in a way that feels dangerous, which makes me realize he's gotten really quite close to me in the last few seconds. If I didn't know better, I'd say he's making doe eyes at me himself.
+    Because I know better. Right?
+    Jesse: What if I want only one [i]particular[/i] pretty girl to look at me, though?
+    Iris: You - really want me to believe that?
+    He pouts, charmingly.
+    Jesse: Your lack of trust is real hurtful, babe. I'll have you know I'm actually very much a reformed man. In fact...
+    Jesse: Iris?
+    Jesse: ... Yo, what's up? You good?
+    <<exit_character Jesse>>
+    <<jump elputodelex>>
+<<elseif $jessepoints < 10>>
+    Jesse: Well, look at that. I didn't think you were coming, Sharpie.
+    Iris: To be fair, I didn't think I was coming, either. My flatmate really likes The Bralettes, though.
+    Jesse: Ah, your famous Aisha... and are you going to introduce me?
+    Iris: You wish, you sleaze.
+    Jesse: Well, have you asked if she [i]wants[/i] to be introduced to me?
+    Iris: Obviously not. I wouldn't wish you upon my worst enemy.
+    Jesse: Ouch. You know, you're never going to get a boyfriend being so prickly. Men don't appreciate...
+    Jesse: Iris?
+    Jesse: ... Yo, what's up? You good?
+    <<exit_character Jesse>>
+    <<jump elputodelex>>
+<<endif>>
+===
+title: Robinconvo
+---
+<<enter_character Robin>>
+<<if $robinpoints >= 10>>
+    He actually smiles when he sees me, which is rare enough that I feel my heart do a little somersault.
+    Iris: Hey, Robin. I didn't know you liked The Bralettes?
+    Robin: Nah, not my scene, but some guys from work were having drinks. I didn't expect to find you here either, you know.
+    I shrug, smiling right back at him. This is - it's almost like it was back when we were younger, and it sort of makes me feel all warm and fuzzy inside.
+    I'm sure that's all it is.
+    Iris: Aisha really likes them.
+    Robin: Oh, your flatmate?
+    Iris: Yeah! She's off to the front, but I should totally introduce you later! So has work been good, or...?
+    He groans, running a hand through his already-messy hair.
+    Robin: Ugh, no, it's been a real drag. I have [i]so[/i] many fucking e-mails to answer, I don't even know where to start, but my project manager's actually going to kill me if...
+    Robin: Iris?
+    Robin: Hey, Iris, you okay?
+    <<exit_character Robin>>
+    <<jump elputodelex>>
+<<elseif $robinpoints < 10>>
+    Robin: Oh. Hey.
+    Iris: Hey, Robin. I'm sorry about the other day. I...
+    His frown softens, but he immediately shakes his head.
+    Robin: Nah, you're fine. You know, just... Just forget about it, yeah?
+    I was actually hoping to talk it over, but... I guess it's not the time or place. I shouldn't make this awkward.
+    Iris: So, how have you... been?
+    Great going, Iris. Damn.
+    Robin: Fine. Yeah. Just... Out with some guys from work.
+    Iris: Oh! How's work, then?
+    He groans at this, messing up his already-messy hair with one hand.
+    Robin: Ugh, such a drag. I have [i]so[/i] many fucking e-mails to answer, I don't even know where to start, but my project manager's actually going to kill me if...
+    Robin: Iris?
+    Robin: Hey, Iris, you okay?
+    <<exit_character Robin>>
+    <<jump elputodelex>>
+<<endif>>
+===
+title: Bellamyconvo
+---
+<<enter_character Bellamy>>
+<<if $bellamypoints >= 10>>
+    Bellamy: Oh, hi, Iris. Bit loud, isn't it?
+    He leans over to hear my response, and - fuck, he smells good.
+    I smile, trying to pretend I'm just making conversation and not at all being a creep who's inhaling his cologne.
+    Iris: Not really your scene, I take it?
+    He grimaces a little.
+    Bellamy: Not really. The drink makes it bearable, though.
+    Iris: So why'd you come tonight?
+    Bellamy: I was invited, but...
+    Iris: What, don't tell me you're with someone? Am I keeping you?
+    I'm trying really hard not to allow any jealousy to show. Bellamy smiles, though - a wonderfully tilted line that sets my heart aflutter.
+    Bellamy: You aren't. In fact, I'm glad you came over.
+    Iris: Are you now?
+    I'd been trying to be coy, but I can't really keep the smile off my voice, not with his cologne and his closeness making me half dizzy.
+    Bellamy: Is it so surprising? I'll have you know, since we spoke the other day, I've been thinking. I'd...
+    Bellamy: Iris?
+    Bellamy: What's wrong?
+    <<exit_character Bellamy>>
+    <<jump elputodelex>>
+<<elseif $bellamypoints < 10>>
+    Bellamy: Oh, good night, Iris.
+    I can barely hear him over the sound of the music, so I lean a little closer.
+    Iris: Hey, Bellamy. Not your scene, I take it?
+    He grimaces a little.
+    Bellamy: Not quite. The drink makes it bearable, though.
+    Iris: So why'd you come, then?
+    Bellamy rolls his eyes, crossing his arms with what seems like annoyance. Seemingly not directed at me, though.
+    Bellamy: A few friends invited me, but I didn't think it was going to be this type of...
+    Bellamy: Iris?
+    Bellamy: What's wrong?
+    <<exit_character Bellamy>>
+    <<jump elputodelex>>
+<<endif>>
+===
+title: Adamconvo
+---
+<<enter_character Adam>>
+<<if $adampoints >= 10>>
+    Adam: Ah, if it isn't my would-be programmer in training.
+    I laugh, almost a giggle, giddy with his use of the word [i]my[/i]. Only as giddy as anyone in front of him would be, I think, but I feel like a schoolgirl for a second, and it's - a little disarming.
+    [i]For the love of god please don't let me embarrass myself in front of this man.[/i]
+    Iris: I have a long way to go for that still! You know, Adam, I didn't think you'd be a fan of the Bralettes.
+    Adam: Not quite. This type of music... 
+    He shakes his head with a sort of sadness that reminds me of a grandather ruing the current state of the world.
+    Iris: Now, sir, don't tell me you're going to speak boomer at me.
+    Adam laughs, and the sound of it - even through the stringent guitaring in the background - sends pleasant tingles down my spine.
+    Adam: I just can't really get it. This type of subculture is only popular because of the aesthetics, but back in my day, grunge bands used to be a lot more...
+    Adam: Iris? What's the matter?
+    <<exit_character Adam>>
+    <<jump elputodelex>>
+<<elseif $adampoints < 10>>
+    Adam: Ah, Iris. I see you've come to enjoy the noise.
+    I wrinkle my nose at him, amused.
+    Iris: Noise? Come now, old man. Don't yell at the youngsters for having a bit of fun.
+    Adam: I'll have you know I'm only about seven years older than you.
+    I nod, sagely.
+    Iris: Ancient. Practically dust.
+    Adam shakes his head at my antics, a bit of a frown wrinkling his forehead.
+    Adam: I just can't really understand it. It's only popular because of the aesthetics, but back in my day, grunge bands had...
+    Adam: Iris? What's the matter?
+    <<exit_character Adam>>
+    <<jump elputodelex>>
+<<endif>>
+===
+title: Yueconvo
+---
+<<enter_character Yue>>
+<<if $yuepoints >= 10>>
+    Iris: Hey! I didn't think I'd see you here tonight!
+    Yue looks at me with only slightly raised brows.
+    Yue: And why is that, exactly?
+    Iris: Well, I know you like more melodic type music, so I thought...
+    Yue doesn't really smile, but I don't think I'm imagining the way his eyes crinkled a little. A twinkle of the light, perhaps. I don't know.
+    I think I'm looking at him way too intently.
+    Yue: You knew that, did you?
+    Iris: Well, most of the bands you share are a lot chiller than this!
+    Yue: You'd be correct. I just...
+    He shrugs a little.
+    Yue: I thought there might be something interesting going on tonight. But I've been...
+    Yue: ... Iris?
+    Yue: What's the matter? What's wrong?
+    <<exit_character Yue>>
+    <<jump elputodelex>>
+<<elseif $yuepoints < 10>>
+    Iris: Hey! I didn't think I'd see you here tonight!
+    Yue: Oh.
+    Moodily, he actually pushes his fringe [i]into[/i] his face instead of away, seemingly avoiding my eyes.
+    Yue: I didn't think I'd see you either.
+    Iris: Oh.
+    Damn, I feel like I'm bothering him. Maybe I made a mistake coming over at all. I should probably just...
+    Yue: ...?
+    Yue: Iris? What's...?
+    <<exit_character Yue>>
+    <<jump elputodelex>>
+<<endif>>
+===
+title: Aishaconvo
+---
+I finally decide to stop dithering around noticing who is and isn't here, and just go get the drink Aisha wanted, as well as something for myself - both with plenty of ice. It's already getting hot in here, and not just because the music really is fire.
+I am making my way to the front, where Aisha is, very carefully protecting both of the glasses from the arms and elbows of overexcited dancers. Ow, that one's gonna bruise...
+My friend actually stops yelling the lyrics and smiles widely as soon as she spots me - and, no doubt, the drinks in my hands.
+<<enter_character Aisha>>
+Aisha: Thank you so much, Iris! Ugh, I'm already sweating bullets.
+I know she must be telling the truth, but you genuinely cannot even notice that there's even a braid out of place.
+Iris: Are you having fun, at least?
+Aisha: Are you kidding? This is a blast!
+I smile as widely as she is, because I am really very glad she's enjoying herself so much. And, as the concert goes on and we laugh and jump and scream together, I realize that I honestly haven't had this much fun in ages, even though I don't know most of the lyrics.
+Aisha: Oh! Oh! Come on, Iris, you [i]have[/i] to know the lyrics to this one. [i]I need your love...[/i]!
+Aisha: Iris?
+Aisha: Iris! Hey! What's...?
+<<exit_character Aisha>>
+<<jump elputodelex>>
+===
+title: elputodelex
+---
+I know I'm being spoken to, but I can't really hear any of it over the sudden ringing in my ears. It was just a glance - I really only looked away for a moment, and then I thought I must've seen wrong, so I...
+I made the mistake of looking again. And it really was him. Ryan.
+I don't know why this has made my heart catch in my throat and made me unable to speak or move. Maybe it's the fact that I haven't seen or spoken to him in two years, since we dated at the beginning of uni.
+Maybe it's the girl he's dancing so closely with. The same man who wouldn't take me out for dinner, wouldn't even allow me to meet his friends, like he was embarrassed - the same now kissing his new girlfriend in public like she's...
+Like she's everything I wasn't.
+No. No, I... this is ridiculous. We only dated for a couple months, it was short and it wasn't even [i]good[/i] and I... I...
+I am a fool who's nearly crying at the club because - what? Because I saw something I shouldn't even care about? Something that hurts when it shouldn't?
+I'm embarrassing myself over [i]nothing[/i] in front of someone who... who actually matters to me? God, this is pathetic. I have to do something. I have to say something. Anything, but the music is too loud, the bass of the drums indistinguishable from the heartbeat in my ears, and I cannot make my throat work the words out.
+I think it cannot possibly get worse, but oh, am I only ever wrong.
+Ryan: Iris? Is that you?
+<<change_background Black>>
+===

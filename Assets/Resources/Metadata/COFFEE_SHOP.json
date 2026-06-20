@@ -1,0 +1,20 @@
+{
+  "name": "COFFEE_SHOP",
+  "actions": ["BUY", "WORK"],
+  "characters": [
+    {
+      "name": "SIGILISM",
+      "dialogueNode": null
+    },
+    {
+      "name": "REALISM",
+      "dialogueNode": null
+    },
+    {
+      "name": "COFFEE_NPC_1",
+      "dialogueNode": "COFFEE_NPC_START"
+    }
+  ],
+  "stock": ["CHAI", "MOCCHA", "MATCHA", "LATTE"],
+  "interactions": ["DOOR", "COUNTER"]
+}
