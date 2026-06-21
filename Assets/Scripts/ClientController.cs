@@ -16,8 +16,19 @@ public class ClientController : MonoBehaviour
     [SerializeField]
     private float seconds = 20f;
 
+    [SerializeField]
+    public Sprite[] clientSprites;
+
+    private SpriteRenderer spriteRenderer;
+
     void Start()
     {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        if (clientSprites.Length > 0 && spriteRenderer != null)
+        {
+            int randomIndex = Random.Range(0, clientSprites.Length);
+            spriteRenderer.sprite = clientSprites[randomIndex];
+        }
         spawnerPosition = transform.position;
         minigameController = GameObject
             .Find("MinigameController")
@@ -32,6 +43,21 @@ public class ClientController : MonoBehaviour
 
     void Update()
     {
+        if (agent != null && spriteRenderer != null)
+        {
+            if (agent.velocity.x > 0.1f)
+            {
+                spriteRenderer.flipX = true;
+            }
+            else if (agent.velocity.x < -0.1f)
+            {
+                spriteRenderer.flipX = false;
+            }
+            else if (ReachedPosition())
+            {
+                FaceTable();
+            }
+        }
         if (seated)
         {
             patience -= Time.deltaTime * (100 / seconds);
@@ -49,6 +75,18 @@ public class ClientController : MonoBehaviour
             tableNumber = (GetSeatNumber() + 1) / 2;
             CreateOrder();
             seated = true;
+        }
+    }
+
+    private void FaceTable()
+    {
+        if (GetSeatNumber() % 2 == 0)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else
+        {
+            spriteRenderer.flipX = true;
         }
     }
 

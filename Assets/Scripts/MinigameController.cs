@@ -18,7 +18,10 @@ public class MinigameController : MonoBehaviour
     private int foodAvailable;
     private float prepareFoodInterval;
     private NavMeshAgent agent;
+
+    // TODO: should character have its own script?
     private GameObject character;
+    private SpriteRenderer characterRenderer;
     private string lastPositionName;
     private string targetPositionName;
 
@@ -40,6 +43,9 @@ public class MinigameController : MonoBehaviour
     private List<int> freeSeats;
     private Dictionary<string, List<GameObject>> clientsByTable;
     private Vector3 spawnerPosition;
+
+    [SerializeField]
+    private List<GameObject> allTables;
 
     private bool tutorialRead = true;
     private bool gameEnded = false;
@@ -68,6 +74,7 @@ public class MinigameController : MonoBehaviour
         foodAvailable = 5;
         coffeePrepared = false;
         character = GameObject.Find("Player");
+        characterRenderer = character.GetComponent<SpriteRenderer>();
         lastPositionName = "";
         agent = character.GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
@@ -84,6 +91,17 @@ public class MinigameController : MonoBehaviour
 
     public void Update()
     {
+        if (agent != null && characterRenderer != null)
+        {
+            if (agent.velocity.x > 0.1f)
+            {
+                characterRenderer.flipX = true;
+            }
+            else if (agent.velocity.x < -0.1f)
+            {
+                characterRenderer.flipX = false;
+            }
+        }
         if (tutorialRead && !gameEnded)
         {
             if (currentClients < maxClients)

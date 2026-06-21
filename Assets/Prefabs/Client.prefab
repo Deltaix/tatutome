@@ -31,7 +31,7 @@ RectTransform:
   m_GameObject: {fileID: 844344763908152071}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -91,7 +91,7 @@ SpriteRenderer:
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 0.4470588, b: 0.77867556, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -99,7 +99,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!195 &787876944143930918
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -182,6 +182,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b3262ed780621a489dee449dc1b1a1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  seconds: 20
+  clientSprites:
+  - {fileID: 21300000, guid: bc0a359c4a223a34bb9378570f84a25b, type: 3}
+  - {fileID: 21300000, guid: 3f7fdc2a061e8f443bea18e60c16eb5a, type: 3}
+  - {fileID: 21300000, guid: 1137ddd01c686294a912ee6716a6617e, type: 3}
+  - {fileID: 21300000, guid: 4fe8bac30d8a3a14e9aee077649bee41, type: 3}
+  - {fileID: 21300000, guid: 2fb94578d1d663e42acdab5bc8da98f4, type: 3}
+  - {fileID: 21300000, guid: 33f216b9c9e48764c8fd7f8e9b6ba916, type: 3}
 --- !u!50 &1467633242142958480
 Rigidbody2D:
   serializedVersion: 5
