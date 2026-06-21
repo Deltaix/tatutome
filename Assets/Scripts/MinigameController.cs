@@ -41,7 +41,7 @@ public class MinigameController : MonoBehaviour
     private Dictionary<string, List<GameObject>> clientsByTable;
     private Vector3 spawnerPosition;
 
-    private bool tutorialRead = false;
+    private bool tutorialRead = true;
     private bool gameEnded = false;
     private float currentTime = 0f;
 
@@ -171,6 +171,7 @@ public class MinigameController : MonoBehaviour
 
     public void OnDefaultClick(Transform target)
     {
+        Debug.Log("going to: " + target.name);
         targetPositionName = target.name;
         MoveCharacterTo(target.position);
     }
