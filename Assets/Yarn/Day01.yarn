@@ -15,6 +15,12 @@ title: Intro
 //ROMANCEPUNTOS
 <<declare $adampoints = 0>>
 <<declare $robinpoints = 0>>
+
+<<declare $metadam = false>>
+<<declare $metbellamy = false>>
+<<declare $metjesse = false>>
+<<declare $metyue = false>>
+<<declare $metrobin = false>>
 Aisha: Iris! Are you ready yet?
 Iris: Just finishing up!
 //fade in al baño

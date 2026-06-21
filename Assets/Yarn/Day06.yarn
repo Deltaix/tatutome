@@ -191,6 +191,7 @@ I don't know if I should go too much into it, to be honest. Robin is a good guy,
 ===
 title: end
 ---
+<<set $metrobin = true>>
 I sigh, hoisting my gym bag up on my shoulder, and finally walk into the gym. I'm determined to put the whole thing out of my mind and do well for myself today, even if I can barely remember my routine by now.
 <<set $fitness += 10>>
 Ugh. Everything hurts like a bitch.

@@ -97,6 +97,7 @@ Ha. Some poor girl that'd be. No thanks.
 I still pocket the tickets, though.
 Iris: I'll take the free drink - again. Thanks for the beer.
 Jesse: No problem, Sharpie. Be seein' you.
+<<set $metjesse = true>>
 <<jump endconvo>>
 ===
 

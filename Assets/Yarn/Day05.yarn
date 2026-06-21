@@ -106,6 +106,7 @@ Iris: You're welcome.
 He doesn't smile, but he doesn't [i]not[/i] smile, either. He simply pushes hair out of his face and shoves the digicam in his pocket.
 Yue: Thanks. I'll see you around?
 Iris: Sure. Have a good day in class tomorrow.
+<<set $metyue = true>>
 <<exit_character Yue>>
 He only nods, waves me goodbye with a small gesture of his hand, and I understand I've been dismissed. I snort, amused, and turn away to start a slow walk back home.
 I've hardly done anything, but I feel like I understand him a bit better now. Maybe he [i]is[/i] just shy, or too worried about how he's perceived, or...

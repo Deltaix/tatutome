@@ -91,15 +91,15 @@ They are loud and proud, without a doubt. People are going crazy for their first
 I have some time to myself before she'll miss me.
 // preguntar a Sara
 Oh wow, looks like everyone is here tonight. Who should I talk to?
--> Jesse
+-> Jesse <<if $metjesse is true>>
     <<jump Jesseconvo>>
--> Robin
+-> Robin <<if $metrobin is true>>
     <<jump Robinconvo>>
--> Bellamy
+-> Bellamy <<if $metbellamy is true>>
     <<jump Bellamyconvo>>
--> Adam
+-> Adam <<if $metadam is true>>
     <<jump Adamconvo>>
--> Yue
+-> Yue <<if $metyue is true>>
     <<jump Yueconvo>>
 -> Aisha
     <<jump Aishaconvo>>

@@ -124,6 +124,7 @@ Iris: Ha! Well, I wish you luck with that.
     Iris: Thank you for cheering on me. Have a good day at work!
 <<endif>>
 <<exit_character Adam>>
+<<set $metadam = true>>
 It was nice of him to give me advice. And I got the job! It's a relief to know I'll have my needs covered for now.
 I sit down, satisfied, to text Aisha the good news. When I finally have a sip of my drink, I realize that turned out really yummy, too!
 Having this much luck in a single morning is almost suspicious. I'm a bit afraid to walk out and have a bird shit directly on my head.

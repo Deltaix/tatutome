@@ -58,6 +58,7 @@ Bellamy: I'm only about halfway through. Have you read it?
 Iris: All right, I've kept you from your book long enough. Be careful of the sun!
 He nods, already putting his headphones back on.
 Bellamy: I'll see you around.
+<<set $metbellamy = true>>
 <<exit_character Bellamy>>
 <<toggle_night Park>>
 <<change_background Bedroom>>
