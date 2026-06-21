@@ -113,7 +113,6 @@ Maybe it's about me? Am I delusional if I think it's about me...?
 I don't know. But I...
 Hm. I might like to find out.
 <<change_background Bedroom>>
-<<add_notification notificacion_DIA6>>
 <<jump flavor_night>>
 ===
 
@@ -135,6 +134,5 @@ I leave, feeling like I made things even more awkward between us - for no reason
 Well, I suppose I just didn't think.
 Maybe Yue [i]really[/i] just doesn't like me.
 <<change_background Bedroom>>
-<<add_notification notificacion_DIA6>>
 <<jump flavor_night>>
 ===
