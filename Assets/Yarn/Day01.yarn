@@ -46,7 +46,7 @@ Aisha: Aw, look at you! Even put on jewelry and everything!
     I blush a little, pleased.
 Aisha: Let's go, then! Oh, I'm so excited for sushi!
 <<exit_character Aisha>>
-<<change_background Black>>
+<<change_background Sushi>>
 Iris: Oh my god, this is [i]so[/i] good! I'd forgotten how yummy this place is.
 <<enter_character Aisha>>
 Aisha: Well, you'd better eat up, then! It's my treat tonight.
@@ -75,6 +75,7 @@ I laugh that off, but start thinking about it as Aisha pays for both of us.
 I really [i]could[/i] use the money, couldn't I?
 I chat idly with Aisha on the way home; she's preoccupied with her midterms coming up soon, and I'm preoccupied with the job opening.
 She encourages me to apply again, but I'm still hesitant.
+<<start_night>>
 <<change_background Bedroom>>
 ... Even as I open the door to my room that is really a spare guest room and not meant to be lived in.
 I'm sleeping on my friend's sofa bed at twenty-three, so I guess I [i]really[/i] need some cash flow stat.
