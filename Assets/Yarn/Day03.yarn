@@ -1,8 +1,8 @@
 ﻿title: bellamy
 position: 12,12
 ---
-Of course, the park is very busy today. I should've thought of that before I came, honestly.
-Everyone's trying to take advantage of the nice day out, but I'd hoped for a [i]quiet[/i] walk...
+Of course, the park is very busy today. I should've thought of that before I came, honestly. Even though the sun is about to set, people are still trying to take advantage of the nice weather.
+I'd hoped for a [i]quiet[/i] walk... Whatever.
 //aquí podría interactuar con el point n click dese
 In this setting, Bellamy is easy enough to spot - a speck of dark hair and clothes over a background of nearly-neon green grass.
 He's wearing his headphones, no doubt hoping for a quiet reading session he wasn't getting without.
@@ -22,7 +22,7 @@ I narrow my eyes at him. He absolutely noticed - what I'm not sure of is whether
 He's so hard to read, too. How much of it is performance and how much of it is just the way he is?
 He places one of his fingers between the pages as a sort of bookmark as he turns to look at me.
 Bellamy: I'm only about halfway through. Have you read it?
--> "Of course I have!" (Lie) <<if $booksmart < 50>>
+-> "Of course I have!" (Lie) <<if $booksmart < 5>>
     <<if $charm >= 50>>
     <<detour didulikeit>>
     <<else>>
@@ -33,17 +33,17 @@ Bellamy: I'm only about halfway through. Have you read it?
     Crap. I really fucked that one up, didn't I?
     <<endif>>
     //si te pilla mintiendo pierdes como mazo puntos con él y se acaba la conversación insta
--> "Yes, I have." <<if $booksmart >= 50>>
+-> "Yes, I have." <<if $booksmart >= 5>>
     <<detour didulikeit>>
 -> "I haven't, actually. How are you liking it so far?"
     Bellamy: Oh, I think it's sort of brilliant. The characters are caricatures, but they are very loveable nevertheless.
     -> I'll find it in the library, then.
         <<set $booksmart += 5>>
-        //friendly points or wtv
+        <<set $bellamypoints += 5>>
         Bellamy: Let me know if you do read it. We can compare impressions.
         Iris: Oh, sure!
     -> You should read some of it to me.
-        //flirt option
+        <<set $bellamypoints += 10>>
         I smile, leaning my chin on my hand.
         Iris: Maybe the romantic lines? How did that go, again - [i]most ardently...[/i]?
         He smiles a little, holding the book thoughtfully near his chin.
@@ -52,7 +52,7 @@ Bellamy: I'm only about halfway through. Have you read it?
         Bellamy: Hm. Perhaps I should invite you to come with next time, then.
         Iris: Perhaps you should.
 -> "I'm not really big on reading."
-    //- points
+    <<set $bellamypoints -= 10>>
     Bellamy: Ah. That's a shame.
     I pout, only slightly, because I [i]don't[/i] think it's a shame. However, it's suddenly clear that the conversation is going nowhere fast.
 Iris: All right, I've kept you from your book long enough. Be careful of the sun!
@@ -61,6 +61,7 @@ Bellamy: I'll see you around.
 <<set $metbellamy = true>>
 <<exit_character Bellamy>>
 <<toggle_night Park>>
+<<start_night>>
 <<change_background Bedroom>>
 <<jump flavor_night>>
 ===
@@ -71,7 +72,7 @@ position: 12,237
 Bellamy: Is that so? And how did you like it, if you don't mind me asking?
 -> "I really liked the social commentary."
     <<set $booksmart += 5>>
-    //+ points
+    <<set $bellamypoints += 5>>
     Iris: I think it's such an interesting depiction of how society worked at that time. Like a window into the past.
     Bellamy raises his brows, seemingly impressed.
     Bellamy: I thought so as well, but you've phrased it much better than I would've.
@@ -85,7 +86,7 @@ Bellamy: Is that so? And how did you like it, if you don't mind me asking?
     Iris: Really? So why are you reading a romance novel?
     Bellamy: Just to see what all the fuss was about.
 -> (Smile, teasingly) "I'll tell you once you're done reading it."
-    //flirt, ++points
+    <<set $bellamypoints += 10>>
     Bellamy: And why is that?
     Iris: I'd love to compare impressions with you.
     Iris: Maybe over drinks?

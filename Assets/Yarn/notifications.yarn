@@ -9,8 +9,8 @@ title: notificacion_DIA2
 ---
 //al acabar el primer turno en el café puede notificar el parque para el día siguiente
 Well, that first shift wasn't too bad, but that was [i]exhausting[/i]. I'm not used to the café yet, but it was actually kind of fun.
-I thought I might take a walk and clear my head a little, but the park is closed, I think.
-I think the park is closed today, but if it's nice out tomorrow, I should go touch some grass.
+Hm, it's still early. I think I'll take a walk, clear my head a little.
+Maybe go to the park. I should probably go touch some grass.
 <<unlock Park>>
 ===
 title: notificacion_DIA4

@@ -6,18 +6,19 @@ There are a few people out walking at this hour who likely had the same idea as 
 I breathe in and walk slowly, enjoying the peaceful night.
 //aquí puede haber el momento de interactuar con el point and click
 Among the few people in the area, near one of the benches, is a dark-haired young man I recognize.
-Yue's back is to me, but I notice the little gleam of the screen in his digicam in his hands. When I approach him, he seems oddly taciturn - though he [i]always[/i] seems oddly taciturn, to be fair.
+Yue's back is to me, but I notice the little gleam of a digicam's screen in his hands. When I approach him, he seems oddly taciturn - though he [i]always[/i] seems oddly taciturn, to be fair.
 I think for a moment; he was so curt last time we spoke, I'd almost made up my mind not to speak to him again. But I think he might just be shy, rather than rude.
-Besides, I was rude to everyone back then too, and I would've liked to get the same chance for myself. So I decide to try again.
+Keyword [i]might[/i], but I myself was rude to everyone back then, too. I would've liked to have the same chance, so I decide to try again today.
 Iris: Hey.
 Yue quickly turns around, as if startled, and there's the trace of a pout in the shape of his mouth when he realizes it's me.
 <<enter_character Yue>>
 Yue: Oh. It's you.
--> "Uh, happy to see you too?"
+-> "Happy to see you too?"
     <<set $charm -= 5>>
     Rude.
     Yue only frowns. Man, he's clearly [i]not[/i] happy to see me. Sometimes I really do wonder if I've done him some sort of terrible wrong that I've completely forgotten.
-    Or maybe he just doesn't like me, I guess. I do my best to make conversation, even though the air has been a little rarified by our mutual awkwardness.
+    Or maybe he just doesn't like me, I guess. Or anyone? Maybe he's a misanthrope...
+    I do my best to make conversation, even though the air has been a little rarified by our mutual awkwardness.
     Iris: So... did you have class today...?
     He half-shrugs.
     Yue: Yeah.
@@ -100,11 +101,14 @@ I must say, this lighting makes him look really pretty. It sets off the pale hue
 I show him afterwards, proud of my work. Yue cycles through the pictures, and I watch as his focused frown progressively smooths.
 Yue: Huh.
 Iris: So?
-Yue: They look good.
+Yue: They look pretty good.
 I smile, self-satisfied.
 Iris: You're welcome.
 He doesn't smile, but he doesn't [i]not[/i] smile, either. He simply pushes hair out of his face and shoves the digicam in his pocket.
-Yue: Thanks. I'll see you around?
+Yue: Thanks. I'll -
+He pauses. I tilt my head at him, curious.
+Iris: Yes?
+Yue: I'll see you around?
 Iris: Sure. Have a good day in class tomorrow.
 <<set $metyue = true>>
 <<exit_character Yue>>
@@ -113,27 +117,30 @@ I've hardly done anything, but I feel like I understand him a bit better now. Ma
 Maybe it's about me? Am I delusional if I think it's about me...?
 I don't know. But I...
 Hm. I might like to find out.
+<<start_night>>
 <<change_background Bedroom>>
 <<jump flavor_night>>
 ===
 
 title: failure
 ---
-Yue scowls at me. I bump his arm lightly with my elbow, trying to be playful about it.
+I bump his arm lightly with my elbow, trying to be playful about it.
 Iris: You don't have to be so perfectly polished all the time, you know. I'm sure the girls on your socials won't mind.
-He takes a step back from me, though, still scowling, and his voice when he next speaks has grown colder.
-Yue: You know, Iris, you are such a bigmouth.
-I open it, then close it, realizing I'd only be proving him right by speaking again. Then he takes the camera off my hands, a little harshly.
-Yue: I'll just do it myself.
+Yue, however, frowns at me. He takes a step back and shakes his head; his voice, when he next speaks, has grown colder.
+Yue: Just leave it.
+I open my mouth as though to speak, but he takes the camera off my hands, only a little harshly.
+Yue: I'll do it myself.
 Iris: Hey, don't be like that. I said I'd help you, didn't I?
-Yue: You clearly don't care. Perhaps you'd rather be with someone else.
-Iris: What? I don't...
-Yue: Bye, Iris.
+Yue: No, it's fine. You don't understand, anyway.
+Iris: What? What don't I...?
+But he doesn't look back, hiding his face from mine. He sounds - disappointed?
+Yue: Go home, Iris.
 <<exit_character Yue>>
 And just like that, I'm effectively dismissed from the conversation.
 I leave, feeling like I made things even more awkward between us - for no reason, either. But he didn't have to be so harsh about it, did he? I didn't think...
 Well, I suppose I just didn't think.
 Maybe Yue [i]really[/i] just doesn't like me.
+<<start_night>>
 <<change_background Bedroom>>
 <<jump flavor_night>>
 ===

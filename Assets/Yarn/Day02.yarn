@@ -14,8 +14,8 @@ I still remember the last time I tried to pull this. Aisha did come in the room 
 I didn't sleep as much as I would've liked, to be honest. I was a little nervous, I think, and I was - dreaming.
 //escenario baño. podemos dejar escoger el escenario en casa
 <<change_background Bathroom>>
-Aisha is still using the bathroom this morning. She's finishing up her makeup, as stylish and beautiful as ever.
 <<enter_character Aisha>>
+Aisha is still using the bathroom this morning. She's finishing up her makeup, as stylish and beautiful as ever.
 Aisha: Look who dragged herself out of bed! I'm so proud.
 I answer with a muffled mumble, and she laughs as she scoots over to give me an inch of space over the sink, just enough for me to wash the sleep off my eyes.
 I step back to run a quick brush through my hair as she finishes her eyeliner with a sharp flick of her wrist. 
@@ -133,4 +133,48 @@ This is nice. It feels nice. I'm glad I did come, after all.
 <<unlock CoffeeShop>>
 <<start_night>>
 <<change_background Bedroom>>
+<<jump PisoDay2>>
+===
+title: PisoDay2
+---
+Man, that was really something, wasn't it?
+I'm a bit nervous about my first shift tomorrow, but I'm sure I'll do fine. It's not like serving coffee is very hard...
+Is it?
+Anyway, I have some time left this evening still. I should...
+-> Read something.
+    <<set $booksmart += 5>>
+    Oh, so Mr Darcy wanted to give her the letter.
+    ...
+    Mr Wickham did what!?
+    Oh my god. I can't believe him.
+    ...
+    Shit, it's this late already? Oh, but it's getting good. Maybe just a couple more pages before bed...
+    <<end_day>>
+-> Make some art.
+    <<set $artistry += 5>>
+    It's been a while since I last picked up a pen. It used to bring up unpleasant memories, but...
+    Well, if I'm going to start over, then I should probably start over with this too. I used to love doing it, so...
+    For tonight, I just copy a few designs I'd saved on Pointerest, getting lost in the little details.
+    It turned out a little shitty, but it was nice to draw again. Maybe next time I can make something new. Or even try a new artsy hobby - I think that'd be nice, too.
+    <<end_day>>
+-> Yap with Aisha.
+    I knock on Aisha's door and find her sitting at her desk.
+    <<enter_character Aisha>>
+    Aisha: Hey, love! How was your day?
+    Iris: Good! I got the job, actually.
+    Aisha: Really!? Oh, good for you, Iris! I knew you could do it!
+    Iris: I wasn't anywhere near so certain, but thanks! I start tomorrow.
+    Aisha: Tomorrow already? You should probably go to bed early, then.
+    Iris: Ugh, Aish, I only just got home.
+    She laughs, apologetically.
+    Aisha: Okay, okay! Since you're here, would you mind helping me out?
+    Iris: What's up?
+    Aisha: There's something up with my laptop today. I was trying to save part of our project for finals, and then it all crashed. Now I can't find it.
+    Iris: I don't know if I can help much, but let me see...
+    <<exit_character Aisha>>
+    <<set $tech += 5>>
+    It takes us both a while of struggling and cursing technology, but we manage to find the file and even recover the text she'd lost when it crashed.
+    I do my best to clean up her computer afterwrads, but I'm not as confident with it as I'd like.
+    Damn. Maybe I [i]should[/i] sign up for Adam's classes after all.
+    <<end_day>>
 ===

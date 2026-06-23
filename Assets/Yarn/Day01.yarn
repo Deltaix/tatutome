@@ -7,15 +7,17 @@ title: Intro
 <<declare $charm = 50>>
 <<declare $gentleness = 50>>
 //SKILLS
-<<declare $booksmart = 50>>
-<<declare $fitness = 50>>
-<<declare $tech= 50>>
-<<declare $musicality = 50>>
-<<declare $artistry = 50>>
+<<declare $booksmart = 0>>
+<<declare $fitness = 0>>
+<<declare $tech= 0>>
+<<declare $musicality = 0>>
+<<declare $artistry = 0>>
 //ROMANCEPUNTOS
 <<declare $adampoints = 0>>
 <<declare $robinpoints = 0>>
-
+<<declare $jessepoints = 0>>
+<<declare $bellamypoints = 0>>
+<<declare $yuepoints = 0>>
 <<declare $metadam = false>>
 <<declare $metbellamy = false>>
 <<declare $metjesse = false>>
@@ -23,14 +25,12 @@ title: Intro
 <<declare $metrobin = false>>
 Aisha: Iris! Are you ready yet?
 Iris: Just finishing up!
-//fade in al baño
 <<change_background Bathroom>>
 I'm in front of the bathroom mirror, focused on applying an amount of mascara that's probably unnecessary. We're just going out for dinner, after all.
 But we're celebrating Aisha's great grade in the design project that's been dragging her through hell for this past month, and I haven't dolled up in so long, I just...
 Well. Would you look at that? I look... good. I look - alive!
 That's what fresh air and rebuilding your life does to you, I guess.
 I certainly couldn't have done this a month ago. Even just getting out of bed felt like an impossible feat.
-// placeholder de Aisha, BG del piso (cocina, por ejemplo, que me la imagino junto a la puerta de salida)
 <<change_background Kitchen>>
 <<enter_character Aisha>>
 Aisha: Aw, look at you! Even put on jewelry and everything!
@@ -99,9 +99,9 @@ Sighing, I decide to check my phone and look at the job listing after all.
 
 title: CoffeeShopOpeningNotification
 ---
-IF YOU CAN MAKE A HALF-DECENT LATTE, PLEASE RESPOND TO THIS AD.
-A Latte of Love recently reopened its doors bigger and better than ever, and we are in dire need of new baristas.
-Please send your CV to h0tcoffeeX0X0@bigmail.com or come by the shop to be considered!
+[i]IF YOU CAN MAKE A HALF-DECENT LATTE, PLEASE RESPOND TO THIS AD.[/i]
+[i]A Latte of Love recently reopened its doors bigger and better than ever, and we are in dire need of new baristas.[/i]
+[i]Please send your CV to h0tcoffeeX0X0@bigmail.com or come by the shop to be considered![/i]
 Iris: Well. That's certainly a direct approach.
 Iris: Oh, shoot, the pay's actually not bad at all...
 Still. Customer service...

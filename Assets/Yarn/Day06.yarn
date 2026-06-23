@@ -193,6 +193,7 @@ title: end
 ---
 <<set $metrobin = true>>
 I sigh, hoisting my gym bag up on my shoulder, and finally walk into the gym. I'm determined to put the whole thing out of my mind and do well for myself today, even if I can barely remember my routine by now.
+<<change_background Black>>
 <<set $fitness += 10>>
 Ugh. Everything hurts like a bitch.
 Note to self - do [i]not[/i] stop going to the gym for so long again.
