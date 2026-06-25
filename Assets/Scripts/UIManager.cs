@@ -212,12 +212,13 @@ public class UIManager : MonoBehaviour
     {
         LocationSelected();
         await BedroomController.StaticChangeBackground("Park");
-        if (GameManager.Instance.GetCurrentDay() == 3) {
+        if (GameManager.Instance.GetCurrentDay() == 3)
+        {
             DialogueManager.Instance.StartNode("bellamy");
         }
         else
         {
-            DialogueManager.Instance.StartNode("flavor_musicality");
+            DialogueManager.Instance.StartNode("flavor_booksmart");
         }
     }
 
@@ -225,7 +226,8 @@ public class UIManager : MonoBehaviour
     {
         LocationSelected();
         await BedroomController.StaticChangeBackground("Pub");
-        if (GameManager.Instance.GetCurrentDay() == 4) {
+        if (GameManager.Instance.GetCurrentDay() == 4)
+        {
             DialogueManager.Instance.StartNode("concierto");
         }
         else if (GameManager.Instance.GetCurrentDay() == 7)
@@ -234,7 +236,7 @@ public class UIManager : MonoBehaviour
         }
         else
         {
-            DialogueManager.Instance.StartNode("flavor_booksmart");
+            DialogueManager.Instance.StartNode("flavor_musicality");
         }
     }
 
@@ -243,7 +245,13 @@ public class UIManager : MonoBehaviour
         LocationSelected();
         await BedroomController.StaticChangeBackground("Gym");
         if (GameManager.Instance.GetCurrentDay() == 6)
+        {
             DialogueManager.Instance.StartNode("Gym_Day6");
+        }
+        else
+        {
+            DialogueManager.Instance.StartNode("flavor_fitness");
+        }
     }
 
     public async void OnStreetClick()
@@ -251,7 +259,13 @@ public class UIManager : MonoBehaviour
         LocationSelected();
         await BedroomController.StaticChangeBackground("Street");
         if (GameManager.Instance.GetCurrentDay() == 5)
+        {
             DialogueManager.Instance.StartNode("Street_Day5");
+        }
+        else
+        {
+            DialogueManager.Instance.StartNode("flavor_street");
+        }
     }
 
     private void LocationSelected()
