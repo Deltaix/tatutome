@@ -19,6 +19,11 @@ public class ClientController : MonoBehaviour
     [SerializeField]
     public Sprite[] clientSprites;
 
+    public GameObject speechBubbleObject;
+    public SpriteRenderer iconSpriteRenderer;
+    public Sprite coffeeSprite;
+    public Sprite croissantSprite;
+
     private SpriteRenderer spriteRenderer;
 
     void Start()
@@ -98,6 +103,7 @@ public class ClientController : MonoBehaviour
     private void CreateOrder()
     {
         // TODO: change hasCoffee to Order function
+        /*
         bool hasCoffee = false;
         if (Random.Range(0f, 1f) < 0.5)
         {
@@ -118,10 +124,30 @@ public class ClientController : MonoBehaviour
             "my order, coffee: " + order.typeOfCoffee + ", number of foods: " + order.numberOfFoods
         );
         patience = 100;
+        */
+
+        if (Random.Range(0f, 1f) < 0.5)
+        {
+            order.typeOfCoffee = "coffee";
+            order.coffeeServed = false;
+            order.numberOfFoods = 0;
+            iconSpriteRenderer.sprite = coffeeSprite;
+        }
+        else
+        {
+            order.typeOfCoffee = "none";
+            order.coffeeServed = true;
+            order.numberOfFoods = 1;
+            iconSpriteRenderer.sprite = croissantSprite;
+        }
+
+        patience = 100;
+        speechBubbleObject.SetActive(true);
     }
 
     public IEnumerator Leave()
     {
+        speechBubbleObject.SetActive(false);
         NavMeshHit closestHit;
         if (NavMesh.SamplePosition(spawnerPosition, out closestHit, 500, 1))
         {
