@@ -49,6 +49,7 @@ public class MinigameController : MonoBehaviour
 
     private bool tutorialRead = true;
     private bool gameEnded = false;
+    private bool preparingCoffee = false;
     private float currentTime = 0f;
 
     [SerializeField]
@@ -235,13 +236,15 @@ public class MinigameController : MonoBehaviour
 
     private async Awaitable PrepareCoffee()
     {
-        if (!coffeePrepared)
+        if (!coffeePrepared && !preparingCoffee)
         {
+            preparingCoffee = true;
             UpdateCoffeeText("Preparing coffee...");
             await Awaitable.WaitForSecondsAsync(3f);
             coffeePrepared = true;
             coffee.SetActive(true);
             UpdateCoffeeText("Coffee ready!");
+            preparingCoffee = false;
         }
     }
 
