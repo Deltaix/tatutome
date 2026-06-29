@@ -141,6 +141,7 @@ public class ClientController : MonoBehaviour
             iconSpriteRenderer.sprite = croissantSprite;
         }
 
+        minigameController.SetTable(gameObject, tableNumber);
         patience = 100;
         speechBubbleObject.SetActive(true);
     }

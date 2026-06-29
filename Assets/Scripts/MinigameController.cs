@@ -60,6 +60,9 @@ public class MinigameController : MonoBehaviour
     [SerializeField]
     private TMP_Text finalScoreText;
 
+    public GameObject[] cruasanes;
+    public GameObject coffee;
+
     // TODO: Clear Start grouping lines in functions
     // TODO: Replace with Awake?
     public void Start()
@@ -128,6 +131,7 @@ public class MinigameController : MonoBehaviour
                 prepareFoodInterval += Time.deltaTime;
                 if (prepareFoodInterval >= 5.0f)
                 {
+                    cruasanes[foodAvailable].SetActive(true);
                     foodAvailable++;
                     UpdateFoodText();
                     prepareFoodInterval -= 5.0f;
@@ -189,9 +193,12 @@ public class MinigameController : MonoBehaviour
 
     public void OnDefaultClick(Transform target)
     {
-        Debug.Log("going to: " + target.name);
         targetPositionName = target.name;
         MoveCharacterTo(target.position);
+        if (lastPositionName.Contains("Table"))
+        {
+            CheckOrder();
+        }
     }
 
     public void ChangePosition(string position)
@@ -209,6 +216,7 @@ public class MinigameController : MonoBehaviour
             }
             else if (position.Contains("Table"))
             {
+                Debug.Log("checking order");
                 CheckOrder();
             }
         }
@@ -232,6 +240,7 @@ public class MinigameController : MonoBehaviour
             UpdateCoffeeText("Preparing coffee...");
             await Awaitable.WaitForSecondsAsync(3f);
             coffeePrepared = true;
+            coffee.SetActive(true);
             UpdateCoffeeText("Coffee ready!");
         }
     }
@@ -240,6 +249,7 @@ public class MinigameController : MonoBehaviour
     {
         if (coffeePrepared)
         {
+            coffee.SetActive(false);
             coffeesHeld++;
             coffeePrepared = false;
             UpdateCoffeeText("Coffee");
@@ -254,8 +264,10 @@ public class MinigameController : MonoBehaviour
     {
         if (foodAvailable > 0)
         {
+            cruasanes[foodAvailable - 1].SetActive(false);
             cookiesHeld++;
             foodAvailable--;
+            Debug.Log("I have " + cookiesHeld + " croissants, " + foodAvailable + " left.");
             UpdateFoodText();
         }
     }
@@ -311,6 +323,8 @@ public class MinigameController : MonoBehaviour
             ClientController.Order order = clientController.GetOrder();
             string typeOfCoffee = order.typeOfCoffee;
             int numberOfFoods = order.numberOfFoods;
+            Debug.Log("type of coffee: " + typeOfCoffee);
+            Debug.Log("number of foods: " + numberOfFoods);
 
             if (typeOfCoffee != "none" && coffeesHeld > 0)
             {
