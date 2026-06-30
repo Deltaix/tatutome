@@ -392,4 +392,21 @@ public class UIManager : MonoBehaviour
             location.mapButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
         }
     }
+
+    public void ShowIconTime(bool currentTime)
+    {
+        Image dayIcon = GameObject.Find("Day Icon").GetComponent<Image>();
+        Image nightIcon = GameObject.Find("Night Icon").GetComponent<Image>();
+
+        if (currentTime)
+        {
+            dayIcon.enabled = true;
+            nightIcon.enabled = false;
+        }
+        else
+        {
+            dayIcon.enabled = false;
+            nightIcon.enabled = true;
+        }
+    }
 }

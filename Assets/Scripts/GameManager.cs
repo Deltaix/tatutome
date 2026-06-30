@@ -170,6 +170,7 @@ public class GameManager : MonoBehaviour
             BedroomController.Instance.SetBackground("BedroomBackground");
         }
         UIManager.Instance.UpdateDayCounter();
+        UIManager.Instance.ShowIconTime(currentTime);
         DialogueManager.AddNotification("");
         LoadDayData();
         await UIManager.Instance.PlayTransition(false);

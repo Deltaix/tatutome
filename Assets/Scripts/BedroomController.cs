@@ -72,6 +72,7 @@ public class BedroomController : MonoBehaviour
     private async Awaitable ChangeBackground(string backgroundName)
     {
         string backgroundResource = backgroundName;
+        bool isDay = GameManager.Instance.IsDay();
 
         if (
             backgroundName == "Bathroom"
@@ -81,7 +82,7 @@ public class BedroomController : MonoBehaviour
             || backgroundName == "Street"
         )
         {
-            backgroundResource += GameManager.Instance.IsDay() ? "Day" : "Night";
+            backgroundResource += isDay ? "Day" : "Night";
             backgroundResource += "_bg";
         }
         else if (backgroundName == "Black")
@@ -93,6 +94,7 @@ public class BedroomController : MonoBehaviour
             backgroundResource += "_bg";
         }
         await UIManager.Instance.PlayTransition(true);
+        UIManager.Instance.ShowIconTime(isDay);
         SetBackground(backgroundResource);
         await UIManager.Instance.PlayTransition(false);
     }
