@@ -3069,7 +3069,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ee15a7bba3a6b94a80e4de6e71693b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsUI
-  statsReader: {fileID: 0}
+  statsReader: {fileID: 7765776060267042506}
   diligenceFill: {fileID: 950302271279251172}
   sociabilityFill: {fileID: 8033186751749335481}
   charmFill: {fileID: 1140709706243965108}

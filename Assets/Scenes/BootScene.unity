@@ -803,7 +803,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9144393086228880240}
+      - m_Target: {fileID: 8150228082401614381}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: OnGymClick
         m_Mode: 1
@@ -990,7 +990,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9144393086228880240}
+      - m_Target: {fileID: 8150228082401614381}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: OnStreetClick
         m_Mode: 1
@@ -1607,13 +1607,14 @@ GameObject:
   m_Component:
   - component: {fileID: 325349854}
   - component: {fileID: 325349855}
+  - component: {fileID: 325349856}
   m_Layer: 5
   m_Name: Home (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &325349854
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1651,6 +1652,62 @@ MonoBehaviour:
   hoverMessage: Home
   normalObject: {fileID: 2029548950}
   hoverObject: {fileID: 1746804728}
+--- !u!114 &325349856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 325349853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 2029548952}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3416868784489649847}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &370834449
 GameObject:
   m_ObjectHideFlags: 0
@@ -4540,7 +4597,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9144393086228880240}
+      - m_Target: {fileID: 8150228082401614381}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: OnPubClick
         m_Mode: 1
@@ -5777,6 +5834,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1616303396}
         m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
         m_MethodName: Open
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8150228082401614381}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: OnMapsClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7925,7 +7994,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9144393086228880240}
+      - m_Target: {fileID: 8150228082401614381}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: OnCoffeeShopClick
         m_Mode: 1
@@ -9827,7 +9896,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9144393086228880240}
+      - m_Target: {fileID: 8150228082401614381}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: OnParkClick
         m_Mode: 1
@@ -11809,7 +11878,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1848351359}
   m_LocalRotation: {x: -0, y: -0, z: -0.028183285, w: 0.9996028}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -30}
   m_LocalScale: {x: 2.8722804, y: 2.8722804, z: 2.8722804}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11931,6 +12000,7 @@ GameObject:
   - component: {fileID: 1852747212}
   - component: {fileID: 1852747213}
   - component: {fileID: 1852747214}
+  - component: {fileID: 1852747215}
   m_Layer: 5
   m_Name: Overlay
   m_TagString: Untagged
@@ -11994,6 +12064,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 5
   m_TargetDisplay: 0
+--- !u!114 &1852747215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852747211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1854698410
 GameObject:
   m_ObjectHideFlags: 0
@@ -12579,7 +12666,7 @@ Animator:
   m_GameObject: {fileID: 1943385452}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 872c4471dd970ad41bc48a55be326f31, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -12603,7 +12690,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 649bd74ed9b9b5b469f4adb3688ac886, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIHoverAnimation
-  animator: {fileID: 0}
+  animator: {fileID: 1943385454}
   idleState: Idle
   hoverState: Hover
 --- !u!114 &1943385456
@@ -27187,23 +27274,23 @@ MonoBehaviour:
     characterSprite: {fileID: 21300000, guid: 2396624caa0b91f4f92f1df16157e3fe, type: 3}
   locations:
   - locationName: CoffeeShop
-    mapButton: {fileID: 391872214}
+    mapButton: {fileID: 1401722343}
     availableAtDay: 1
     availableAtNight: 0
   - locationName: Park
-    mapButton: {fileID: 1451330599}
+    mapButton: {fileID: 1608802232}
     availableAtDay: 1
     availableAtNight: 1
   - locationName: Pub
-    mapButton: {fileID: 849246559}
+    mapButton: {fileID: 798780238}
     availableAtDay: 0
     availableAtNight: 1
   - locationName: Street
-    mapButton: {fileID: 1340909856}
+    mapButton: {fileID: 159465955}
     availableAtDay: 0
     availableAtNight: 1
   - locationName: Gym
-    mapButton: {fileID: 639237199}
+    mapButton: {fileID: 85758830}
     availableAtDay: 1
     availableAtNight: 0
 --- !u!114 &8150228082401614382

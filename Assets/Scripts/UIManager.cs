@@ -211,10 +211,12 @@ public class UIManager : MonoBehaviour
     public void OnMapsClick()
     {
         RefreshMap();
+        /*
         CanvasGroup mapCanvasGroup = GameObject.Find("Map").GetComponent<CanvasGroup>();
         mapCanvasGroup.alpha = 1;
         mapCanvasGroup.interactable = true;
         mapCanvasGroup.blocksRaycasts = true;
+        */
     }
 
     public void OnCloseMapClick()
