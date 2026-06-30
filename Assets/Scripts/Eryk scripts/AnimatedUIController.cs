@@ -3,11 +3,15 @@ using UnityEngine.UI;
 
 public class AnimatedUIController : MonoBehaviour
 {
-    [SerializeField] private Animator animator;
-    [SerializeField] private Button openButton;
+    [SerializeField]
+    private Animator animator;
+
+    [SerializeField]
+    private Button openButton;
 
     [Header("Animator")]
-    [SerializeField] private string enableParameter = "Enable";
+    [SerializeField]
+    private string enableParameter = "Enable";
 
     public void Open()
     {
