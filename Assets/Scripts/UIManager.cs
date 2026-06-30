@@ -37,6 +37,7 @@ public class UIManager : MonoBehaviour
     {
         public string locationName;
         public Button mapButton;
+        public Button phoneButton;
         public bool availableAtDay;
         public bool availableAtNight;
     }
@@ -442,6 +443,7 @@ public class UIManager : MonoBehaviour
                 (isDaytime && location.availableAtDay) || (!isDaytime && location.availableAtNight);
 
             location.mapButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
+            location.phoneButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
         }
     }
 
