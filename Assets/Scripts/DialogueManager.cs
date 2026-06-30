@@ -47,6 +47,8 @@ public class DialogueManager : MonoBehaviour
     public static void AddNotification(string notificationName)
     {
         notification = notificationName;
+        bool showNotification = notification != "";
+        UIManager.Instance.ShowNotificationIcon(showNotification);
     }
 
     [YarnCommand("unlock")]
@@ -94,22 +96,34 @@ public class DialogueManager : MonoBehaviour
     private void OnNodeComplete(string nodeName)
     {
         if (nodeName == notification)
+        {
             notification = "";
+            if (nodeName != "CoffeeShopOpeningNotification")
+            {
+                UIManager.Instance.ShowPhone(true);
+            }
+        }
 
         if (nodeName != "tutorialcafe")
         {
-            UIManager.Instance.SetUIInteractable(true);
+            // UIManager.Instance.SetUIInteractable(true);
+            UIManager.Instance.ToggleCorner(false);
         }
     }
 
     private void OnNodeStart(string nodeName)
     {
-        UIManager.Instance.SetUIInteractable(false);
+        // UIManager.Instance.SetUIInteractable(false);
+        UIManager.Instance.ToggleCorner(true);
     }
 
     public void ReadNotification()
     {
         if (notification != "")
+        {
+            UIManager.Instance.ShowPhone(false);
             StartNode(notification);
+            UIManager.Instance.ShowNotificationIcon(false);
+        }
     }
 }

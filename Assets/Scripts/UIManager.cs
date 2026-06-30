@@ -201,10 +201,22 @@ public class UIManager : MonoBehaviour
 
     public void ClosePhone()
     {
-        GameObject phone = GameObject.Find("Phone");
-        if (phone != null)
+        GameObject phone = GameObject.Find("PhoneMain");
+        phone.GetComponent<AnimatedUIController>().Close();
+    }
+
+    public void ToggleCorner(bool shown)
+    {
+        GameObject rightCorner = GameObject.Find("BG Detail R");
+        AnimatedUIController uiController = rightCorner.GetComponent<AnimatedUIController>();
+
+        if (shown)
         {
-            phone?.GetComponent<OpenCloseWindow>().CloseWindow();
+            uiController.Open();
+        }
+        else
+        {
+            uiController.Close();
         }
     }
 
@@ -221,10 +233,16 @@ public class UIManager : MonoBehaviour
 
     public void OnCloseMapClick()
     {
-        CanvasGroup mapCanvasGroup = GameObject.Find("Map").GetComponent<CanvasGroup>();
-        mapCanvasGroup.alpha = 0;
-        mapCanvasGroup.interactable = false;
-        mapCanvasGroup.blocksRaycasts = false;
+        AnimatedUIController mapButtonAnimator = GameObject
+            .Find("Map Button")
+            .GetComponent<AnimatedUIController>();
+        AnimatedUIController mapPhoneAnimator = GameObject
+            .Find("Map Phone")
+            .GetComponent<AnimatedUIController>();
+
+        mapButtonAnimator.Close();
+        mapPhoneAnimator.Close();
+        ToggleCorner(false);
     }
 
     public void OnMsgClick()
@@ -441,6 +459,46 @@ public class UIManager : MonoBehaviour
         {
             dayIcon.enabled = false;
             nightIcon.enabled = true;
+        }
+    }
+
+    public void ShowNotificationIcon(bool shown)
+    {
+        Image chatNotification = GameObject.Find("ChatNotifIcon").GetComponent<Image>();
+        Image phoneNotification = GameObject.Find("NotifMovil").GetComponent<Image>();
+
+        chatNotification.enabled = shown;
+        phoneNotification.enabled = shown;
+    }
+
+    public void ShowPhone(bool shown)
+    {
+        AnimatedUIController phone = GameObject
+            .Find("PhoneMain")
+            .GetComponent<AnimatedUIController>();
+        if (shown)
+        {
+            phone.Open();
+        }
+        else
+        {
+            phone.Close();
+        }
+    }
+
+    public void ToggleDayCorner(bool shown)
+    {
+        AnimatedUIController dayCorner = GameObject
+            .Find("BG Detail L")
+            .GetComponent<AnimatedUIController>();
+
+        if (shown)
+        {
+            dayCorner.Open();
+        }
+        else
+        {
+            dayCorner.Close();
         }
     }
 }
