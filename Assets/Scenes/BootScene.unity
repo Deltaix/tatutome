@@ -7965,7 +7965,7 @@ GameObject:
   - component: {fileID: 1413261425}
   - component: {fileID: 1413261424}
   m_Layer: 5
-  m_Name: Day Text
+  m_Name: WeekdayText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

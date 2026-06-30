@@ -145,13 +145,45 @@ public class UIManager : MonoBehaviour
 
     public void UpdateDayCounter()
     {
-        GameObject dayCounterObject = GameObject.Find("DayCounter");
+        GameObject dayCounterObject = GameObject.Find("WeekdayText");
         if (
             dayCounterObject != null
             && dayCounterObject.TryGetComponent(out TMP_Text tmpTextComponent)
         )
         {
-            tmpTextComponent.text = "Day " + GameManager.Instance.GetCurrentDay();
+            string dayOfTheWeek;
+            int dayNumber = GameManager.Instance.GetCurrentDay();
+
+            if (dayNumber == 1)
+            {
+                dayOfTheWeek = "Sunday";
+            }
+            else if (dayNumber == 2)
+            {
+                dayOfTheWeek = "Monday";
+            }
+            else if (dayNumber == 3)
+            {
+                dayOfTheWeek = "Tuesday";
+            }
+            else if (dayNumber == 4)
+            {
+                dayOfTheWeek = "Wednesday";
+            }
+            else if (dayNumber == 5)
+            {
+                dayOfTheWeek = "Thursday";
+            }
+            else if (dayNumber == 6)
+            {
+                dayOfTheWeek = "Friday";
+            }
+            else
+            {
+                dayOfTheWeek = "Saturday";
+            }
+
+            tmpTextComponent.text = dayOfTheWeek;
         }
     }
 
@@ -172,7 +204,7 @@ public class UIManager : MonoBehaviour
         GameObject phone = GameObject.Find("Phone");
         if (phone != null)
         {
-            phone.GetComponent<OpenCloseWindow>().CloseWindow();
+            phone?.GetComponent<OpenCloseWindow>().CloseWindow();
         }
     }
 

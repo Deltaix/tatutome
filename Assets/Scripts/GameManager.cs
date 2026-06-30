@@ -159,7 +159,7 @@ public class GameManager : MonoBehaviour
     {
         currentDay++;
         currentTime = true;
-        UIManager.Instance.ClosePhone();
+        // UIManager.Instance.ClosePhone();
         await UIManager.Instance.PlayTransition(true);
         if (currentDay == 1 || currentDay == 2)
         {
