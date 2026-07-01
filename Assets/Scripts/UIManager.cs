@@ -203,6 +203,11 @@ public class UIManager : MonoBehaviour
         phone.GetComponent<OpenCloseWindow>().ToggleOpenClose();
     }
 
+    public void OnSettingsClick()
+    {
+        DialogueManager.Instance.StartNode("exit_game");
+    }
+
     public void ClosePhone()
     {
         GameObject phone = GameObject.Find("PhoneMain");

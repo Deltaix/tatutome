@@ -160,3 +160,12 @@ title: flavor_street
 ---
 Nothing's going on today, but that was a nice walk.
 ===
+
+title: exit_game
+---
+[i]Do you want to close the game?[/i]
+-> Yes
+    <<close_game>>
+-> No
+    <<open_phone>>
+===
