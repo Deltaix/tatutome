@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -14,6 +15,7 @@ public class MinigameController : MonoBehaviour
     private int score;
     private int cookiesHeld;
     private int coffeesHeld;
+    private int itemsHeld;
     private bool coffeePrepared;
     private int foodAvailable;
     private float prepareFoodInterval;
@@ -22,6 +24,7 @@ public class MinigameController : MonoBehaviour
     // TODO: should character have its own script?
     private GameObject character;
     private SpriteRenderer characterRenderer;
+
     private string lastPositionName;
     private string targetPositionName;
 
@@ -64,6 +67,15 @@ public class MinigameController : MonoBehaviour
     public GameObject[] cruasanes;
     public GameObject coffee;
 
+    [SerializeField]
+    private List<SpriteRenderer> bandejas;
+
+    [SerializeField]
+    private Sprite croisantSprite;
+
+    [SerializeField]
+    private Sprite coffeeSprite;
+
     // TODO: Clear Start grouping lines in functions
     // TODO: Replace with Awake?
     public void Start()
@@ -75,6 +87,7 @@ public class MinigameController : MonoBehaviour
         score = 0;
         cookiesHeld = 0;
         coffeesHeld = 0;
+        itemsHeld = 0;
         foodAvailable = 5;
         coffeePrepared = false;
         character = GameObject.Find("Player");
@@ -99,11 +112,11 @@ public class MinigameController : MonoBehaviour
         {
             if (agent.velocity.x > 0.1f)
             {
-                characterRenderer.flipX = true;
+                character.transform.localScale = new Vector3(-40f, 40f, 40f);
             }
             else if (agent.velocity.x < -0.1f)
             {
-                characterRenderer.flipX = false;
+                character.transform.localScale = new Vector3(40f, 40f, 40f);
             }
         }
         if (tutorialRead && !gameEnded)
@@ -250,14 +263,16 @@ public class MinigameController : MonoBehaviour
 
     private async void GetCoffee()
     {
-        if (coffeePrepared)
+        if (coffeePrepared && itemsHeld < 3)
         {
             coffee.SetActive(false);
             coffeesHeld++;
+            itemsHeld++;
+            UpdateBandeja("coffee", true);
             coffeePrepared = false;
             UpdateCoffeeText("Coffee");
         }
-        else
+        else if (!coffeePrepared)
         {
             await PrepareCoffee();
         }
@@ -265,10 +280,12 @@ public class MinigameController : MonoBehaviour
 
     private void GetCookie()
     {
-        if (foodAvailable > 0)
+        if (foodAvailable > 0 && itemsHeld < 3)
         {
             cruasanes[foodAvailable - 1].SetActive(false);
             cookiesHeld++;
+            itemsHeld++;
+            UpdateBandeja("croisant", true);
             foodAvailable--;
             Debug.Log("I have " + cookiesHeld + " croissants, " + foodAvailable + " left.");
             UpdateFoodText();
@@ -332,6 +349,8 @@ public class MinigameController : MonoBehaviour
             if (typeOfCoffee != "none" && coffeesHeld > 0)
             {
                 coffeesHeld--;
+                itemsHeld--;
+                UpdateBandeja("coffee", false);
                 order.coffeeServed = true;
             }
 
@@ -343,6 +362,8 @@ public class MinigameController : MonoBehaviour
 
                     numberOfFoods -= used;
                     cookiesHeld -= used;
+                    itemsHeld -= used;
+                    UpdateBandeja("croisant", false);
                     if (numberOfFoods <= 0)
                     {
                         order.foodServed = true;
@@ -410,5 +431,27 @@ public class MinigameController : MonoBehaviour
         }
 
         UpdateScoreText();
+    }
+
+    private void UpdateBandeja(string item, bool addItem)
+    {
+        Sprite usedSprite = item == "coffee" ? coffeeSprite : croisantSprite;
+        Debug.Log("usedSprite: " + usedSprite);
+        Debug.Log("need to add " + addItem);
+        foreach (SpriteRenderer bandeja in bandejas)
+        {
+            Debug.Log("bandeja enabled? " + bandeja.enabled);
+            if (addItem && !bandeja.enabled)
+            {
+                bandeja.sprite = usedSprite;
+                bandeja.enabled = true;
+                break;
+            }
+            else if (!addItem && bandeja.enabled && bandeja.sprite == usedSprite)
+            {
+                bandeja.enabled = false;
+                break;
+            }
+        }
     }
 }
