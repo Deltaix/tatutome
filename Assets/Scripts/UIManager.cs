@@ -37,6 +37,7 @@ public class UIManager : MonoBehaviour
     {
         public string locationName;
         public Button mapButton;
+        public Button phoneButton;
         public bool availableAtDay;
         public bool availableAtNight;
     }
@@ -45,6 +46,9 @@ public class UIManager : MonoBehaviour
     public List<MapLocation> locations;
 
     private HashSet<string> unlockedLocations = new HashSet<string>();
+
+    [SerializeField]
+    private AnimatedUIController hideDayCornerController;
 
     void Awake()
     {
@@ -145,13 +149,45 @@ public class UIManager : MonoBehaviour
 
     public void UpdateDayCounter()
     {
-        GameObject dayCounterObject = GameObject.Find("DayCounter");
+        GameObject dayCounterObject = GameObject.Find("WeekdayText");
         if (
             dayCounterObject != null
             && dayCounterObject.TryGetComponent(out TMP_Text tmpTextComponent)
         )
         {
-            tmpTextComponent.text = "Day " + GameManager.Instance.GetCurrentDay();
+            string dayOfTheWeek;
+            int dayNumber = GameManager.Instance.GetCurrentDay();
+
+            if (dayNumber == 1)
+            {
+                dayOfTheWeek = "Sunday";
+            }
+            else if (dayNumber == 2)
+            {
+                dayOfTheWeek = "Monday";
+            }
+            else if (dayNumber == 3)
+            {
+                dayOfTheWeek = "Tuesday";
+            }
+            else if (dayNumber == 4)
+            {
+                dayOfTheWeek = "Wednesday";
+            }
+            else if (dayNumber == 5)
+            {
+                dayOfTheWeek = "Thursday";
+            }
+            else if (dayNumber == 6)
+            {
+                dayOfTheWeek = "Friday";
+            }
+            else
+            {
+                dayOfTheWeek = "Saturday";
+            }
+
+            tmpTextComponent.text = dayOfTheWeek;
         }
     }
 
@@ -167,30 +203,55 @@ public class UIManager : MonoBehaviour
         phone.GetComponent<OpenCloseWindow>().ToggleOpenClose();
     }
 
+    public void OnSettingsClick()
+    {
+        DialogueManager.Instance.StartNode("exit_game");
+    }
+
     public void ClosePhone()
     {
-        GameObject phone = GameObject.Find("Phone");
-        if (phone != null)
+        GameObject phone = GameObject.Find("PhoneMain");
+        phone.GetComponent<AnimatedUIController>().Close();
+    }
+
+    public void ToggleCorner(bool shown)
+    {
+        GameObject rightCorner = GameObject.Find("BG Detail R");
+        AnimatedUIController uiController = rightCorner.GetComponent<AnimatedUIController>();
+
+        if (shown)
         {
-            phone.GetComponent<OpenCloseWindow>().CloseWindow();
+            uiController.Open();
+        }
+        else
+        {
+            uiController.Close();
         }
     }
 
     public void OnMapsClick()
     {
         RefreshMap();
+        /*
         CanvasGroup mapCanvasGroup = GameObject.Find("Map").GetComponent<CanvasGroup>();
         mapCanvasGroup.alpha = 1;
         mapCanvasGroup.interactable = true;
         mapCanvasGroup.blocksRaycasts = true;
+        */
     }
 
     public void OnCloseMapClick()
     {
-        CanvasGroup mapCanvasGroup = GameObject.Find("Map").GetComponent<CanvasGroup>();
-        mapCanvasGroup.alpha = 0;
-        mapCanvasGroup.interactable = false;
-        mapCanvasGroup.blocksRaycasts = false;
+        AnimatedUIController mapButtonAnimator = GameObject
+            .Find("Map Button")
+            .GetComponent<AnimatedUIController>();
+        AnimatedUIController mapPhoneAnimator = GameObject
+            .Find("Map Phone")
+            .GetComponent<AnimatedUIController>();
+
+        mapButtonAnimator.Close();
+        mapPhoneAnimator.Close();
+        ToggleCorner(false);
     }
 
     public void OnMsgClick()
@@ -212,12 +273,13 @@ public class UIManager : MonoBehaviour
     {
         LocationSelected();
         await BedroomController.StaticChangeBackground("Park");
-        if (GameManager.Instance.GetCurrentDay() == 3) {
+        if (GameManager.Instance.GetCurrentDay() == 3)
+        {
             DialogueManager.Instance.StartNode("bellamy");
         }
         else
         {
-            DialogueManager.Instance.StartNode("flavor_musicality");
+            DialogueManager.Instance.StartNode("flavor_booksmart");
         }
     }
 
@@ -225,7 +287,8 @@ public class UIManager : MonoBehaviour
     {
         LocationSelected();
         await BedroomController.StaticChangeBackground("Pub");
-        if (GameManager.Instance.GetCurrentDay() == 4) {
+        if (GameManager.Instance.GetCurrentDay() == 4)
+        {
             DialogueManager.Instance.StartNode("concierto");
         }
         else if (GameManager.Instance.GetCurrentDay() == 7)
@@ -234,7 +297,7 @@ public class UIManager : MonoBehaviour
         }
         else
         {
-            DialogueManager.Instance.StartNode("flavor_booksmart");
+            DialogueManager.Instance.StartNode("flavor_musicality");
         }
     }
 
@@ -243,7 +306,13 @@ public class UIManager : MonoBehaviour
         LocationSelected();
         await BedroomController.StaticChangeBackground("Gym");
         if (GameManager.Instance.GetCurrentDay() == 6)
+        {
             DialogueManager.Instance.StartNode("Gym_Day6");
+        }
+        else
+        {
+            DialogueManager.Instance.StartNode("flavor_fitness");
+        }
     }
 
     public async void OnStreetClick()
@@ -251,7 +320,13 @@ public class UIManager : MonoBehaviour
         LocationSelected();
         await BedroomController.StaticChangeBackground("Street");
         if (GameManager.Instance.GetCurrentDay() == 5)
+        {
             DialogueManager.Instance.StartNode("Street_Day5");
+        }
+        else
+        {
+            DialogueManager.Instance.StartNode("flavor_street");
+        }
     }
 
     private void LocationSelected()
@@ -376,6 +451,76 @@ public class UIManager : MonoBehaviour
                 (isDaytime && location.availableAtDay) || (!isDaytime && location.availableAtNight);
 
             location.mapButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
+            location.phoneButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
+        }
+    }
+
+    public void ShowIconTime(bool currentTime)
+    {
+        Image dayIcon = GameObject.Find("Day Icon").GetComponent<Image>();
+        Image nightIcon = GameObject.Find("Night Icon").GetComponent<Image>();
+
+        if (currentTime)
+        {
+            dayIcon.enabled = true;
+            nightIcon.enabled = false;
+        }
+        else
+        {
+            dayIcon.enabled = false;
+            nightIcon.enabled = true;
+        }
+    }
+
+    public void ShowNotificationIcon(bool shown)
+    {
+        Image chatNotification = GameObject.Find("ChatNotifIcon").GetComponent<Image>();
+        Image phoneNotification = GameObject.Find("NotifMovil").GetComponent<Image>();
+
+        chatNotification.enabled = shown;
+        phoneNotification.enabled = shown;
+    }
+
+    public void ShowPhone(bool shown)
+    {
+        AnimatedUIController phone = GameObject
+            .Find("PhoneMain")
+            .GetComponent<AnimatedUIController>();
+        if (shown)
+        {
+            phone.Open();
+        }
+        else
+        {
+            phone.Close();
+        }
+    }
+
+    public void ToggleDayCorner(bool shown)
+    {
+        AnimatedUIController dayCorner = GameObject
+            .Find("BG Detail L")
+            .GetComponent<AnimatedUIController>();
+
+        if (shown)
+        {
+            dayCorner.Open();
+        }
+        else
+        {
+            dayCorner.Close();
+        }
+    }
+
+    public void HideDayCorner(bool shown)
+    {
+        if (shown)
+        {
+            hideDayCornerController.Open("Hide");
+        }
+        else
+        {
+            hideDayCornerController.Close("Hide");
         }
     }
 }

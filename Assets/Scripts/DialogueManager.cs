@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using Yarn.Unity;
 
@@ -47,6 +48,8 @@ public class DialogueManager : MonoBehaviour
     public static void AddNotification(string notificationName)
     {
         notification = notificationName;
+        bool showNotification = notification != "";
+        UIManager.Instance.ShowNotificationIcon(showNotification);
     }
 
     [YarnCommand("unlock")]
@@ -79,6 +82,22 @@ public class DialogueManager : MonoBehaviour
         UIManager.Instance.ToggleTime(location, true);
     }
 
+    [YarnCommand("close_game")]
+    public static void CloseGame()
+    {
+#if UNITY_EDITOR
+        EditorApplication.ExitPlaymode();
+#else
+        Application.Quit();
+#endif
+    }
+
+    [YarnCommand("open_phone")]
+    public static void OpenPhone()
+    {
+        UIManager.Instance.ShowPhone(true);
+    }
+
     private void OnEnable()
     {
         dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);
@@ -94,22 +113,44 @@ public class DialogueManager : MonoBehaviour
     private void OnNodeComplete(string nodeName)
     {
         if (nodeName == notification)
-            notification = "";
-
-        if (nodeName != "tutorialcafe")
         {
-            UIManager.Instance.SetUIInteractable(true);
+            notification = "";
+            if (nodeName != "CoffeeShopOpeningNotification")
+            {
+                UIManager.Instance.ShowPhone(true);
+            }
+        }
+
+        if (nodeName != "tutorialcafe" || nodeName != "exit_game")
+        {
+            // UIManager.Instance.SetUIInteractable(true);
+            UIManager.Instance.HideDayCorner(false);
+            UIManager.Instance.ToggleCorner(false);
+        }
+
+        if (nodeName == "exit_game")
+        {
+            UIManager.Instance.ToggleCorner(true);
         }
     }
 
     private void OnNodeStart(string nodeName)
     {
-        UIManager.Instance.SetUIInteractable(false);
+        // UIManager.Instance.SetUIInteractable(false);
+        if (nodeName != "exit_game")
+        {
+            UIManager.Instance.HideDayCorner(true);
+            UIManager.Instance.ToggleCorner(true);
+        }
     }
 
     public void ReadNotification()
     {
         if (notification != "")
+        {
+            UIManager.Instance.ShowPhone(false);
             StartNode(notification);
+            UIManager.Instance.ShowNotificationIcon(false);
+        }
     }
 }

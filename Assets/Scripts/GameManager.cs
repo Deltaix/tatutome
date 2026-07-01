@@ -159,7 +159,9 @@ public class GameManager : MonoBehaviour
     {
         currentDay++;
         currentTime = true;
-        UIManager.Instance.ClosePhone();
+        UIManager.Instance.ToggleCorner(false);
+        UIManager.Instance.ShowPhone(false);
+        UIManager.Instance.ToggleDayCorner(false);
         await UIManager.Instance.PlayTransition(true);
         if (currentDay == 1 || currentDay == 2)
         {
@@ -167,9 +169,11 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            BedroomController.Instance.SetBackground("BedroomBackground");
+            BedroomController.Instance.SetBackground("BedroomDay_bg");
         }
         UIManager.Instance.UpdateDayCounter();
+        UIManager.Instance.ShowIconTime(currentTime);
+        DialogueManager.AddNotification("");
         LoadDayData();
         await UIManager.Instance.PlayTransition(false);
     }

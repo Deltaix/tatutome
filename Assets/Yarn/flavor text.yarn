@@ -1,3 +1,4 @@
+// TODO: reworkear stats con get/set
 title: flavor_morning
 ---
 //cada línea sería una línea de texto q aparece cuando te despiertas, aleatoriamente
@@ -41,27 +42,47 @@ title: flavor_night
 //a lo mejor en el parque se puede escoger entre hacer el workout fuera o hacer crafts fuera
 title: flavor_booksmart
 ---
-That was such a hard passage to sort through. But it's always so rewarding!
-I don't think I've understood anything about the last three pages I've read, which is always a great sign.
-I actually loved that! Let me grab my notebook, I have to write this down...
-Wow, that was exhausting. I had to look up so many words.
+<<set $roll = dice(4)>>
+<<if $roll == 1>>
+    That was such a hard passage to sort through. But it's always so rewarding!
+<<elseif $roll == 2>>
+    I don't think I've understood anything about the last three pages I've read, which is always a great sign.
+<<elseif $roll == 3>>
+    I actually loved that! Let me grab my notebook, I have to write this down...
+<<elseif $roll == 4>>
+    Wow, that was exhausting. I had to look up so many words.
+<<endif>>
 <<change_background Bedroom>>
 <<jump flavor_night>>
 ===
 title: flavor_musicality
 ---
-I can't believe Jesse won't let me touch his guitar. I've gotten so good at it, too.
-I crack my knuckles, sighing with satisfaction. It's always really good to get some practice in. I really missed having an instrument...
-I can't believe they actually let me help backstage today! How cool.
-<<change_background Bedroom>>
+<<set $roll = dice(3)>>
+<<if $roll == 1>>
+    I can't believe Jesse won't let me touch his guitar. I've gotten so good at it, too.
+<<elseif $roll == 2>>
+    I crack my knuckles, sighing with satisfaction. It's always really good to get some practice in. I really missed having an instrument...
+<<elseif $roll == 3>>
+    I can't believe they actually let me help backstage today! How cool.
+<<endif>>
 <<start_night>>
+<<change_background Bedroom>>
+
 ===
 title: flavor_fitness
 ---
-Will it ever stop hurting after I'm done, or...?
-I guess I do feel stronger now... but at what cost.
-Hey, that workout actually wasn't bad.
-The best part is [i]always[/i] the shower afterwards.
+<<set $roll = dice(4)>>
+<<if $roll == 1>>
+    Will it ever stop hurting after I'm done, or...?
+<<elseif $roll == 2>>
+    I guess I do feel stronger now... but at what cost.
+<<elseif $roll == 3>>
+    Hey, that workout actually wasn't bad.
+<<elseif $roll == 4>>
+    The best part is [i]always[/i] the shower afterwards.
+<<endif>>
+<<start_night>>
+<<change_background Bedroom>>
 ===
 title: flavor_crafts
 ---
@@ -133,4 +154,18 @@ Iris: Fine, fine!
 Iris: Aisha... I can't... do any more...
 Aisha: Come on... we... (wheeze) We can do this...
 <<set $fitness += 5>>
+===
+
+title: flavor_street
+---
+Nothing's going on today, but that was a nice walk.
+===
+
+title: exit_game
+---
+[i]Do you want to close the game?[/i]
+-> Yes
+    <<close_game>>
+-> No
+    <<open_phone>>
 ===
