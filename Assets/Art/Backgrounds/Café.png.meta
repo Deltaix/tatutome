@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 75c256874e4ca86498f7d4470c594064
+guid: f924de4b23f5d3743b4308c9224105d2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6903595611030632369
-    second: coffeshop_0
+      213: 4884058345670421997
+    second: "Caf\xE9_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: coffeshop_0
+      name: "Caf\xE9_0"
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1920
-        height: 1280
+        width: 427
+        height: 332
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f48c29b5e508130a0800000000000000
-      internalID: -6903595611030632369
+      spriteID: deda7f34039a7c340800000000000000
+      internalID: 4884058345670421997
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      coffeshop_0: -6903595611030632369
+      "Caf\xE9_0": 4884058345670421997
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
