@@ -107,16 +107,16 @@ public class DialogueManager : MonoBehaviour
         if (nodeName != "tutorialcafe")
         {
             // UIManager.Instance.SetUIInteractable(true);
-            UIManager.Instance.ToggleCorner(false);
             UIManager.Instance.HideDayCorner(false);
+            UIManager.Instance.ToggleCorner(false);
         }
     }
 
     private void OnNodeStart(string nodeName)
     {
         // UIManager.Instance.SetUIInteractable(false);
-        UIManager.Instance.ToggleCorner(true);
         UIManager.Instance.HideDayCorner(true);
+        UIManager.Instance.ToggleCorner(true);
     }
 
     public void ReadNotification()
