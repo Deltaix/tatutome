@@ -27533,6 +27533,7 @@ MonoBehaviour:
     availableAtDay: 1
     availableAtNight: 0
   hideDayCornerController: {fileID: 1616303400}
+  complementaryUI: {fileID: 788728137}
 --- !u!114 &8150228082401614382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28987,6 +28988,7 @@ MonoBehaviour:
     availableAtDay: 1
     availableAtNight: 0
   hideDayCornerController: {fileID: 0}
+  complementaryUI: {fileID: 0}
 --- !u!222 &9154521006750894804
 CanvasRenderer:
   m_ObjectHideFlags: 0
