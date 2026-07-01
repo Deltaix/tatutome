@@ -50,7 +50,7 @@ public class MinigameController : MonoBehaviour
     [SerializeField]
     private List<GameObject> allTables;
 
-    private bool tutorialRead = true;
+    private bool tutorialRead = false;
     private bool gameEnded = false;
     private bool preparingCoffee = false;
     private float currentTime = 0f;
