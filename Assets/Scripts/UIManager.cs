@@ -50,6 +50,9 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private AnimatedUIController hideDayCornerController;
 
+    [SerializeField]
+    private CanvasGroup complementaryUI;
+
     void Awake()
     {
         Instance = this;
@@ -71,9 +74,11 @@ public class UIManager : MonoBehaviour
             case "BedroomScene":
                 LoadBedroomSceneUI();
                 // LoadPhoneUI();
+                ToggleComplementaryUI(true);
                 break;
             case "MinigameScene":
                 LoadMinigameSceneUI();
+                ToggleComplementaryUI(false);
                 break;
         }
     }
@@ -522,5 +527,12 @@ public class UIManager : MonoBehaviour
         {
             hideDayCornerController.Close("Hide");
         }
+    }
+
+    public void ToggleComplementaryUI(bool shown)
+    {
+        complementaryUI.alpha = shown ? 1 : 0;
+        complementaryUI.interactable = shown;
+        complementaryUI.blocksRaycasts = shown;
     }
 }

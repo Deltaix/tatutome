@@ -4546,6 +4546,7 @@ GameObject:
   - component: {fileID: 788728136}
   - component: {fileID: 788728135}
   - component: {fileID: 788728134}
+  - component: {fileID: 788728137}
   m_Layer: 5
   m_Name: BG
   m_TagString: Untagged
@@ -4628,6 +4629,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788728132}
   m_CullTransparentMesh: 1
+--- !u!225 &788728137
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788728132}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &798780236
 GameObject:
   m_ObjectHideFlags: 0
