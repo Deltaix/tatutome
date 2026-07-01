@@ -108,6 +108,7 @@ public class DialogueManager : MonoBehaviour
         {
             // UIManager.Instance.SetUIInteractable(true);
             UIManager.Instance.ToggleCorner(false);
+            UIManager.Instance.HideDayCorner(false);
         }
     }
 
@@ -115,6 +116,7 @@ public class DialogueManager : MonoBehaviour
     {
         // UIManager.Instance.SetUIInteractable(false);
         UIManager.Instance.ToggleCorner(true);
+        UIManager.Instance.HideDayCorner(true);
     }
 
     public void ReadNotification()

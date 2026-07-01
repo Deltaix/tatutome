@@ -10140,6 +10140,7 @@ GameObject:
   - component: {fileID: 1616303395}
   - component: {fileID: 1616303394}
   - component: {fileID: 1616303396}
+  - component: {fileID: 1616303400}
   m_Layer: 5
   m_Name: BG Detail L
   m_TagString: Untagged
@@ -10257,6 +10258,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1616303400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616303393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a0b6bae32dc43d49941df4ba335ac16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatedUIController
+  animator: {fileID: 1616303395}
+  openButton: {fileID: 0}
+  enableParameter: Hide
 --- !u!1 &1619567420
 GameObject:
   m_ObjectHideFlags: 0
@@ -27575,6 +27591,7 @@ MonoBehaviour:
     phoneButton: {fileID: 0}
     availableAtDay: 1
     availableAtNight: 0
+  hideDayCornerController: {fileID: 1616303400}
 --- !u!114 &8150228082401614382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29028,6 +29045,7 @@ MonoBehaviour:
     phoneButton: {fileID: 0}
     availableAtDay: 1
     availableAtNight: 0
+  hideDayCornerController: {fileID: 0}
 --- !u!222 &9154521006750894804
 CanvasRenderer:
   m_ObjectHideFlags: 0

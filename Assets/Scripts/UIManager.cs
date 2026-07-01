@@ -47,6 +47,9 @@ public class UIManager : MonoBehaviour
 
     private HashSet<string> unlockedLocations = new HashSet<string>();
 
+    [SerializeField]
+    private AnimatedUIController hideDayCornerController;
+
     void Awake()
     {
         Instance = this;
@@ -501,6 +504,18 @@ public class UIManager : MonoBehaviour
         else
         {
             dayCorner.Close();
+        }
+    }
+
+    public void HideDayCorner(bool shown)
+    {
+        if (shown)
+        {
+            hideDayCornerController.Open("Hide");
+        }
+        else
+        {
+            hideDayCornerController.Close("Hide");
         }
     }
 }
