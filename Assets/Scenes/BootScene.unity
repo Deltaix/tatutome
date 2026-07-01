@@ -27568,27 +27568,27 @@ MonoBehaviour:
   locations:
   - locationName: CoffeeShop
     mapButton: {fileID: 1401722343}
-    phoneButton: {fileID: 0}
+    phoneButton: {fileID: 1573992971}
     availableAtDay: 1
     availableAtNight: 0
   - locationName: Park
     mapButton: {fileID: 1608802232}
-    phoneButton: {fileID: 0}
+    phoneButton: {fileID: 12847210}
     availableAtDay: 1
     availableAtNight: 1
   - locationName: Pub
     mapButton: {fileID: 798780238}
-    phoneButton: {fileID: 0}
+    phoneButton: {fileID: 165938845}
     availableAtDay: 0
     availableAtNight: 1
   - locationName: Street
     mapButton: {fileID: 159465955}
-    phoneButton: {fileID: 0}
+    phoneButton: {fileID: 938799692}
     availableAtDay: 0
     availableAtNight: 1
   - locationName: Gym
     mapButton: {fileID: 85758830}
-    phoneButton: {fileID: 0}
+    phoneButton: {fileID: 1319886123}
     availableAtDay: 1
     availableAtNight: 0
   hideDayCornerController: {fileID: 1616303400}
