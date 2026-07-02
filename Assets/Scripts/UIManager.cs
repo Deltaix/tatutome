@@ -454,9 +454,14 @@ public class UIManager : MonoBehaviour
             bool hasBeenUnlocked = unlockedLocations.Contains(location.locationName);
             bool isCorrectTime =
                 (isDaytime && location.availableAtDay) || (!isDaytime && location.availableAtNight);
+            bool shouldBeActive = hasBeenUnlocked && isCorrectTime;
 
             location.mapButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
             location.phoneButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
+
+            Debug.Log(
+                $"Location: {location.locationName} | Should be active: {shouldBeActive} | PhoneButton actual state: {location.phoneButton.gameObject.activeSelf}"
+            );
         }
     }
 
