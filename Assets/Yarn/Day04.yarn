@@ -1,21 +1,7 @@
-title: Tradi
-position: 12,12
----
-//narración cuando acaba de leer el mensaje de texto
-Oh, he's playing tonight? I quickly check out the Hare's socials - or, Harmonic Revolution, I guess. No one calls the pub that, though, except really old people. Like Adam.
-Anyway, sure enough, they have a gig at the Hare tonight. It actually sounds like a good plan - even if it's Jesse's gig.
-I mean, he's good. He's a good singer, and he plays the guitar quite well...
-But he's so insufferably arrogant about it. Like no one else has sung [i]and[/i] played the guitar before.
-On the other hand, it's been so long since I went to a concert that I really feel like it now.
-Ugh, but Aisha has class first thing tomorrow and she can't come with me. I'd rather not stay out late alone...
-... [i]and[/i] I have work, don't I? Fuck.
-... Maybe I'll just go for a drink and go home?
-<<unlock Pub>>
-===
-
 title: concierto
 position: 12,237
 ---
+<<change_song concert>>
 I did finally decide to come, even if it feels so odd to walk into the pub by myself.
 No one's looking at me weird or anything. People here are usually very nice. It's just the principle of it.
 And there's Jesse, of course, right by the bar surrounded by his... I never know what to call it. It's not like it's a fanclub or anything.
@@ -143,5 +129,6 @@ Wow. Okay. That was definitely something.
 I might take him up on the offer one of these nights.
 <<start_night>>
 <<change_background Bedroom>>
+<<change_song default>>
 <<jump flavor_night>>
 ===

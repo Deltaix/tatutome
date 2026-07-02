@@ -80,6 +80,7 @@ public class MinigameController : MonoBehaviour
     // TODO: Replace with Awake?
     public void Start()
     {
+        GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip("minigame");
         buttons = new List<GameObject>();
         // allSeats = new List<GameObject>();
         freeSeats = new List<int>();

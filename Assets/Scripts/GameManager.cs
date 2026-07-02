@@ -141,6 +141,7 @@ public class GameManager : MonoBehaviour
         await LoadScene("BedroomScene");
         await BedroomController.StaticChangeBackground("Bedroom");
         UIManager.Instance.SetUIInteractable(true);
+        GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip("default");
         StartNight();
     }
 

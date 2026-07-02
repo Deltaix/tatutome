@@ -98,6 +98,12 @@ public class DialogueManager : MonoBehaviour
         UIManager.Instance.ShowPhone(true);
     }
 
+    [YarnCommand("change_song")]
+    public static void ChangeSong(string newSong)
+    {
+        GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip(newSong);
+    }
+
     private void OnEnable()
     {
         dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);
@@ -131,6 +137,12 @@ public class DialogueManager : MonoBehaviour
         if (nodeName == "exit_game")
         {
             UIManager.Instance.ToggleCorner(true);
+        }
+
+        if (nodeName.Contains("notificacion"))
+        {
+            UIManager.Instance.ShowPhone(true);
+            UIManager.Instance.ShowNotificationIcon(true);
         }
     }
 
