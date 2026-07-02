@@ -96,6 +96,7 @@ public class DialogueManager : MonoBehaviour
     public static void OpenPhone()
     {
         UIManager.Instance.ShowPhone(true);
+        GameObject.Find("Sound").GetComponent<AnimatedUIController>().Open();
     }
 
     [YarnCommand("change_song")]

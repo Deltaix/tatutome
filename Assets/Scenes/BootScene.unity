@@ -2420,7 +2420,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -5205,6 +5205,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1049867791}
+        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1917130388}
         m_TargetAssemblyTypeName: DialogueManager, Assembly-CSharp
         m_MethodName: ReadNotification
@@ -12443,6 +12455,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 534251728}
+        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1049867791}
         m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
         m_MethodName: Close
         m_Mode: 1
@@ -37139,6 +37163,8 @@ MonoBehaviour:
   minigameMusic: {fileID: 8300000, guid: 968d4dedbbf265248941c5bfa7dcdde7, type: 3}
   defaultMusic: {fileID: 8300000, guid: 4594e16d7e7c5e546bd735c2a8da79fe, type: 3}
   concertMusic: {fileID: 8300000, guid: 89e0997200b888f48b80c7ec4a208270, type: 3}
+  conversationMusic: {fileID: 8300000, guid: c74013f590b52604fb7d2e21b22c0509, type: 3}
+  lastDayMusic: {fileID: 8300000, guid: 9802d2489bda86349994de69de21bbb9, type: 3}
 --- !u!82 &7996601478226675772
 AudioSource:
   m_ObjectHideFlags: 0
@@ -37150,7 +37176,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -9106558028453355616, guid: 71447bee607cbed4da6c7348e5dcdbee, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 968d4dedbbf265248941c5bfa7dcdde7, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4594e16d7e7c5e546bd735c2a8da79fe, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1

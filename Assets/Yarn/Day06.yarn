@@ -11,6 +11,7 @@ I'm about to reply when I notice the person who's at the desk, filling out what 
 For a full five seconds, we stare at each other in silence, until our brains catch up to what we're actually seeing.
 Iris: Robin??
 <<enter_character Robin>>
+<<change_song conversation>>
 Robin: Iris? What the fuck?
 Iris: What the fuck yourself! What are you doing here?
 Robin: What are [i]you[/i] doing here!
@@ -200,4 +201,5 @@ Note to self - do [i]not[/i] stop going to the gym for so long again.
 <<toggle_day CoffeeShop>>
 <<start_night>>
 <<change_background Bedroom>>
+<<change_song default>>
 ===

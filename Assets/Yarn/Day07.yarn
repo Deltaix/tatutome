@@ -34,6 +34,7 @@ Unfortunate that I can't get me a new outfit for tonight, but that just means I'
 title: Day7_escenafinal
 ---
 <<change_background Pub>>
+<<change_song lastDay>>
 The queue for the Hare is longer than I'd expected. It seems the Bralettes [i]are[/i] quite as popular as the notification suggested. The whole time we've been here waiting, though, Aisha has been smiling so wide that I wonder her cheeks don't hurt.
 <<enter_character Aisha>>
 Aisha: It's been a while since we last went out together, hasn't it?

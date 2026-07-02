@@ -67,6 +67,7 @@ Barista: Thank fucking [i]god[/i] I'm not working another shift alone - you star
 Iris: Tomorrow. Great. Oh -
 Right. I'm blocking the line. As soon as I scoot over, I notice the man behind me.
 <<enter_character Adam>>
+<<change_song conversation>>
 Iris: Adam! Sorry, I'm holding you up, aren't I?
 Adam: It's not a problem.
 He orders a large americano - no sugar - and turns to look me over thoughtfully.
@@ -133,6 +134,7 @@ This is nice. It feels nice. I'm glad I did come, after all.
 <<unlock CoffeeShop>>
 <<start_night>>
 <<change_background Bedroom>>
+<<change_song default>>
 <<jump PisoDay2>>
 ===
 title: PisoDay2

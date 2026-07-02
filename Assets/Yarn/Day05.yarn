@@ -12,6 +12,7 @@ Keyword [i]might[/i], but I myself was rude to everyone back then, too. I would'
 Iris: Hey.
 Yue quickly turns around, as if startled, and there's the trace of a pout in the shape of his mouth when he realizes it's me.
 <<enter_character Yue>>
+<<change_song conversation>>
 Yue: Oh. It's you.
 -> "Happy to see you too?"
     <<set $charm -= 5>>
@@ -119,6 +120,7 @@ I don't know. But I...
 Hm. I might like to find out.
 <<start_night>>
 <<change_background Bedroom>>
+<<change_song default>>
 <<jump flavor_night>>
 ===
 
@@ -142,5 +144,6 @@ Well, I suppose I just didn't think.
 Maybe Yue [i]really[/i] just doesn't like me.
 <<start_night>>
 <<change_background Bedroom>>
+<<change_song default>>
 <<jump flavor_night>>
 ===
