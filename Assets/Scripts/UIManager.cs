@@ -256,7 +256,6 @@ public class UIManager : MonoBehaviour
 
         mapButtonAnimator.Close();
         mapPhoneAnimator.Close();
-        ToggleCorner(false);
     }
 
     public void OnMsgClick()
@@ -338,7 +337,7 @@ public class UIManager : MonoBehaviour
     {
         OnCloseMapClick();
         ClosePhone();
-        SetUIInteractable(false);
+        // SetUIInteractable(false);
     }
 
     private void ClearOldSceneUI()
