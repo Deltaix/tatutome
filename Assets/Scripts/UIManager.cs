@@ -265,7 +265,6 @@ public class UIManager : MonoBehaviour
 
     public async void OnCoffeeShopClick()
     {
-        LocationSelected();
         await GameManager.Instance.LoadMinigame();
         if (!GameManager.Instance.IsTutorialRead())
         {
@@ -275,7 +274,6 @@ public class UIManager : MonoBehaviour
 
     public async void OnParkClick()
     {
-        LocationSelected();
         await BedroomController.StaticChangeBackground("Park");
         if (GameManager.Instance.GetCurrentDay() == 3)
         {
@@ -289,7 +287,6 @@ public class UIManager : MonoBehaviour
 
     public async void OnPubClick()
     {
-        LocationSelected();
         await BedroomController.StaticChangeBackground("Pub");
         if (GameManager.Instance.GetCurrentDay() == 4)
         {
@@ -307,7 +304,6 @@ public class UIManager : MonoBehaviour
 
     public async void OnGymClick()
     {
-        LocationSelected();
         await BedroomController.StaticChangeBackground("Gym");
         if (GameManager.Instance.GetCurrentDay() == 6)
         {
@@ -321,7 +317,6 @@ public class UIManager : MonoBehaviour
 
     public async void OnStreetClick()
     {
-        LocationSelected();
         await BedroomController.StaticChangeBackground("Street");
         if (GameManager.Instance.GetCurrentDay() == 5)
         {
@@ -331,6 +326,12 @@ public class UIManager : MonoBehaviour
         {
             DialogueManager.Instance.StartNode("flavor_street");
         }
+    }
+
+    public void OnLocationSelected()
+    {
+        GameObject.Find("ExitMapButton").GetComponent<Button>().onClick.Invoke();
+        GameObject.Find("CloseButton").GetComponent<Button>().onClick.Invoke();
     }
 
     private void LocationSelected()
