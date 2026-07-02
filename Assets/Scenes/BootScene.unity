@@ -10490,6 +10490,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1049867791}
+        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1774255190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11635,7 +11647,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4900758954510634671, guid: 8cde440df5b2a4645a1e6c34cabe74eb, type: 3}
+  m_Sprite: {fileID: -6716940652321947989, guid: 41f476bee8b0a364ca2b9e30f06e5ba4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
