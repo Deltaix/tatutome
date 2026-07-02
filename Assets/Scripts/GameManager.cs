@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
 
     public void Start()
     {
-        currentDay = 2;
+        currentDay = 1;
         currentTime = true;
         buttonsOnScene = new List<Button>();
         StartDay();
