@@ -253,11 +253,11 @@ public class MinigameController : MonoBehaviour
         if (!coffeePrepared && !preparingCoffee)
         {
             preparingCoffee = true;
-            UpdateCoffeeText("Preparing coffee...");
+            UpdateCoffeeText("Preparing...");
             await Awaitable.WaitForSecondsAsync(3f);
             coffeePrepared = true;
             coffee.SetActive(true);
-            UpdateCoffeeText("Coffee ready!");
+            UpdateCoffeeText("");
             preparingCoffee = false;
         }
     }
@@ -271,7 +271,6 @@ public class MinigameController : MonoBehaviour
             itemsHeld++;
             UpdateBandeja("coffee", true);
             coffeePrepared = false;
-            UpdateCoffeeText("Coffee");
         }
         else if (!coffeePrepared)
         {
