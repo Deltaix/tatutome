@@ -150,6 +150,8 @@ public class DialogueManager : MonoBehaviour
         {
             UIManager.Instance.ToggleComplementaryUI(false);
         }
+
+        UIManager.Instance.ToggleTextCanvas(false);
     }
 
     private void OnNodeStart(string nodeName)
@@ -160,6 +162,8 @@ public class DialogueManager : MonoBehaviour
             UIManager.Instance.HideDayCorner(true);
             UIManager.Instance.ToggleCorner(true);
         }
+
+        UIManager.Instance.ToggleTextCanvas(true);
     }
 
     public void ReadNotification()

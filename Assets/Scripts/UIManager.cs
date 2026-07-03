@@ -59,6 +59,9 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private Image notifMovil;
 
+    [SerializeField]
+    private CanvasGroup textCanvas;
+
     void Awake()
     {
         Instance = this;
@@ -544,5 +547,10 @@ public class UIManager : MonoBehaviour
         complementaryUI.alpha = shown ? 1 : 0;
         complementaryUI.interactable = shown;
         complementaryUI.blocksRaycasts = shown;
+    }
+
+    public void ToggleTextCanvas(bool shown)
+    {
+        textCanvas.blocksRaycasts = shown;
     }
 }
