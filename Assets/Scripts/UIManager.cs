@@ -53,6 +53,12 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private CanvasGroup complementaryUI;
 
+    [SerializeField]
+    private Image chatNotifIcon;
+
+    [SerializeField]
+    private Image notifMovil;
+
     void Awake()
     {
         Instance = this;
@@ -485,11 +491,9 @@ public class UIManager : MonoBehaviour
     public void ShowNotificationIcon(bool shown)
     {
         Debug.Log("called with: " + shown);
-        Image chatNotification = GameObject.Find("ChatNotifIcon").GetComponent<Image>();
-        Image phoneNotification = GameObject.Find("NotifMovil").GetComponent<Image>();
 
-        chatNotification.enabled = shown;
-        phoneNotification.enabled = shown;
+        chatNotifIcon.enabled = shown;
+        notifMovil.enabled = shown;
     }
 
     public void ShowPhone(bool shown)

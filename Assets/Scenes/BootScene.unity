@@ -38145,6 +38145,8 @@ MonoBehaviour:
     availableAtNight: 0
   hideDayCornerController: {fileID: 1616303400}
   complementaryUI: {fileID: 788728137}
+  chatNotifIcon: {fileID: 26918869}
+  notifMovil: {fileID: 1705758131}
 --- !u!114 &8150228082401614382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40978,6 +40980,8 @@ MonoBehaviour:
     availableAtNight: 0
   hideDayCornerController: {fileID: 0}
   complementaryUI: {fileID: 0}
+  chatNotifIcon: {fileID: 0}
+  notifMovil: {fileID: 0}
 --- !u!1 &9144771673084962956
 GameObject:
   m_ObjectHideFlags: 0
