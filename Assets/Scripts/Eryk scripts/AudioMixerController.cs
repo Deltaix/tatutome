@@ -118,7 +118,14 @@ public class AudioMixerController : MonoBehaviour
 
         audioSource.Stop();
         audioSource.clip = newClip;
-        mixer.SetFloat("MusicVolume", targetDecibels);
+        if (newClip == lastDayMusic)
+        {
+            mixer.SetFloat("MusicVolume", targetDecibels * 0.8f);
+        }
+        else
+        {
+            mixer.SetFloat("MusicVolume", targetDecibels);
+        }
         audioSource.Play();
     }
 }
