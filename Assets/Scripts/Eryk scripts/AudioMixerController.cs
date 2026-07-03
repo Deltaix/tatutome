@@ -34,6 +34,9 @@ public class AudioMixerController : MonoBehaviour
     [SerializeField]
     private AudioClip lastDayMusic;
 
+    [SerializeField]
+    private AudioClip finalMusic;
+
     private void Awake()
     {
         PlayerPrefs.DeleteAll();
@@ -92,6 +95,10 @@ public class AudioMixerController : MonoBehaviour
         else if (newClipName == "lastDay")
         {
             newClip = lastDayMusic;
+        }
+        else if (newClipName == "final")
+        {
+            newClip = finalMusic;
         }
 
         FadeTrackTransitionAsync(newClip);

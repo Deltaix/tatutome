@@ -37437,6 +37437,7 @@ MonoBehaviour:
   concertMusic: {fileID: 8300000, guid: 89e0997200b888f48b80c7ec4a208270, type: 3}
   conversationMusic: {fileID: 8300000, guid: c74013f590b52604fb7d2e21b22c0509, type: 3}
   lastDayMusic: {fileID: 8300000, guid: 9802d2489bda86349994de69de21bbb9, type: 3}
+  finalMusic: {fileID: 8300000, guid: 4219f4017fb9b1e4eafe4ace1fde0d80, type: 3}
 --- !u!82 &7996601478226675772
 AudioSource:
   m_ObjectHideFlags: 0
