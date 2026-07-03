@@ -38147,6 +38147,7 @@ MonoBehaviour:
   complementaryUI: {fileID: 788728137}
   chatNotifIcon: {fileID: 26918869}
   notifMovil: {fileID: 1705758131}
+  textCanvas: {fileID: 2958262987371346549}
 --- !u!114 &8150228082401614382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40982,6 +40983,7 @@ MonoBehaviour:
   complementaryUI: {fileID: 0}
   chatNotifIcon: {fileID: 0}
   notifMovil: {fileID: 0}
+  textCanvas: {fileID: 0}
 --- !u!1 &9144771673084962956
 GameObject:
   m_ObjectHideFlags: 0
