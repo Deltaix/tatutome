@@ -208,6 +208,12 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    public async Awaitable PlayTransitionLong(bool fadeIn)
+    {
+        transition.Play(fadeIn ? "Crossfade_In" : "Crossfade_Out");
+        await Awaitable.WaitForSecondsAsync(2.5f);
+    }
+
     public async Awaitable PlayTransition(bool fadeIn)
     {
         transition.Play(fadeIn ? "Crossfade_In" : "Crossfade_Out");

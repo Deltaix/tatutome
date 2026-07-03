@@ -170,7 +170,7 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.ToggleCorner(false);
         UIManager.Instance.ShowPhone(false);
         UIManager.Instance.ToggleDayCorner(false);
-        await UIManager.Instance.PlayTransition(true);
+        await UIManager.Instance.PlayTransitionLong(true);
         if (currentDay == 1 || currentDay == 2)
         {
             BedroomController.Instance.SetBackground("BlackBackground");
@@ -183,7 +183,7 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.ShowIconTime(currentTime);
         DialogueManager.AddNotification("");
         LoadDayData();
-        await UIManager.Instance.PlayTransition(false);
+        await UIManager.Instance.PlayTransitionLong(false);
     }
 
     public void StartNight()
