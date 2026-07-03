@@ -62,6 +62,9 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private CanvasGroup textCanvas;
 
+    [SerializeField]
+    private CanvasGroup finalButtonCanvas;
+
     void Awake()
     {
         Instance = this;
@@ -552,5 +555,12 @@ public class UIManager : MonoBehaviour
     public void ToggleTextCanvas(bool shown)
     {
         textCanvas.blocksRaycasts = shown;
+    }
+
+    public void ShowFinalButton()
+    {
+        finalButtonCanvas.alpha = 1;
+        finalButtonCanvas.interactable = true;
+        finalButtonCanvas.blocksRaycasts = true;
     }
 }

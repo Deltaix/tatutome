@@ -313,4 +313,6 @@ I'm embarrassing myself over [i]nothing[/i] in front of someone who... who actua
 I think it cannot possibly get worse, but oh, am I only ever wrong.
 Ryan: Iris? Is that you?
 <<change_background Black>>
+<<change_background ThankYou>>
+<<show_final_button>>
 ===

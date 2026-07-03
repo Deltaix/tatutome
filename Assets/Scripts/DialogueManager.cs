@@ -106,6 +106,12 @@ public class DialogueManager : MonoBehaviour
         GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip(newSong);
     }
 
+    [YarnCommand("show_final_button")]
+    public static void ShowFinalButton()
+    {
+        UIManager.Instance.ShowFinalButton();
+    }
+
     private void OnEnable()
     {
         dialogueRunner.onNodeComplete.AddListener(OnNodeComplete);
