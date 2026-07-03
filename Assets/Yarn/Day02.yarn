@@ -133,7 +133,7 @@ They say that's good luck too, though, so maybe things are just working out for 
 This is nice. It feels nice. I'm glad I did come, after all.
 <<unlock CoffeeShop>>
 <<start_night>>
-<<change_background Bedroom>>
+<<change_background BedroomNight>>
 <<change_song default>>
 <<jump PisoDay2>>
 ===

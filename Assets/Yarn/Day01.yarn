@@ -76,7 +76,7 @@ I really [i]could[/i] use the money, couldn't I?
 I chat idly with Aisha on the way home; she's preoccupied with her midterms coming up soon, and I'm preoccupied with the job opening.
 She encourages me to apply again, but I'm still hesitant.
 <<start_night>>
-<<change_background Bedroom>>
+<<change_background BedroomNight>>
 ... Even as I open the door to my room that is really a spare guest room and not meant to be lived in.
 I'm sleeping on my friend's sofa bed at twenty-three, so I guess I [i]really[/i] need some cash flow stat.
 Of course I already have been looking for a job, but it's been...

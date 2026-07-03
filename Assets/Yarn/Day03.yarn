@@ -64,7 +64,7 @@ Bellamy: I'll see you around.
 <<toggle_night Park>>
 <<toggle_day CoffeeShop>>
 <<start_night>>
-<<change_background Bedroom>>
+<<change_background BedroomNight>>
 <<change_song default>>
 <<jump flavor_night>>
 ===

@@ -119,7 +119,7 @@ Maybe it's about me? Am I delusional if I think it's about me...?
 I don't know. But I...
 Hm. I might like to find out.
 <<start_night>>
-<<change_background Bedroom>>
+<<change_background BedroomNight>>
 <<change_song default>>
 <<jump flavor_night>>
 ===
@@ -143,7 +143,7 @@ I leave, feeling like I made things even more awkward between us - for no reason
 Well, I suppose I just didn't think.
 Maybe Yue [i]really[/i] just doesn't like me.
 <<start_night>>
-<<change_background Bedroom>>
+<<change_background BedroomNight>>
 <<change_song default>>
 <<jump flavor_night>>
 ===

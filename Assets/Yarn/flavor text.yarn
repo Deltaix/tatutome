@@ -53,7 +53,7 @@ title: flavor_booksmart
     Wow, that was exhausting. I had to look up so many words.
 <<endif>>
 <<start_night>>
-<<change_background Bedroom>>
+<<change_background BedroomNight>>
 
 ===
 title: flavor_musicality
@@ -83,7 +83,7 @@ title: flavor_fitness
     The best part is [i]always[/i] the shower afterwards.
 <<endif>>
 <<start_night>>
-<<change_background Bedroom>>
+<<change_background BedroomNight>>
 ===
 title: flavor_crafts
 ---

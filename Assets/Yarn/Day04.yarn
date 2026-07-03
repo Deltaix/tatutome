@@ -129,7 +129,7 @@ Owner: Yeah, for sure. Jesse's friends are ours, after all. We're open almost ev
 Wow. Okay. That was definitely something.
 I might take him up on the offer one of these nights.
 <<start_night>>
-<<change_background Bedroom>>
+<<change_background BedroomNight>>
 <<change_song default>>
 <<jump flavor_night>>
 ===
