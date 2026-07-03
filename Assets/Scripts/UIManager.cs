@@ -484,6 +484,7 @@ public class UIManager : MonoBehaviour
 
     public void ShowNotificationIcon(bool shown)
     {
+        Debug.Log("called with: " + shown);
         Image chatNotification = GameObject.Find("ChatNotifIcon").GetComponent<Image>();
         Image phoneNotification = GameObject.Find("NotifMovil").GetComponent<Image>();
 

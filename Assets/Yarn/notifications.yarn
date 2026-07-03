@@ -11,6 +11,7 @@ title: notificacion_DIA2
 Well, that first shift wasn't too bad, but that was [i]exhausting[/i]. I'm not used to the café yet, but it was actually kind of fun.
 Hm, it's still early. I think I'll take a walk, clear my head a little.
 Maybe go to the park. I should probably go touch some grass.
+<<toggle_day CoffeeShop>>
 <<unlock Park>>
 ===
 title: notificacion_DIA4

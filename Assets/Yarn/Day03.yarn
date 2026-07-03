@@ -62,6 +62,7 @@ Bellamy: I'll see you around.
 <<set $metbellamy = true>>
 <<exit_character Bellamy>>
 <<toggle_night Park>>
+<<toggle_day CoffeeShop>>
 <<start_night>>
 <<change_background Bedroom>>
 <<change_song default>>

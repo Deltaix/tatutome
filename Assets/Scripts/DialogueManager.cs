@@ -48,6 +48,7 @@ public class DialogueManager : MonoBehaviour
     public static void AddNotification(string notificationName)
     {
         notification = notificationName;
+        Debug.Log("new notification: " + notification);
         bool showNotification = notification != "";
         UIManager.Instance.ShowNotificationIcon(showNotification);
     }
@@ -143,7 +144,6 @@ public class DialogueManager : MonoBehaviour
         if (nodeName.Contains("notificacion"))
         {
             UIManager.Instance.ShowPhone(true);
-            UIManager.Instance.ShowNotificationIcon(true);
         }
     }
 
@@ -162,8 +162,9 @@ public class DialogueManager : MonoBehaviour
         if (notification != "")
         {
             UIManager.Instance.ShowPhone(false);
+            GameObject.Find("Sound").GetComponent<AnimatedUIController>().Close();
             StartNode(notification);
-            UIManager.Instance.ShowNotificationIcon(false);
+            AddNotification("");
         }
     }
 }
