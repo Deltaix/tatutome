@@ -52,8 +52,9 @@ title: flavor_booksmart
 <<elseif $roll == 4>>
     Wow, that was exhausting. I had to look up so many words.
 <<endif>>
+<<start_night>>
 <<change_background Bedroom>>
-<<jump flavor_night>>
+
 ===
 title: flavor_musicality
 ---
@@ -65,8 +66,8 @@ title: flavor_musicality
 <<elseif $roll == 3>>
     I can't believe they actually let me help backstage today! How cool.
 <<endif>>
-<<start_night>>
 <<change_background Bedroom>>
+<<jump flavor_night>>
 
 ===
 title: flavor_fitness
@@ -159,6 +160,8 @@ Aisha: Come on... we... (wheeze) We can do this...
 title: flavor_street
 ---
 Nothing's going on today, but that was a nice walk.
+<<change_background Bedroom>>
+<<jump flavor_night>>
 ===
 
 title: exit_game

@@ -28,9 +28,9 @@ public class MinigameController : MonoBehaviour
     private string lastPositionName;
     private string targetPositionName;
 
-    public float minTimeToSpawn = 2f;
-    public float maxTimeToSpawn = 5f;
-    public float minigameDuration = 10f;
+    public float minTimeToSpawn = 4f;
+    public float maxTimeToSpawn = 7f;
+    public float minigameDuration = 60f;
     private float nextSpawn;
     private float spawnElapsedTime;
     private int maxClients = 8;

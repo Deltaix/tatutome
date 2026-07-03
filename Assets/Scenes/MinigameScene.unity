@@ -5165,8 +5165,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 393b4fe715a43d342847de76d52db59b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinigameController
-  minTimeToSpawn: 2
-  maxTimeToSpawn: 5
+  minTimeToSpawn: 4
+  maxTimeToSpawn: 7
   minigameDuration: 60
   customerPrefab: {fileID: 844344763908152071, guid: bd39c12a12acc9b4bba209232b2f1f3b, type: 3}
   allSeats:

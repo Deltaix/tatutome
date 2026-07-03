@@ -83,7 +83,7 @@ public class AudioMixerController : MonoBehaviour
         }
         else if (newClipName == "concert")
         {
-            newClip = minigameMusic;
+            newClip = concertMusic;
         }
         else if (newClipName == "conversation")
         {

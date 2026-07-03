@@ -126,7 +126,7 @@ public class ClientController : MonoBehaviour
         patience = 100;
         */
 
-        if (Random.Range(0f, 1f) < 0.5)
+        if (Random.Range(0f, 1f) < 0.35)
         {
             order.typeOfCoffee = "coffee";
             order.coffeeServed = false;

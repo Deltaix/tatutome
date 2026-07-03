@@ -141,9 +141,14 @@ public class DialogueManager : MonoBehaviour
             UIManager.Instance.ToggleCorner(true);
         }
 
-        if (nodeName.Contains("notificacion"))
+        if (nodeName == "notificacion_DIA4")
         {
             UIManager.Instance.ShowPhone(true);
+        }
+
+        if (nodeName == "elputodelex")
+        {
+            UIManager.Instance.ToggleComplementaryUI(false);
         }
     }
 

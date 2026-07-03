@@ -189,6 +189,7 @@ public class GameManager : MonoBehaviour
     public void StartNight()
     {
         currentTime = false;
+        UIManager.Instance.ShowIconTime(currentTime);
     }
 
     public bool IsDay()
