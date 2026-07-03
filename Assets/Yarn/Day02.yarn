@@ -176,7 +176,7 @@ Anyway, I have some time left this evening still. I should...
     <<exit_character Aisha>>
     <<set $tech += 5>>
     It takes us both a while of struggling and cursing technology, but we manage to find the file and even recover the text she'd lost when it crashed.
-    I do my best to clean up her computer afterwrads, but I'm not as confident with it as I'd like.
+    I do my best to clean up her computer afterwards, but I'm not as confident with it as I'd like.
     Damn. Maybe I [i]should[/i] sign up for Adam's classes after all.
     <<end_day>>
 ===
