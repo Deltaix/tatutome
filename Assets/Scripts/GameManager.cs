@@ -113,9 +113,17 @@ public class GameManager : MonoBehaviour
         {
             DialogueManager.Instance.StartNode("flavor_morning");
         }
+        else if (currentDay == 4)
+        {
+            DialogueManager.AddNotification("notificacion_DIA4");
+        }
         else if (currentDay == 5)
         {
             DialogueManager.Instance.StartNode("notificacion_DIA5");
+        }
+        else if (currentDay == 6)
+        {
+            DialogueManager.AddNotification("notificacion_DIA6");
         }
         else if (currentDay == 7)
         {
@@ -133,7 +141,15 @@ public class GameManager : MonoBehaviour
         await LoadScene("BedroomScene");
         await BedroomController.StaticChangeBackground("Bedroom");
         UIManager.Instance.SetUIInteractable(true);
-        StartNight();
+        GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip("default");
+        if (currentDay == 3)
+        {
+            DialogueManager.Instance.StartNode("notificacion_DIA2");
+        }
+        else
+        {
+            StartNight();
+        }
     }
 
     private async Awaitable LoadScene(string sceneName)
@@ -151,28 +167,29 @@ public class GameManager : MonoBehaviour
     {
         currentDay++;
         currentTime = true;
-        UIManager.Instance.ClosePhone();
-        await UIManager.Instance.PlayTransition(true);
+        UIManager.Instance.ToggleCorner(false);
+        UIManager.Instance.ShowPhone(false);
+        UIManager.Instance.ToggleDayCorner(false);
+        await UIManager.Instance.PlayTransitionLong(true);
         if (currentDay == 1 || currentDay == 2)
         {
             BedroomController.Instance.SetBackground("BlackBackground");
         }
         else
         {
-            BedroomController.Instance.SetBackground("BedroomBackground");
+            BedroomController.Instance.SetBackground("BedroomDay_bg");
         }
         UIManager.Instance.UpdateDayCounter();
+        UIManager.Instance.ShowIconTime(currentTime);
+        DialogueManager.AddNotification("");
         LoadDayData();
-        await UIManager.Instance.PlayTransition(false);
+        await UIManager.Instance.PlayTransitionLong(false);
     }
 
     public void StartNight()
     {
         currentTime = false;
-        if (currentDay == 3)
-        {
-            DialogueManager.Instance.StartNode("notificacion_DIA2");
-        }
+        UIManager.Instance.ShowIconTime(currentTime);
     }
 
     public bool IsDay()

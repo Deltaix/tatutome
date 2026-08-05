@@ -28,11 +28,13 @@ I've heard there's this vintage boutique... I think Aisha mentioned it a couple 
 <<detour notificacion_DIA7_Shop>>
 There it is! Wow, they have quite a few followers... And it's still closed. Crap.
 Unfortunate that I can't get me a new outfit for tonight, but that just means I'll really have to check it out on Monday!
+<<unlock Pub>>
 ===
 
 title: Day7_escenafinal
 ---
 <<change_background Pub>>
+<<change_song lastDay>>
 The queue for the Hare is longer than I'd expected. It seems the Bralettes [i]are[/i] quite as popular as the notification suggested. The whole time we've been here waiting, though, Aisha has been smiling so wide that I wonder her cheeks don't hurt.
 <<enter_character Aisha>>
 Aisha: It's been a while since we last went out together, hasn't it?
@@ -75,7 +77,8 @@ The bouncer stamps the backs of both our hands and hands us the free drink vouch
 Aisha: The drinks too? You've certainly got friends in high places, love!
 Iris: Dealing with Jesse [i]had[/i] to have some sort of perk.
 The low bass of the kick drum greets us as soon as we're through the door. The Bralettes are already all set on stage, doing the sound checks. The room is a lot fuller than it was the other day, the air electric and pepole abuzz with laughter and excitement.
-I'd never seen them live, so I'm a little surprised to see four girls barely older than us onstage. They're all dressed in black, but each with their own distinct style. The singer, a girl who I'm sure must be practically my age, looks just like the protagonist of a shoujo manga, with her deep red lipstick and gothy jewelry.
+I'd never seen them live, so I'm a little surprised to see four girls barely older than us onstage.
+They're all dressed in black, but each with their own distinct style. The singer, a girl who I'm sure must be practically my age, looks just like the protagonist of a shoujo manga, with her deep red lipstick and gothy jewelry.
 Look at that. Young people, just like me, finding something to live for. Pursuing their dreams...
 Aisha's voice near my ear shakes me off.
 Aisha: Hey, do you mind if we go up to the front? I would really like to see them up close!
@@ -91,15 +94,15 @@ They are loud and proud, without a doubt. People are going crazy for their first
 I have some time to myself before she'll miss me.
 // preguntar a Sara
 Oh wow, looks like everyone is here tonight. Who should I talk to?
--> Jesse
+-> Jesse <<if $metjesse is true>>
     <<jump Jesseconvo>>
--> Robin
+-> Robin <<if $metrobin is true>>
     <<jump Robinconvo>>
--> Bellamy
+-> Bellamy <<if $metbellamy is true>>
     <<jump Bellamyconvo>>
--> Adam
+-> Adam <<if $metadam is true>>
     <<jump Adamconvo>>
--> Yue
+-> Yue <<if $metyue is true>>
     <<jump Yueconvo>>
 -> Aisha
     <<jump Aishaconvo>>
@@ -110,12 +113,14 @@ title: Jesseconvo
 <<enter_character Jesse>>
 <<if $jessepoints >= 10>>
     Jesse: Well look who decided to spend a Friday night out for a change.
-    He smiles brilliantly, showing me all of his very white teeth. His canines are rather sharp; it makes him look... oh.
-    I swallow. It makes him look [i]good[/i].
+    He smiles brilliantly, coming closer to me, enough that I can catch a whiff of what I think is his deodorant.
+    It's glaringly masculine, and I feel horribly embarrassed that I seem to like it.
     Jesse: And just when I'm not onstage! I'm hurt, Sharpie. Real hurt.
     I shake my head, recovering as smoothly as I can.
     Iris: Oh, I'm sure you'll get over it quick once a pretty enough girl makes doe eyes at you.
-    Jesse smiles in a way that feels dangerous, which makes me realize he's gotten really quite close to me in the last few seconds. If I didn't know better, I'd say he's making doe eyes at me himself.
+    Jesse smiles in a way that feels dangerous, showing me all of his very white teeth. His canines are rather sharp; it makes him look... oh.
+    I swallow. It makes him look [i]good[/i]. Which makes me realize he's gotten really quite close to me in the last few seconds.
+    If I didn't know better, I'd say he's making doe eyes at me himself.
     Because I know better. Right?
     Jesse: What if I want only one [i]particular[/i] pretty girl to look at me, though?
     Iris: You - really want me to believe that?
@@ -129,9 +134,9 @@ title: Jesseconvo
     Jesse: Well, look at that. I didn't think you were coming, Sharpie.
     Iris: To be fair, I didn't think I was coming, either. My flatmate really likes The Bralettes, though.
     Jesse: Ah, your famous Aisha... and are you going to introduce me?
-    Iris: You wish, you sleaze.
+    Iris: You wish, you deviant.
     Jesse: Well, have you asked if she [i]wants[/i] to be introduced to me?
-    Iris: Obviously not. I wouldn't wish you upon my worst enemy.
+    Iris: I don't need to. I wouldn't wish you upon my worst enemy.
     Jesse: Ouch. You know, you're never going to get a boyfriend being so prickly. Men don't appreciate...
     Jesse: Iris?
     Jesse: ... Yo, what's up? You good?
@@ -221,9 +226,12 @@ title: Adamconvo
     [i]For the love of god please don't let me embarrass myself in front of this man.[/i]
     Iris: I have a long way to go for that still! You know, Adam, I didn't think you'd be a fan of the Bralettes.
     Adam: Not quite. This type of music... 
-    He shakes his head with a sort of sadness that reminds me of a grandather ruing the current state of the world.
+    He shakes his head with a sort of sadness that reminds me of a grandfather ruing the current state of the world.
     Iris: Now, sir, don't tell me you're going to speak boomer at me.
-    Adam laughs, and the sound of it - even through the stringent guitaring in the background - sends pleasant tingles down my spine.
+    Adam laughs, and the sound of it - even through the stringent guitaring in the background - sends pleasant tingles down my spine. He leans closer, looks curiously into my eyes.
+    Adam: Do [i]you[/i] like it?
+    I swallow. I can't really think of anything I like that is proper for him to hear.
+    Iris: Oh, I - sort of. I think?
     Adam: I just can't really get it. This type of subculture is only popular because of the aesthetics, but back in my day, grunge bands used to be a lot more...
     Adam: Iris? What's the matter?
     <<exit_character Adam>>
@@ -249,14 +257,16 @@ title: Yueconvo
     Iris: Hey! I didn't think I'd see you here tonight!
     Yue looks at me with only slightly raised brows.
     Yue: And why is that, exactly?
-    Iris: Well, I know you like more melodic type music, so I thought...
-    Yue doesn't really smile, but I don't think I'm imagining the way his eyes crinkled a little. A twinkle of the light, perhaps. I don't know.
-    I think I'm looking at him way too intently.
+    Iris: Well, I know you like a more melodic sort of music, so I thought...
     Yue: You knew that, did you?
+    Yue doesn't really smile, but I don't think I'm imagining the way his eyes crinkled a little. A twinkle of the light, perhaps. I don't know.
+    I think I'm looking at him way too intently. I look away, nervously pushing hair behind my ear. I'm not blushing, am I?
+    I'm sure he can't tell in this light. I clear my throat.
     Iris: Well, most of the bands you share are a lot chiller than this!
     Yue: You'd be correct. I just...
     He shrugs a little.
-    Yue: I thought there might be something interesting going on tonight. But I've been...
+    Yue: I thought there might be something interesting going on tonight.
+    Yue: Perhaps I thought I would meet...
     Yue: ... Iris?
     Yue: What's the matter? What's wrong?
     <<exit_character Yue>>
@@ -293,6 +303,7 @@ Aisha: Iris! Hey! What's...?
 ===
 title: elputodelex
 ---
+<<change_song final>>
 I know I'm being spoken to, but I can't really hear any of it over the sudden ringing in my ears. It was just a glance - I really only looked away for a moment, and then I thought I must've seen wrong, so I...
 I made the mistake of looking again. And it really was him. Ryan.
 I don't know why this has made my heart catch in my throat and made me unable to speak or move. Maybe it's the fact that I haven't seen or spoken to him in two years, since we dated at the beginning of uni.
@@ -304,4 +315,6 @@ I'm embarrassing myself over [i]nothing[/i] in front of someone who... who actua
 I think it cannot possibly get worse, but oh, am I only ever wrong.
 Ryan: Iris? Is that you?
 <<change_background Black>>
+<<change_background ThankYou>>
+<<show_final_button>>
 ===

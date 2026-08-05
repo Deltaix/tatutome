@@ -1,32 +1,32 @@
 ﻿title: BedDialogue
 ---
-Protag: I should go to sleep...
+Iris: I should go to sleep...
 -> End the day
-    Protag: Tomorrow will be a new day.
+    Iris: Tomorrow will be a new day.
     <<end_day>>
 -> Cancel
-    Protag: Still got lots to do.
+    Iris: Still got lots to do.
 ===
 
 title: LaptopDialogue
 ---
-Protag: It's my old laptop. This bad boy survived a coca cola spilled all over it!
-Protag: Twice!!!
+Iris: It's my old laptop. This bad boy survived a coca cola spilled all over it!
+Iris: Twice!!!
 ===
 
 title: WindowDialogue
 ---
-Protag: Looks like it won't rain today, just sunny all day.
+Iris: Looks like it won't rain today, just sunny all day.
 ===
 
 title: ShelfDialogue
 ---
-Protag: I can't look at this shelf without feeling bad.
-Protag: I haven't even read half of these books... and somehow I keep buying more.
+Iris: I can't look at this shelf without feeling bad.
+Iris: I haven't even read half of these books... and somehow I keep buying more.
 ===
 
 title: SofaDialogue
 ---
-Protag: I have hardly ever used this sofa my mom bought.
-Protag: It's way too hard, not comfortable at all. Plus I have a massive bed so why would I, right?
+Iris: I have hardly ever used this sofa my mom bought.
+Iris: It's way too hard, not comfortable at all. Plus I have a massive bed so why would I, right?
 ===

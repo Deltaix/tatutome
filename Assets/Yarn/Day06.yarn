@@ -11,6 +11,7 @@ I'm about to reply when I notice the person who's at the desk, filling out what 
 For a full five seconds, we stare at each other in silence, until our brains catch up to what we're actually seeing.
 Iris: Robin??
 <<enter_character Robin>>
+<<change_song conversation>>
 Robin: Iris? What the fuck?
 Iris: What the fuck yourself! What are you doing here?
 Robin: What are [i]you[/i] doing here!
@@ -191,11 +192,14 @@ I don't know if I should go too much into it, to be honest. Robin is a good guy,
 ===
 title: end
 ---
+<<set $metrobin = true>>
 I sigh, hoisting my gym bag up on my shoulder, and finally walk into the gym. I'm determined to put the whole thing out of my mind and do well for myself today, even if I can barely remember my routine by now.
+<<change_background Black>>
 <<set $fitness += 10>>
 Ugh. Everything hurts like a bitch.
 Note to self - do [i]not[/i] stop going to the gym for so long again.
 <<toggle_day CoffeeShop>>
 <<start_night>>
-<<change_background Bedroom>>
+<<change_background BedroomNight>>
+<<change_song default>>
 ===

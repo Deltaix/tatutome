@@ -17,12 +17,20 @@ public class TriggerFinder : MonoBehaviour
     void OnTriggerEnter2D(Collider2D col)
     {
         positionName = col.gameObject.name;
-        controller.ChangePosition(positionName);
+        Debug.Log("ENTERING " + col.gameObject.name);
+        if (!positionName.Contains("Seat") && !positionName.Contains("Client"))
+        {
+            controller.ChangePosition(positionName);
+        }
     }
 
     void OnTriggerExit2D(Collider2D col)
     {
-        positionName = "";
-        controller.ChangePosition(positionName);
+        positionName = col.gameObject.name;
+        Debug.Log("EXITING " + col.gameObject.name);
+        if (!positionName.Contains("Seat") && !positionName.Contains("Client"))
+        {
+            controller.ChangePosition("");
+        }
     }
 }

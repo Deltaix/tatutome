@@ -7,24 +7,30 @@ title: Intro
 <<declare $charm = 50>>
 <<declare $gentleness = 50>>
 //SKILLS
-<<declare $booksmart = 50>>
-<<declare $fitness = 50>>
-<<declare $tech= 50>>
-<<declare $musicality = 50>>
-<<declare $artistry = 50>>
+<<declare $booksmart = 0>>
+<<declare $fitness = 0>>
+<<declare $tech= 0>>
+<<declare $musicality = 0>>
+<<declare $artistry = 0>>
 //ROMANCEPUNTOS
 <<declare $adampoints = 0>>
 <<declare $robinpoints = 0>>
+<<declare $jessepoints = 0>>
+<<declare $bellamypoints = 0>>
+<<declare $yuepoints = 0>>
+<<declare $metadam = false>>
+<<declare $metbellamy = false>>
+<<declare $metjesse = false>>
+<<declare $metyue = false>>
+<<declare $metrobin = false>>
 Aisha: Iris! Are you ready yet?
 Iris: Just finishing up!
-//fade in al baño
 <<change_background Bathroom>>
 I'm in front of the bathroom mirror, focused on applying an amount of mascara that's probably unnecessary. We're just going out for dinner, after all.
 But we're celebrating Aisha's great grade in the design project that's been dragging her through hell for this past month, and I haven't dolled up in so long, I just...
 Well. Would you look at that? I look... good. I look - alive!
 That's what fresh air and rebuilding your life does to you, I guess.
 I certainly couldn't have done this a month ago. Even just getting out of bed felt like an impossible feat.
-// placeholder de Aisha, BG del piso (cocina, por ejemplo, que me la imagino junto a la puerta de salida)
 <<change_background Kitchen>>
 <<enter_character Aisha>>
 Aisha: Aw, look at you! Even put on jewelry and everything!
@@ -40,7 +46,7 @@ Aisha: Aw, look at you! Even put on jewelry and everything!
     I blush a little, pleased.
 Aisha: Let's go, then! Oh, I'm so excited for sushi!
 <<exit_character Aisha>>
-<<change_background Black>>
+<<change_background Sushi>>
 Iris: Oh my god, this is [i]so[/i] good! I'd forgotten how yummy this place is.
 <<enter_character Aisha>>
 Aisha: Well, you'd better eat up, then! It's my treat tonight.
@@ -69,7 +75,8 @@ I laugh that off, but start thinking about it as Aisha pays for both of us.
 I really [i]could[/i] use the money, couldn't I?
 I chat idly with Aisha on the way home; she's preoccupied with her midterms coming up soon, and I'm preoccupied with the job opening.
 She encourages me to apply again, but I'm still hesitant.
-<<change_background Bedroom>>
+<<start_night>>
+<<change_background BedroomNight>>
 ... Even as I open the door to my room that is really a spare guest room and not meant to be lived in.
 I'm sleeping on my friend's sofa bed at twenty-three, so I guess I [i]really[/i] need some cash flow stat.
 Of course I already have been looking for a job, but it's been...
@@ -92,9 +99,9 @@ Sighing, I decide to check my phone and look at the job listing after all.
 
 title: CoffeeShopOpeningNotification
 ---
-IF YOU CAN MAKE A HALF-DECENT LATTE, PLEASE RESPOND TO THIS AD.
-A Latte of Love recently reopened its doors bigger and better than ever, and we are in dire need of new baristas.
-Please send your CV to h0tcoffeeX0X0@bigmail.com or come by the shop to be considered!
+[i]IF YOU CAN MAKE A HALF-DECENT LATTE, PLEASE RESPOND TO THIS AD.[/i]
+[i]A Latte of Love recently reopened its doors bigger and better than ever, and we are in dire need of new baristas.[/i]
+[i]Please send your CV to h0tcoffeeX0X0@bigmail.com or come by the shop to be considered![/i]
 Iris: Well. That's certainly a direct approach.
 Iris: Oh, shoot, the pay's actually not bad at all...
 Still. Customer service...
