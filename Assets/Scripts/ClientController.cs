@@ -16,8 +16,24 @@ public class ClientController : MonoBehaviour
     [SerializeField]
     private float seconds = 20f;
 
+    [SerializeField]
+    public Sprite[] clientSprites;
+
+    public GameObject speechBubbleObject;
+    public SpriteRenderer iconSpriteRenderer;
+    public Sprite coffeeSprite;
+    public Sprite croissantSprite;
+
+    private SpriteRenderer spriteRenderer;
+
     void Start()
     {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        if (clientSprites.Length > 0 && spriteRenderer != null)
+        {
+            int randomIndex = Random.Range(0, clientSprites.Length);
+            spriteRenderer.sprite = clientSprites[randomIndex];
+        }
         spawnerPosition = transform.position;
         minigameController = GameObject
             .Find("MinigameController")
@@ -32,6 +48,21 @@ public class ClientController : MonoBehaviour
 
     void Update()
     {
+        if (agent != null && spriteRenderer != null)
+        {
+            if (agent.velocity.x > 0.1f)
+            {
+                spriteRenderer.flipX = true;
+            }
+            else if (agent.velocity.x < -0.1f)
+            {
+                spriteRenderer.flipX = false;
+            }
+            else if (ReachedPosition())
+            {
+                FaceTable();
+            }
+        }
         if (seated)
         {
             patience -= Time.deltaTime * (100 / seconds);
@@ -52,6 +83,18 @@ public class ClientController : MonoBehaviour
         }
     }
 
+    private void FaceTable()
+    {
+        if (GetSeatNumber() % 2 == 0)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else
+        {
+            spriteRenderer.flipX = true;
+        }
+    }
+
     public Order GetOrder()
     {
         return order;
@@ -60,6 +103,7 @@ public class ClientController : MonoBehaviour
     private void CreateOrder()
     {
         // TODO: change hasCoffee to Order function
+        /*
         bool hasCoffee = false;
         if (Random.Range(0f, 1f) < 0.5)
         {
@@ -80,10 +124,31 @@ public class ClientController : MonoBehaviour
             "my order, coffee: " + order.typeOfCoffee + ", number of foods: " + order.numberOfFoods
         );
         patience = 100;
+        */
+
+        if (Random.Range(0f, 1f) < 0.35)
+        {
+            order.typeOfCoffee = "coffee";
+            order.coffeeServed = false;
+            order.numberOfFoods = 0;
+            iconSpriteRenderer.sprite = coffeeSprite;
+        }
+        else
+        {
+            order.typeOfCoffee = "none";
+            order.coffeeServed = true;
+            order.numberOfFoods = 1;
+            iconSpriteRenderer.sprite = croissantSprite;
+        }
+
+        minigameController.SetTable(gameObject, tableNumber);
+        patience = 100;
+        speechBubbleObject.SetActive(true);
     }
 
     public IEnumerator Leave()
     {
+        speechBubbleObject.SetActive(false);
         NavMeshHit closestHit;
         if (NavMesh.SamplePosition(spawnerPosition, out closestHit, 500, 1))
         {

@@ -1,25 +1,10 @@
-title: Tradi
-position: 12,12
----
-//narración cuando acaba de leer el mensaje de texto
-Oh, he's playing tonight? I quickly check out the Hare's socials - or, Harmonic Revolution, I guess. No one calls the pub that, though, except really old people. Like Adam.
-Anyway, sure enough, they have a gig at the Hare tonight. It actually sounds like a good plan - even if it's Jesse's gig.
-I mean, he's good. He's a good singer, and he plays the guitar quite well...
-But he's so insufferably arrogant about it. Like no one else has sung [i]and[/i] played the guitar before.
-On the other hand, it's been so long since I went to a concert that I really feel like it now.
-Ugh, but Aisha has class first thing tomorrow and she can't come with me. I'd rather not stay out late alone...
-... [i]and[/i] I have work, don't I? Fuck.
-... Maybe I'll just go for a drink and go home?
-<<unlock Pub>>
-===
-
 title: concierto
 position: 12,237
 ---
 I did finally decide to come, even if it feels so odd to walk into the pub by myself.
 No one's looking at me weird or anything. People here are usually very nice. It's just the principle of it.
 And there's Jesse, of course, right by the bar surrounded by his... I never know what to call it. It's not like it's a fanclub or anything.
-Not that I know of, anyway. There might be an official fanclub for Ruby Roses. He's just always surrounded by people. An entourage of women, of men, all sorts of people flocking to him like moths to a flame.
+Not that I know of, anyway. There might be an official fanclub for Blackwall Hitch. He's just always surrounded by people. An entourage of women, of men, all sorts of people flocking to him like moths to a flame.
 Come to think of it, I've yet to see him by himself anywhere.
 -> I wonder if he's really friends with everyone he hangs with.
     <<set $gentleness+= 5>>
@@ -30,6 +15,7 @@ Come to think of it, I've yet to see him by himself anywhere.
 He sees me then - or so it seems, because he waves at me, but he still turns back to speak to the people beside him.
 He likes to do that, I've noticed. Making me wait for his attention, like it's some sort of rare treat.
 <<enter_character Jesse>>
+<<change_song conversation>>
 Jesse: Well well. If it isn't my favourite poser.
 -> "Oh, yes. I'm a total poser. That's why I came to see [i]you[/i]."
     <<set $charm += 5>>
@@ -97,6 +83,7 @@ Ha. Some poor girl that'd be. No thanks.
 I still pocket the tickets, though.
 Iris: I'll take the free drink - again. Thanks for the beer.
 Jesse: No problem, Sharpie. Be seein' you.
+<<set $metjesse = true>>
 <<jump endconvo>>
 ===
 
@@ -114,6 +101,7 @@ A few people give me stares.
 <<endif>>
 Isn't that foolish? To spend their time eating right out of Jesse's hand and wondering who dares speak to him, like he's some sort of celebrity?
 Which - I mean, I suppose he kind of is. He's walking onstage right now, after all, and everyone in the pub is cheering enthusiastically even before he grabs the microphone.
+<<change_song concert>>
 The first song starts just as I take the last sip of my drink.
 -> I wait for the song to finish before I go.
     <<set $jessepoints += 5>>
@@ -140,6 +128,8 @@ Iris: Wait, really?
 Owner: Yeah, for sure. Jesse's friends are ours, after all. We're open almost every evening, so feel free to stop by!
 Wow. Okay. That was definitely something.
 I might take him up on the offer one of these nights.
-<<change_background Bedroom>>
+<<start_night>>
+<<change_background BedroomNight>>
+<<change_song default>>
 <<jump flavor_night>>
 ===

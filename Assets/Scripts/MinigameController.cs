@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -14,17 +15,22 @@ public class MinigameController : MonoBehaviour
     private int score;
     private int cookiesHeld;
     private int coffeesHeld;
+    private int itemsHeld;
     private bool coffeePrepared;
     private int foodAvailable;
     private float prepareFoodInterval;
     private NavMeshAgent agent;
+
+    // TODO: should character have its own script?
     private GameObject character;
+    private SpriteRenderer characterRenderer;
+
     private string lastPositionName;
     private string targetPositionName;
 
-    public float minTimeToSpawn = 2f;
-    public float maxTimeToSpawn = 5f;
-    public float minigameDuration = 10f;
+    public float minTimeToSpawn = 4f;
+    public float maxTimeToSpawn = 7f;
+    public float minigameDuration = 60f;
     private float nextSpawn;
     private float spawnElapsedTime;
     private int maxClients = 8;
@@ -41,8 +47,12 @@ public class MinigameController : MonoBehaviour
     private Dictionary<string, List<GameObject>> clientsByTable;
     private Vector3 spawnerPosition;
 
+    [SerializeField]
+    private List<GameObject> allTables;
+
     private bool tutorialRead = false;
     private bool gameEnded = false;
+    private bool preparingCoffee = false;
     private float currentTime = 0f;
 
     [SerializeField]
@@ -54,10 +64,23 @@ public class MinigameController : MonoBehaviour
     [SerializeField]
     private TMP_Text finalScoreText;
 
+    public GameObject[] cruasanes;
+    public GameObject coffee;
+
+    [SerializeField]
+    private List<SpriteRenderer> bandejas;
+
+    [SerializeField]
+    private Sprite croisantSprite;
+
+    [SerializeField]
+    private Sprite coffeeSprite;
+
     // TODO: Clear Start grouping lines in functions
     // TODO: Replace with Awake?
     public void Start()
     {
+        GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip("minigame");
         buttons = new List<GameObject>();
         // allSeats = new List<GameObject>();
         freeSeats = new List<int>();
@@ -65,9 +88,11 @@ public class MinigameController : MonoBehaviour
         score = 0;
         cookiesHeld = 0;
         coffeesHeld = 0;
+        itemsHeld = 0;
         foodAvailable = 5;
         coffeePrepared = false;
         character = GameObject.Find("Player");
+        characterRenderer = character.GetComponent<SpriteRenderer>();
         lastPositionName = "";
         agent = character.GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
@@ -84,6 +109,17 @@ public class MinigameController : MonoBehaviour
 
     public void Update()
     {
+        if (agent != null && characterRenderer != null)
+        {
+            if (agent.velocity.x > 0.1f)
+            {
+                character.transform.localScale = new Vector3(-40f, 40f, 40f);
+            }
+            else if (agent.velocity.x < -0.1f)
+            {
+                character.transform.localScale = new Vector3(40f, 40f, 40f);
+            }
+        }
         if (tutorialRead && !gameEnded)
         {
             if (currentClients < maxClients)
@@ -110,6 +146,7 @@ public class MinigameController : MonoBehaviour
                 prepareFoodInterval += Time.deltaTime;
                 if (prepareFoodInterval >= 5.0f)
                 {
+                    cruasanes[foodAvailable].SetActive(true);
                     foodAvailable++;
                     UpdateFoodText();
                     prepareFoodInterval -= 5.0f;
@@ -173,6 +210,10 @@ public class MinigameController : MonoBehaviour
     {
         targetPositionName = target.name;
         MoveCharacterTo(target.position);
+        if (lastPositionName.Contains("Table"))
+        {
+            CheckOrder();
+        }
     }
 
     public void ChangePosition(string position)
@@ -190,6 +231,7 @@ public class MinigameController : MonoBehaviour
             }
             else if (position.Contains("Table"))
             {
+                Debug.Log("checking order");
                 CheckOrder();
             }
         }
@@ -208,24 +250,29 @@ public class MinigameController : MonoBehaviour
 
     private async Awaitable PrepareCoffee()
     {
-        if (!coffeePrepared)
+        if (!coffeePrepared && !preparingCoffee)
         {
-            UpdateCoffeeText("Preparing coffee...");
+            preparingCoffee = true;
+            UpdateCoffeeText("Preparing...");
             await Awaitable.WaitForSecondsAsync(3f);
             coffeePrepared = true;
-            UpdateCoffeeText("Coffee ready!");
+            coffee.SetActive(true);
+            UpdateCoffeeText("");
+            preparingCoffee = false;
         }
     }
 
     private async void GetCoffee()
     {
-        if (coffeePrepared)
+        if (coffeePrepared && itemsHeld < 3)
         {
+            coffee.SetActive(false);
             coffeesHeld++;
+            itemsHeld++;
+            UpdateBandeja("coffee", true);
             coffeePrepared = false;
-            UpdateCoffeeText("Coffee");
         }
-        else
+        else if (!coffeePrepared)
         {
             await PrepareCoffee();
         }
@@ -233,10 +280,14 @@ public class MinigameController : MonoBehaviour
 
     private void GetCookie()
     {
-        if (foodAvailable > 0)
+        if (foodAvailable > 0 && itemsHeld < 3)
         {
+            cruasanes[foodAvailable - 1].SetActive(false);
             cookiesHeld++;
+            itemsHeld++;
+            UpdateBandeja("croisant", true);
             foodAvailable--;
+            Debug.Log("I have " + cookiesHeld + " croissants, " + foodAvailable + " left.");
             UpdateFoodText();
         }
     }
@@ -292,10 +343,14 @@ public class MinigameController : MonoBehaviour
             ClientController.Order order = clientController.GetOrder();
             string typeOfCoffee = order.typeOfCoffee;
             int numberOfFoods = order.numberOfFoods;
+            Debug.Log("type of coffee: " + typeOfCoffee);
+            Debug.Log("number of foods: " + numberOfFoods);
 
             if (typeOfCoffee != "none" && coffeesHeld > 0)
             {
                 coffeesHeld--;
+                itemsHeld--;
+                UpdateBandeja("coffee", false);
                 order.coffeeServed = true;
             }
 
@@ -307,6 +362,8 @@ public class MinigameController : MonoBehaviour
 
                     numberOfFoods -= used;
                     cookiesHeld -= used;
+                    itemsHeld -= used;
+                    UpdateBandeja("croisant", false);
                     if (numberOfFoods <= 0)
                     {
                         order.foodServed = true;
@@ -374,5 +431,27 @@ public class MinigameController : MonoBehaviour
         }
 
         UpdateScoreText();
+    }
+
+    private void UpdateBandeja(string item, bool addItem)
+    {
+        Sprite usedSprite = item == "coffee" ? coffeeSprite : croisantSprite;
+        Debug.Log("usedSprite: " + usedSprite);
+        Debug.Log("need to add " + addItem);
+        foreach (SpriteRenderer bandeja in bandejas)
+        {
+            Debug.Log("bandeja enabled? " + bandeja.enabled);
+            if (addItem && !bandeja.enabled)
+            {
+                bandeja.sprite = usedSprite;
+                bandeja.enabled = true;
+                break;
+            }
+            else if (!addItem && bandeja.enabled && bandeja.sprite == usedSprite)
+            {
+                bandeja.enabled = false;
+                break;
+            }
+        }
     }
 }

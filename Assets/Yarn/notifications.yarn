@@ -9,15 +9,24 @@ title: notificacion_DIA2
 ---
 //al acabar el primer turno en el café puede notificar el parque para el día siguiente
 Well, that first shift wasn't too bad, but that was [i]exhausting[/i]. I'm not used to the café yet, but it was actually kind of fun.
-I thought I might take a walk and clear my head a little, but the park is closed, I think.
-I think the park is closed today, but if it's nice out tomorrow, I should go touch some grass.
+Hm, it's still early. I think I'll take a walk, clear my head a little.
+Maybe go to the park. I should probably go touch some grass.
+<<toggle_day CoffeeShop>>
 <<unlock Park>>
 ===
 title: notificacion_DIA4
 ---
 //DÍA 4: mensaje de texto del Jesse se tiene que ve ren el móvil. después de ver el mensaje (o mientras está el mensaje en pantalla) debería salir el texto con el q empieza Tradi demo.yarn
 [i]heya. gig 2nite. u comin to cheer me on? ;P[/i]
-<<jump Tradi>>
+Oh, he's playing tonight? I quickly check out the Hare's socials - or, Harmonic Revolution, I guess. No one calls the pub that, though, except really old people. Like Adam.
+Anyway, sure enough, they have a gig at the Hare tonight. It actually sounds like a good plan - even if it's Jesse's gig.
+I mean, he's good. He's a good singer, and he plays the guitar quite well...
+But he's so insufferably arrogant about it. Like no one else has sung [i]and[/i] played the guitar before.
+On the other hand, it's been so long since I went to a concert that I really feel like it now.
+Ugh, but Aisha has class first thing tomorrow and she can't come with me. I'd rather not stay out late alone...
+... [i]and[/i] I have work, don't I? Fuck.
+... Maybe I'll just go for a drink and go home?
+<<unlock Pub>>
 ===
 title: notificacion_DIA5
 ---
