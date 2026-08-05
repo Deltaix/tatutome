@@ -1,0 +1,33 @@
+{
+  "weather": "SUNNY",
+  "specialEvents": ["OUTRO"],
+  "notifications": [],
+  "periods": [
+    {
+      "time": "day",
+      "availableLocations": [
+        {
+          "locationName": "COFFEE_SHOP",
+          "extraCharacters": []
+        },
+        {
+          "locationName": "PARK",
+          "extraCharacters": []
+        },
+        {
+          "locationName": "GYM",
+          "extraCharacters": []
+        }
+      ]
+    },
+    {
+      "time": "night",
+      "availableLocations": [
+        {
+          "locationName": "CONCERT_HALL",
+          "extraCharacters": []
+        }
+      ]
+    }
+  ]
+}

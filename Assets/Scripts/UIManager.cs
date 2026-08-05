@@ -1,13 +1,50 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class UIManager : MonoBehaviour
 {
     [SerializeField]
     private Canvas canvas;
+
+    [SerializeField]
+    private CanvasGroup globalCanvasGroup;
+    private CanvasGroup currentSceneCanvasGroup;
+
+    [SerializeField]
+    private Animator transition;
     private GameObject currentUI;
     public static UIManager Instance;
+
+    [SerializeField]
+    private Image characterImageHolder;
+
+    [SerializeField]
+    private Animator characterAnimator;
+
+    // TODO: change to const array in single class
+    [System.Serializable]
+    public struct CharacterSpriteMap
+    {
+        public string characterName;
+        public Sprite characterSprite;
+    }
+
+    [System.Serializable]
+    public class MapLocation
+    {
+        public string locationName;
+        public Button mapButton;
+        public bool availableAtDay;
+        public bool availableAtNight;
+    }
+
+    public List<CharacterSpriteMap> characterSprites;
+    public List<MapLocation> locations;
+
+    private HashSet<string> unlockedLocations = new HashSet<string>();
 
     void Awake()
     {
@@ -23,29 +60,48 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        GameObject uiPrefab = Resources.Load<GameObject>($"UI/{sceneName}UIPrefab");
+        // ClearOldSceneUI();
 
-        if (uiPrefab == null)
-        {
-            Debug.LogError($"Invalid name, no prefab called {sceneName}UIPrefab found");
-            return;
-        }
-
-        currentUI = Instantiate(uiPrefab, canvas.transform);
-        currentUI.transform.SetAsFirstSibling();
-        
         switch (sceneName)
         {
             case "BedroomScene":
                 LoadBedroomSceneUI();
+                // LoadPhoneUI();
                 break;
-        }        
+            case "MinigameScene":
+                LoadMinigameSceneUI();
+                break;
+        }
+    }
+
+    private void LoadPhoneUI()
+    {
+        GameObject phoneUIPrefab = Resources.Load<GameObject>("UI/PhoneUIPrefab");
+        if (phoneUIPrefab == null)
+        {
+            Debug.LogError("Phone button prefab not found");
+            return;
+        }
+        currentUI = Instantiate(phoneUIPrefab);
+        currentUI.transform.SetParent(canvas.transform, false);
+
+        Button phoneButton = GameObject.Find("PhoneButton")?.GetComponent<Button>();
+        phoneButton.onClick.AddListener(OnPhoneClick);
+        GameManager.Instance.AddButtonToScene(phoneButton);
+        phoneButton.gameObject.SetActive(false);
+        Button mapsButton = GameObject.Find("MapsButton")?.GetComponent<Button>();
+        mapsButton.onClick.AddListener(OnMapsClick);
     }
 
     private void LoadBedroomSceneUI()
     {
-        HookBedroomButtons();
+        // HookBedroomButtons();
         UpdateDayCounter();
+    }
+
+    private void LoadMinigameSceneUI()
+    {
+        // HookMinigameButtons();
     }
 
     private void HookBedroomButtons()
@@ -55,13 +111,23 @@ public class UIManager : MonoBehaviour
         Button windowButton = GameObject.Find("WindowButton")?.GetComponent<Button>();
         Button shelfButton = GameObject.Find("ShelfButton")?.GetComponent<Button>();
         Button sofaButton = GameObject.Find("SofaButton")?.GetComponent<Button>();
+        Button minigameButton = GameObject.Find("MinigameButton")?.GetComponent<Button>();
 
-        if (nextDayButton == null || laptopButton == null || windowButton == null || shelfButton == null || sofaButton == null)
+        if (
+            nextDayButton == null
+            || laptopButton == null
+            || windowButton == null
+            || shelfButton == null
+            || sofaButton == null
+            || minigameButton == null
+        )
         {
             Debug.LogError("Some button not found");
         }
 
-        BedroomController bedroomController = GameObject.Find("BedroomController")?.GetComponent<BedroomController>();
+        BedroomController bedroomController = GameObject
+            .Find("BedroomController")
+            ?.GetComponent<BedroomController>();
         if (bedroomController != null)
         {
             nextDayButton.onClick.AddListener(bedroomController.OnBedClick);
@@ -69,19 +135,247 @@ public class UIManager : MonoBehaviour
             windowButton.onClick.AddListener(bedroomController.OnWindowClick);
             shelfButton.onClick.AddListener(bedroomController.OnShelfClick);
             sofaButton.onClick.AddListener(bedroomController.OnSofaClick);
+            minigameButton.onClick.AddListener(bedroomController.OnMinigameClick);
         }
         else
         {
             Debug.LogError("BedroomController not found");
         }
     }
-    
+
     public void UpdateDayCounter()
     {
         GameObject dayCounterObject = GameObject.Find("DayCounter");
-        if (dayCounterObject != null && dayCounterObject.TryGetComponent<TMP_Text>(out TMP_Text tmpTextComponent))
+        if (
+            dayCounterObject != null
+            && dayCounterObject.TryGetComponent(out TMP_Text tmpTextComponent)
+        )
         {
             tmpTextComponent.text = "Day " + GameManager.Instance.GetCurrentDay();
+        }
+    }
+
+    public async Awaitable PlayTransition(bool fadeIn)
+    {
+        transition.Play(fadeIn ? "Crossfade_In" : "Crossfade_Out");
+        await Awaitable.WaitForSecondsAsync(1.5f);
+    }
+
+    public void OnPhoneClick()
+    {
+        GameObject phone = GameObject.Find("Phone");
+        phone.GetComponent<OpenCloseWindow>().ToggleOpenClose();
+    }
+
+    public void ClosePhone()
+    {
+        GameObject phone = GameObject.Find("Phone");
+        if (phone != null)
+        {
+            phone.GetComponent<OpenCloseWindow>().CloseWindow();
+        }
+    }
+
+    public void OnMapsClick()
+    {
+        RefreshMap();
+        CanvasGroup mapCanvasGroup = GameObject.Find("Map").GetComponent<CanvasGroup>();
+        mapCanvasGroup.alpha = 1;
+        mapCanvasGroup.interactable = true;
+        mapCanvasGroup.blocksRaycasts = true;
+    }
+
+    public void OnCloseMapClick()
+    {
+        CanvasGroup mapCanvasGroup = GameObject.Find("Map").GetComponent<CanvasGroup>();
+        mapCanvasGroup.alpha = 0;
+        mapCanvasGroup.interactable = false;
+        mapCanvasGroup.blocksRaycasts = false;
+    }
+
+    public void OnMsgClick()
+    {
+        DialogueManager.Instance.ReadNotification();
+    }
+
+    public async void OnCoffeeShopClick()
+    {
+        LocationSelected();
+        await GameManager.Instance.LoadMinigame();
+        if (!GameManager.Instance.IsTutorialRead())
+        {
+            DialogueManager.Instance.StartNode("tutorialcafe");
+        }
+    }
+
+    public async void OnParkClick()
+    {
+        LocationSelected();
+        await BedroomController.StaticChangeBackground("Park");
+        if (GameManager.Instance.GetCurrentDay() == 3) {
+            DialogueManager.Instance.StartNode("bellamy");
+        }
+        else
+        {
+            DialogueManager.Instance.StartNode("flavor_musicality");
+        }
+    }
+
+    public async void OnPubClick()
+    {
+        LocationSelected();
+        await BedroomController.StaticChangeBackground("Pub");
+        if (GameManager.Instance.GetCurrentDay() == 4) {
+            DialogueManager.Instance.StartNode("concierto");
+        }
+        else if (GameManager.Instance.GetCurrentDay() == 7)
+        {
+            DialogueManager.Instance.StartNode("Day7_escenafinal");
+        }
+        else
+        {
+            DialogueManager.Instance.StartNode("flavor_booksmart");
+        }
+    }
+
+    public async void OnGymClick()
+    {
+        LocationSelected();
+        await BedroomController.StaticChangeBackground("Gym");
+        if (GameManager.Instance.GetCurrentDay() == 6)
+            DialogueManager.Instance.StartNode("Gym_Day6");
+    }
+
+    public async void OnStreetClick()
+    {
+        LocationSelected();
+        await BedroomController.StaticChangeBackground("Street");
+        if (GameManager.Instance.GetCurrentDay() == 5)
+            DialogueManager.Instance.StartNode("Street_Day5");
+    }
+
+    private void LocationSelected()
+    {
+        OnCloseMapClick();
+        ClosePhone();
+        SetUIInteractable(false);
+    }
+
+    private void ClearOldSceneUI()
+    {
+        foreach (Transform child in canvas.transform)
+        {
+            if (child.gameObject.name.Contains("UIPrefab"))
+            {
+                Destroy(child.gameObject);
+            }
+        }
+
+        RegisterSceneCanvas(null);
+    }
+
+    public void RegisterSceneCanvas(CanvasGroup sceneCanvasGroup)
+    {
+        currentSceneCanvasGroup = sceneCanvasGroup;
+    }
+
+    public void SetUIInteractable(bool isInteractable)
+    {
+        if (globalCanvasGroup != null)
+        {
+            globalCanvasGroup.alpha = isInteractable ? 1 : 0;
+            globalCanvasGroup.interactable = isInteractable;
+            globalCanvasGroup.blocksRaycasts = isInteractable;
+        }
+
+        if (currentSceneCanvasGroup != null)
+        {
+            currentSceneCanvasGroup.alpha = isInteractable ? 1 : 0;
+            currentSceneCanvasGroup.interactable = isInteractable;
+            currentSceneCanvasGroup.blocksRaycasts = isInteractable;
+        }
+    }
+
+    public void SetGlobalUIInteractable(bool isInteractable)
+    {
+        if (globalCanvasGroup != null)
+        {
+            globalCanvasGroup.alpha = isInteractable ? 1 : 0;
+            globalCanvasGroup.interactable = isInteractable;
+            globalCanvasGroup.blocksRaycasts = isInteractable;
+        }
+    }
+
+    public void ShowCharacter(string name, bool isEntering)
+    {
+        if (isEntering)
+        {
+            Sprite foundSprite = characterSprites
+                .Find(x => x.characterName.ToLower() == name.ToLower())
+                .characterSprite;
+
+            if (foundSprite != null)
+            {
+                characterImageHolder.sprite = foundSprite;
+
+                characterAnimator.Play("Fade In");
+            }
+            else
+            {
+                Debug.LogError($"Sprite for character '{name}' not found.");
+            }
+        }
+        else
+        {
+            characterAnimator.Play("Fade Out");
+        }
+    }
+
+    public void UnlockPlace(string place)
+    {
+        unlockedLocations.Add(place);
+    }
+
+    public void ToggleTime(string place, bool isDay)
+    {
+        MapLocation foundLocation = new MapLocation();
+        foreach (MapLocation location in locations)
+        {
+            if (location.locationName == place)
+            {
+                foundLocation = location;
+                break;
+            }
+        }
+
+        if (foundLocation != null)
+        {
+            if (isDay)
+            {
+                foundLocation.availableAtDay = !foundLocation.availableAtDay;
+            }
+            else
+            {
+                foundLocation.availableAtNight = !foundLocation.availableAtNight;
+            }
+        }
+        else
+        {
+            Debug.LogWarning($"Location '{place}' was not found in the list!");
+        }
+    }
+
+    private void RefreshMap()
+    {
+        bool isDaytime = GameManager.Instance.IsDay();
+
+        foreach (MapLocation location in locations)
+        {
+            bool hasBeenUnlocked = unlockedLocations.Contains(location.locationName);
+            bool isCorrectTime =
+                (isDaytime && location.availableAtDay) || (!isDaytime && location.availableAtNight);
+
+            location.mapButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
         }
     }
 }

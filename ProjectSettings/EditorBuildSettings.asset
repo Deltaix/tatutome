@@ -11,6 +11,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BedroomScene.unity
     guid: 9eae0a1be8d82ac46bc2922db0ba717b
+  - enabled: 1
+    path: Assets/Scenes/ParkScene.unity
+    guid: 0dadac3e347047f48ad896ed934c75fb
+  - enabled: 1
+    path: Assets/Scenes/MinigameScene.unity
+    guid: d2246553896c1cc4b844c8d7fcfce5cc
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

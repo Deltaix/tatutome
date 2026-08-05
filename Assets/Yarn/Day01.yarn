@@ -1,0 +1,114 @@
+title: Intro
+---
+//PERSONALIDAD
+<<declare $innocence = 50>>
+<<declare $sociability = 50>>
+<<declare $diligence = 50>>
+<<declare $charm = 50>>
+<<declare $gentleness = 50>>
+//SKILLS
+<<declare $booksmart = 50>>
+<<declare $fitness = 50>>
+<<declare $tech= 50>>
+<<declare $musicality = 50>>
+<<declare $artistry = 50>>
+//ROMANCEPUNTOS
+<<declare $adampoints = 0>>
+<<declare $robinpoints = 0>>
+Aisha: Iris! Are you ready yet?
+Iris: Just finishing up!
+//fade in al baño
+<<change_background Bathroom>>
+I'm in front of the bathroom mirror, focused on applying an amount of mascara that's probably unnecessary. We're just going out for dinner, after all.
+But we're celebrating Aisha's great grade in the design project that's been dragging her through hell for this past month, and I haven't dolled up in so long, I just...
+Well. Would you look at that? I look... good. I look - alive!
+That's what fresh air and rebuilding your life does to you, I guess.
+I certainly couldn't have done this a month ago. Even just getting out of bed felt like an impossible feat.
+// placeholder de Aisha, BG del piso (cocina, por ejemplo, que me la imagino junto a la puerta de salida)
+<<change_background Kitchen>>
+<<enter_character Aisha>>
+Aisha: Aw, look at you! Even put on jewelry and everything!
+-> "See what I do for you?"
+    <<set $charm += 5>>
+    Iris: Never let it be said I don't show up for my friends.
+    Aisha laughs.
+    Aisha: I'm soooo honoured!
+-> "Is it too much?"
+    <<set $innocence += 5>>
+    Iris: I can go back and change real fast.
+    Aisha: No, I meant it in a good way! It's nice to see you so dolled up again.
+    I blush a little, pleased.
+Aisha: Let's go, then! Oh, I'm so excited for sushi!
+<<exit_character Aisha>>
+<<change_background Black>>
+Iris: Oh my god, this is [i]so[/i] good! I'd forgotten how yummy this place is.
+<<enter_character Aisha>>
+Aisha: Well, you'd better eat up, then! It's my treat tonight.
+Iris: What? Oh, no, Aisha, that's...
+Aisha: No no no, too late! We're celebrating, remember? Twice over, too!
+Iris: What do you mean?
+Aisha: Well, for one, my [i]excellent[/i] grades - and for another you, out of the house again!
+She smiles, and I blink, surprised - and moved, too. I hadn't expected this from her.
+She raises her glass, winking at me.
+Aisha: So, we get to eat as much as we want tonight! Cheers, girl!
+I laugh, clinking our glasses together. I'll drink to that, indeed.
+Iris: Thank you! I couldn't have done it without you, you know.
+Aisha: Oh, nonsense. I helped a little, but this was all you.
+[i]A little[/i], she says. More like a lot. More like immensely. I don't thank her enough for everything.
+But now's not the time to dwell on it, not with so much beer to drink and sushi to eat. [i]Delicious[/i] sushi, too, damn.
+We eat to our heart's content until I physically cannot take a single other bite. We laugh at the smallest things, and she tells me the latest gossip about my former classmates.
+Aisha: By the way, did you see the café near our street is hiring?
+Iris: Oh, really? Since when?
+Aisha: They just posted it yesterday! They're looking for part timers.
+Aisha: You know, I thought it might be a good fit for you.
+Iris: What, really? I don't know...
+I don't think I'd be that great with customer service. Or rather, I don't know if I'd be up for it...
+Aisha: Nonsense! Besides, they'd probably give you free coffee.
+<<exit_character Aisha>>
+I laugh that off, but start thinking about it as Aisha pays for both of us.
+I really [i]could[/i] use the money, couldn't I?
+I chat idly with Aisha on the way home; she's preoccupied with her midterms coming up soon, and I'm preoccupied with the job opening.
+She encourages me to apply again, but I'm still hesitant.
+<<change_background Bedroom>>
+... Even as I open the door to my room that is really a spare guest room and not meant to be lived in.
+I'm sleeping on my friend's sofa bed at twenty-three, so I guess I [i]really[/i] need some cash flow stat.
+Of course I already have been looking for a job, but it's been...
+Well. Not a lot of job openings for a college dropout, truth be told.
+Part-time jobs will do for now, they won't be enough to make a living long-term.
+And I can't go on like this much longer. Aisha is already doing me a huge favour letting me stay in the apartment.
+Of course, I pay my share of the expenses and do the housework and stuff, but...
+-> I feel terrible squatting with her.
+    <<set $gentleness += 5>>
+    Aisha says it's totally fine and she'll help me as long as it takes, but I know sharing this space is not ideal. The flat was [i]not[/i] meant for two people to live in, and she wouldn't have to share it at all if it weren't for me.
+-> I want my own space. Badly.
+    <<set $gentleness -= 5>>
+    This flat was [i]not[/i] meant for two people to live in, and it's exhausting to always be mindful of how long I'm in the bathroom or how many dishes I use. Aisha is a great friend and I couldn't have got better without her, but I'll go nuts if I have to do this much longer.
+Besides, I love her down, but...
+Well. She reminds me of what I left behind, is all.
+Sighing, I decide to check my phone and look at the job listing after all.
+//aquí puedes abrir el teléfono y ver tus notis y pues estará la del café.
+<<add_notification CoffeeShopOpeningNotification>>
+===
+
+title: CoffeeShopOpeningNotification
+---
+IF YOU CAN MAKE A HALF-DECENT LATTE, PLEASE RESPOND TO THIS AD.
+A Latte of Love recently reopened its doors bigger and better than ever, and we are in dire need of new baristas.
+Please send your CV to h0tcoffeeX0X0@bigmail.com or come by the shop to be considered!
+Iris: Well. That's certainly a direct approach.
+Iris: Oh, shoot, the pay's actually not bad at all...
+Still. Customer service...
+-> Hm. I'm excited to try, I think.
+    <<set $sociability += 5>>
+    It might do me good - step away from any thoughts of studying for a while and just try something new.
+-> Sounds nightmarish.
+    <<set $sociability -= 5>>
+    But alas, the cash will do me a world of good. I can use the experience, if nothing else.
+But they might've received offers already... 
+Well. I could always go tomorrow and ask.
+I love the coffee there anyway, so I might as well go and ask and then get myself a treat for being such a brave girl.
+Okay. Okay, that's decided. I'll go to bed early to get there at a decent hour of the morning.
+// Not really necessary --> <<jump Day2>>
+//this unlocks the café and you get to interact with stuff at home if you want. I'll do flavour text for that stuff
+<<end_day>>
+===

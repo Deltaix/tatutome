@@ -1,0 +1,33 @@
+{
+  "weather": "SUNNY",
+  "specialEvents": [],
+  "notifications": ["JOB_NOTIFICATION", "CONCERT_NOTIFICATION"],
+  "periods": [
+    {
+      "time": "day",
+      "availableLocations": [
+        {
+          "locationName": "COFFEE_SHOP",
+          "extraCharacters": []
+        },
+        {
+          "locationName": "PARK",
+          "extraCharacters": []
+        }
+      ]
+    },
+    {
+      "time": "night",
+      "availableLocations": [
+        {
+          "locationName": "PARK",
+          "extraCharacters": []
+        },
+        {
+          "locationName": "CONCERT_HALL",
+          "extraCharacters": ["TRADITIONAL"]
+        }
+      ]
+    }
+  ]
+}

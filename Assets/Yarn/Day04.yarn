@@ -1,0 +1,145 @@
+title: Tradi
+position: 12,12
+---
+//narración cuando acaba de leer el mensaje de texto
+Oh, he's playing tonight? I quickly check out the Hare's socials - or, Harmonic Revolution, I guess. No one calls the pub that, though, except really old people. Like Adam.
+Anyway, sure enough, they have a gig at the Hare tonight. It actually sounds like a good plan - even if it's Jesse's gig.
+I mean, he's good. He's a good singer, and he plays the guitar quite well...
+But he's so insufferably arrogant about it. Like no one else has sung [i]and[/i] played the guitar before.
+On the other hand, it's been so long since I went to a concert that I really feel like it now.
+Ugh, but Aisha has class first thing tomorrow and she can't come with me. I'd rather not stay out late alone...
+... [i]and[/i] I have work, don't I? Fuck.
+... Maybe I'll just go for a drink and go home?
+<<unlock Pub>>
+===
+
+title: concierto
+position: 12,237
+---
+I did finally decide to come, even if it feels so odd to walk into the pub by myself.
+No one's looking at me weird or anything. People here are usually very nice. It's just the principle of it.
+And there's Jesse, of course, right by the bar surrounded by his... I never know what to call it. It's not like it's a fanclub or anything.
+Not that I know of, anyway. There might be an official fanclub for Ruby Roses. He's just always surrounded by people. An entourage of women, of men, all sorts of people flocking to him like moths to a flame.
+Come to think of it, I've yet to see him by himself anywhere.
+-> I wonder if he's really friends with everyone he hangs with.
+    <<set $gentleness+= 5>>
+    Sometimes it doesn't seem, I don't know, [i]genuine[/i].
+-> I wonder how people tolerate him.
+    <<set $gentleness -= 5>>
+    I mean, he's so stupidly arrogant sometimes. Is that considered attractive nowadays, or?
+He sees me then - or so it seems, because he waves at me, but he still turns back to speak to the people beside him.
+He likes to do that, I've noticed. Making me wait for his attention, like it's some sort of rare treat.
+<<enter_character Jesse>>
+Jesse: Well well. If it isn't my favourite poser.
+-> "Oh, yes. I'm a total poser. That's why I came to see [i]you[/i]."
+    <<set $charm += 5>>
+    Jesse: You came to see me? I'm so flattered.
+    Iris: Well, you [i]did[/i] text me to come. It'd have been cruel to deny such a heartfelt ask.
+    Jesse smiles, seemingly delighted. //++ points
+    Jesse: You're real funny, Sharpie. Shall I buy you a drink, then?
+-> "Do you say that to every girl that walks in?"
+    <<set $gentleness -= 5>>
+    Iris: Because, let me tell you, it's incredibly annoying.
+    He smiles insolently at me.
+    Jesse: You [i]are[/i] the only poser I know. Everyone else is a true fan who knows all of our songs by heart.
+    Iris: Precious few fans you got, then.
+    Jesse laughs.
+    Jesse: It's early yet, love. Shall I buy you a drink, then?
+Iris: Sure. Just a beer, though.
+He pouts, displeased, even as he signals the bartender for my drink.
+Jesse: Just the one? You're boring tonight.
+He takes the bottle with a wink of thanks to the bartender, and pops the cap with his canine teeth. I hate when he does that. Sets my own teeth on edge.
+Iris: Don't start with that. I have to leave early.
+Jesse's brows raise as he hands me the bottle, surprised.
+Jesse: What, you're not staying for the gig?
+I make a show of rubbing the bottle lip with my sleeve, raising a brow.
+-> "On a weekday? Some of us work for a living."
+    <<set $jessepoints += 5>>
+    <<set $diligence += 5>>
+    Iris: I know this is probably a foreign concept to you.
+    Jesse: You're [i]so[/i] right. I've never worked a day in my life.
+    I don't make a reply to that. I was going to, but there was something about the way he said it.
+    He tried to make it seem like he was joking, but...
+    I didn't quite like the way he sounded. Wistful, maybe? Or a little too self-deprecating for comfort. I think of saying something, but before I can, he changes the subject.
+-> "Careful there, rockstar. That sounded like you [i]want[/i] me to stay."
+    <<set $jessepoints += 10>>
+    Iris: Can't have people thinking you're interested.
+    Jesse: Ah.
+    He leans his elbow on the bar, which places him closer to me. His face at the same height as mine, so I can better see his self-satisfied smile.
+    Jesse: So you'd [i]want[/i] me to be interested?
+    Iris: Oh, please. Your fans would probably have me killed.
+    Jesse: Nah. I'd protect you. You could hide behind me, wearing my jacket, incognito...
+    I laugh hard enough that my nose wrinkles.
+    Iris: I'll believe it when I see it, rockstar.
+-> "Who'd want to stay?"
+    <<set $jessepoints -= 10>>
+    He tries to seem unbothered, but it's clear that his mouth twists in displeasure.
+    Jesse: All right, then.
+    Iris: I didn't mean it like that. There's just too much noise whenever you play, it's...
+    He composes the smile again, like something he's rehearsed plenty.
+    Jesse: No, you're right. People [i]do[/i] tend to scream when they see me.
+    I roll my eyes at him. Hard. Hard enough that it actually hurts my eyeballs.
+    Iris: And there you go again. Being arrogant.
+    He shrugs.
+    Jesse: I'm a rockstar, Iris. Guess I'll see you around. Or I won't.
+    I scowl.
+    <<jump endconvo>>
+Jesse shrugs a little, still smiling.
+Jesse: Well then, since you can't stay tonight...
+He hands me two slips of pink-coloured paper, which I take with a curious frown.
+It's two tickets - physical tickets. What a throwback. They're for their next concert at this very pub. They come with a free drink, too.
+I raise my brows at him, and he lifts his open palms in an almost defensive gesture, with a half-smile.
+Jesse: Just promoting, yeah? Don't get too excited.
+The lift of my brows turns sceptical. How easy it is for him to remind me how unbearable he is.
+Iris: Don't worry, I wasn't.
+Jesse: Bring a cute girlfriend with you.
+Ha. Some poor girl that'd be. No thanks.
+I still pocket the tickets, though.
+Iris: I'll take the free drink - again. Thanks for the beer.
+Jesse: No problem, Sharpie. Be seein' you.
+<<jump endconvo>>
+===
+
+title: endconvo
+position: 12,462
+---
+<<exit_character Jesse>>
+He winks at me as he leaves. [i]Winks[/i]. How he doesn't cringe at himself is beyond comprehension.
+A few people give me stares.
+<<if $gentleness >= 50>>
+    I raise my bottle at them with an insolent smile.
+<<endif>>
+<<if $gentleness < 50>>
+    I take a sip of my beer and ignore them.
+<<endif>>
+Isn't that foolish? To spend their time eating right out of Jesse's hand and wondering who dares speak to him, like he's some sort of celebrity?
+Which - I mean, I suppose he kind of is. He's walking onstage right now, after all, and everyone in the pub is cheering enthusiastically even before he grabs the microphone.
+The first song starts just as I take the last sip of my drink.
+-> I wait for the song to finish before I go.
+    <<set $jessepoints += 5>>
+    <<set $musicality+=5>>
+    It's only like four minutes of my night. I can handle being four minutes late to bed.
+    Probably.
+    I don't know the song that they start with, but the public certainly does. The excitement is almost contagious, and I find myself tapping my foot along to the tempo.
+    The pub is really not that big, and now that the music's playing, I'm the only person who's still at the bar. It is, therefore, really easy to notice Jesse looking at me.
+    He smiled.
+    I might have imagined that part. It's hard to say. By the time the song ends, I have the lyrics stuck in my head.
+    That wasn't bad. That wasn't bad at all, actually.
+-> I set the empty beer on the counter and leave.
+    <<set $jessepoints -= 5>>
+    I've got an early day tomorrow, after all. I'm sure Jesse will forgive me this once.
+    Or he won't. I'm already too tired to really care.
+I might come watch the whole thing next time.
+The owner waves at me on my way out, and I stop for a moment, surprised.
+Owner: Hey, you're Jesse's friend, right?
+Iris: I...
+Owner: Are you interested in music?
+Iris: Oh! I...
+Owner: If you are, you can come in and help the musicians out, or else borrow one of our instruments if you'd like. 
+Iris: Wait, really?
+Owner: Yeah, for sure. Jesse's friends are ours, after all. We're open almost every evening, so feel free to stop by!
+Wow. Okay. That was definitely something.
+I might take him up on the offer one of these nights.
+<<change_background Bedroom>>
+<<jump flavor_night>>
+===
