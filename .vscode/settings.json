@@ -1,9 +1,5 @@
 {
-<<<<<<< HEAD
   "cSpell.enabledFileTypes": ["yarnspinner"],
-=======
-  "cSpell.enableFiletypes": ["yarnspinner"],
->>>>>>> 59407e5908b470a9afe4865db8ddcb9d520c6320
   "cSpell.languageSettings": [
     {
       "languageId": "yarnspinner",
