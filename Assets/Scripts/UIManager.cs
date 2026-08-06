@@ -483,12 +483,12 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void ShowIconTime(bool currentTime)
+    public void ShowIconTime(Utils.Time currentTime)
     {
         Image dayIcon = GameObject.Find("Day Icon").GetComponent<Image>();
         Image nightIcon = GameObject.Find("Night Icon").GetComponent<Image>();
 
-        if (currentTime)
+        if (currentTime == Utils.Time.Day)
         {
             dayIcon.enabled = true;
             nightIcon.enabled = false;

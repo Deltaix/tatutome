@@ -6,32 +6,50 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance;
+    private static GameManager _instance;
 
-    private int currentDay;
+    public static GameManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindAnyObjectByType<GameManager>();
+                if (_instance == null)
+                {
+                    GameObject singleton = new GameObject("GameManager");
+                    _instance = singleton.AddComponent<GameManager>();
+                }
+            }
+            return _instance;
+        }
+    }
 
-    // TODO: rework this
-    private bool currentTime; // True = Day, False = Night
-    private List<Button> buttonsOnScene;
-    private bool tutorialRead = false;
+    private ushort currentDay;
+    private Utils.Time currentTime;
+    private List<Button> buttonsOnScene = new List<Button>();
+    private bool tutorialRead;
 
     private void Awake()
     {
-        Instance = this;
         DontDestroyOnLoad(this);
     }
 
     public void Start()
     {
         currentDay = 1;
-        currentTime = true;
-        buttonsOnScene = new List<Button>();
+        tutorialRead = false;
         StartDay();
     }
 
     public int GetCurrentDay()
     {
         return currentDay;
+    }
+
+    public Utils.Time GetCurrentTime()
+    {
+        return currentTime;
     }
 
     // TODO: reduce awaitables
@@ -166,7 +184,7 @@ public class GameManager : MonoBehaviour
     public async void EndDay()
     {
         currentDay++;
-        currentTime = true;
+        currentTime = Utils.Time.Day;
         UIManager.Instance.ToggleCorner(false);
         UIManager.Instance.ShowPhone(false);
         UIManager.Instance.ToggleDayCorner(false);
@@ -188,13 +206,13 @@ public class GameManager : MonoBehaviour
 
     public void StartNight()
     {
-        currentTime = false;
+        currentTime = Utils.Time.Night;
         UIManager.Instance.ShowIconTime(currentTime);
     }
 
     public bool IsDay()
     {
-        return currentTime;
+        return currentTime == Utils.Time.Day;
     }
 
     public void ToggleButtons(bool activate)

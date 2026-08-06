@@ -9,7 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Utils class to hold constants, enums and widely used functions.
+
 ### Changed
+
+- Replaced `currentTime` from a boolean to a enum with values `Day` and `Night` to improve readability.
 
 ### Removed
 
