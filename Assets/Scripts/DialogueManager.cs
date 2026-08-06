@@ -154,7 +154,7 @@ public class DialogueManager : MonoBehaviour
 
         if (nodeName == "elputodelex")
         {
-            UIManager.Instance.ToggleComplementaryUI(false);
+            UIManager.ToggleComplementaryUI(false);
         }
 
         UIManager.Instance.ToggleTextCanvas(false);

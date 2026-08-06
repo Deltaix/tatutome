@@ -2,6 +2,9 @@ using UnityEngine;
 
 public static class Utils
 {
+    public const string BEDROOM_SCENE = "BedroomScene";
+    public const string MINIGAME_SCENE = "MinigameScene";
+
     public enum Time
     {
         Day,

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
@@ -14,7 +15,7 @@ public class UIManager : MonoBehaviour
     private CanvasGroup currentSceneCanvasGroup;
 
     [SerializeField]
-    private Animator transition;
+    private static Animator transition;
     private GameObject currentUI;
     public static UIManager Instance;
 
@@ -51,7 +52,7 @@ public class UIManager : MonoBehaviour
     private AnimatedUIController hideDayCornerController;
 
     [SerializeField]
-    private CanvasGroup complementaryUI;
+    private static CanvasGroup complementaryUI;
 
     [SerializeField]
     private Image chatNotifIcon;
@@ -71,6 +72,37 @@ public class UIManager : MonoBehaviour
         DontDestroyOnLoad(this);
     }
 
+    public static async Awaitable LoadScene(string sceneName)
+    {
+        if (SceneManager.GetActiveScene().name != sceneName)
+        {
+            await PlayTransition(true);
+            SceneManager.LoadScene(sceneName);
+
+            switch (sceneName)
+            {
+                case Utils.BEDROOM_SCENE:
+                    ToggleComplementaryUI(true);
+                    UpdateWeekdayText();
+                    break;
+                /*
+                case Utils.MINIGAME_SCENE:
+                    LoadMinigameSceneUI();
+                    ToggleComplementaryUI(false);
+                    break;
+                */
+            }
+
+            await PlayTransition(false);
+        }
+        else
+        {
+            Debug.LogWarning("Scene already loaded!");
+        }
+    }
+
+    // TODO: Legacy, might delete later
+
     public void LoadSceneUI(string sceneName)
     {
         if (canvas == null)
@@ -83,12 +115,12 @@ public class UIManager : MonoBehaviour
 
         switch (sceneName)
         {
-            case "BedroomScene":
-                LoadBedroomSceneUI();
+            case Utils.BEDROOM_SCENE:
+                // LoadBedroomSceneUI();
                 // LoadPhoneUI();
                 ToggleComplementaryUI(true);
                 break;
-            case "MinigameScene":
+            case Utils.MINIGAME_SCENE:
                 LoadMinigameSceneUI();
                 ToggleComplementaryUI(false);
                 break;
@@ -117,7 +149,7 @@ public class UIManager : MonoBehaviour
     private void LoadBedroomSceneUI()
     {
         // HookBedroomButtons();
-        UpdateDayCounter();
+        UpdateWeekdayText();
     }
 
     private void LoadMinigameSceneUI()
@@ -164,7 +196,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void UpdateDayCounter()
+    public static void UpdateWeekdayText()
     {
         GameObject dayCounterObject = GameObject.Find("WeekdayText");
         if (
@@ -172,39 +204,7 @@ public class UIManager : MonoBehaviour
             && dayCounterObject.TryGetComponent(out TMP_Text tmpTextComponent)
         )
         {
-            string dayOfTheWeek;
-            int dayNumber = GameManager.Instance.GetCurrentDay();
-
-            if (dayNumber == 1)
-            {
-                dayOfTheWeek = "Sunday";
-            }
-            else if (dayNumber == 2)
-            {
-                dayOfTheWeek = "Monday";
-            }
-            else if (dayNumber == 3)
-            {
-                dayOfTheWeek = "Tuesday";
-            }
-            else if (dayNumber == 4)
-            {
-                dayOfTheWeek = "Wednesday";
-            }
-            else if (dayNumber == 5)
-            {
-                dayOfTheWeek = "Thursday";
-            }
-            else if (dayNumber == 6)
-            {
-                dayOfTheWeek = "Friday";
-            }
-            else
-            {
-                dayOfTheWeek = "Saturday";
-            }
-
-            tmpTextComponent.text = dayOfTheWeek;
+            tmpTextComponent.text = Utils.GetWeekdayName(GameManager.GetCurrentWeekday());
         }
     }
 
@@ -214,8 +214,9 @@ public class UIManager : MonoBehaviour
         await Awaitable.WaitForSecondsAsync(2.5f);
     }
 
-    public async Awaitable PlayTransition(bool fadeIn)
+    public static async Awaitable PlayTransition(bool fadeIn)
     {
+        // TODO: Add crossfades to utils?
         transition.Play(fadeIn ? "Crossfade_In" : "Crossfade_Out");
         await Awaitable.WaitForSecondsAsync(1.5f);
     }
@@ -293,7 +294,7 @@ public class UIManager : MonoBehaviour
     public async void OnParkClick()
     {
         await BedroomController.StaticChangeBackground("Park");
-        if (GameManager.Instance.GetCurrentDay() == 3)
+        if (GameManager.GetCurrentDay() == 3)
         {
             DialogueManager.Instance.StartNode("bellamy");
         }
@@ -306,11 +307,11 @@ public class UIManager : MonoBehaviour
     public async void OnPubClick()
     {
         await BedroomController.StaticChangeBackground("Pub");
-        if (GameManager.Instance.GetCurrentDay() == 4)
+        if (GameManager.GetCurrentDay() == 4)
         {
             DialogueManager.Instance.StartNode("concierto");
         }
-        else if (GameManager.Instance.GetCurrentDay() == 7)
+        else if (GameManager.GetCurrentDay() == 7)
         {
             DialogueManager.Instance.StartNode("Day7_escenafinal");
         }
@@ -323,7 +324,7 @@ public class UIManager : MonoBehaviour
     public async void OnGymClick()
     {
         await BedroomController.StaticChangeBackground("Gym");
-        if (GameManager.Instance.GetCurrentDay() == 6)
+        if (GameManager.GetCurrentDay() == 6)
         {
             DialogueManager.Instance.StartNode("Gym_Day6");
         }
@@ -336,7 +337,7 @@ public class UIManager : MonoBehaviour
     public async void OnStreetClick()
     {
         await BedroomController.StaticChangeBackground("Street");
-        if (GameManager.Instance.GetCurrentDay() == 5)
+        if (GameManager.GetCurrentDay() == 5)
         {
             DialogueManager.Instance.StartNode("Street_Day5");
         }
@@ -551,7 +552,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void ToggleComplementaryUI(bool shown)
+    public static void ToggleComplementaryUI(bool shown)
     {
         complementaryUI.alpha = shown ? 1 : 0;
         complementaryUI.interactable = shown;

@@ -93,10 +93,10 @@ public class BedroomController : MonoBehaviour
         {
             backgroundResource += "_bg";
         }
-        await UIManager.Instance.PlayTransition(true);
-        UIManager.Instance.ShowIconTime(GameManager.Instance.GetCurrentTime());
+        await UIManager.PlayTransition(true);
+        UIManager.Instance.ShowIconTime(GameManager.GetCurrentTime());
         SetBackground(backgroundResource);
-        await UIManager.Instance.PlayTransition(false);
+        await UIManager.PlayTransition(false);
     }
 
     public void SetBackground(string backgroundResource)
