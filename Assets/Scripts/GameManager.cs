@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Yarn;
 
 public class GameManager : MonoBehaviour
 {
@@ -118,35 +119,8 @@ public class GameManager : MonoBehaviour
             Debug.Log("location interactions: " + locations[locationNameTest].interactions[0]);
         }
         */
-
-        if (currentDay == 1)
-        {
-            DialogueManager.Instance.StartNode("Intro");
-        }
-        else if (currentDay == 2)
-        {
-            DialogueManager.Instance.StartNode("Day2");
-        }
-        else if (currentDay == 3)
-        {
-            DialogueManager.Instance.StartNode("flavor_morning");
-        }
-        else if (currentDay == 4)
-        {
-            DialogueManager.AddNotification("notificacion_DIA4");
-        }
-        else if (currentDay == 5)
-        {
-            DialogueManager.Instance.StartNode("notificacion_DIA5");
-        }
-        else if (currentDay == 6)
-        {
-            DialogueManager.AddNotification("notificacion_DIA6");
-        }
-        else if (currentDay == 7)
-        {
-            DialogueManager.Instance.StartNode("Day7_morning");
-        }
+        string dayNumberCode = currentDay < 10 ? "0" + currentDay : "" + currentDay;
+        DialogueManager.Instance.StartNode("StartDay" + dayNumberCode);
     }
 
     public async Awaitable LoadMinigame()
