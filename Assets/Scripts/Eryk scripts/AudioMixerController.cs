@@ -75,33 +75,7 @@ public class AudioMixerController : MonoBehaviour
 
     public void ChangeClip(string newClipName)
     {
-        AudioClip newClip = defaultMusic;
-        if (newClipName == "default")
-        {
-            newClip = defaultMusic;
-        }
-        else if (newClipName == "minigame")
-        {
-            newClip = minigameMusic;
-        }
-        else if (newClipName == "concert")
-        {
-            newClip = concertMusic;
-        }
-        else if (newClipName == "conversation")
-        {
-            newClip = conversationMusic;
-        }
-        else if (newClipName == "lastDay")
-        {
-            newClip = lastDayMusic;
-        }
-        else if (newClipName == "final")
-        {
-            newClip = finalMusic;
-        }
-
-        FadeTrackTransitionAsync(newClip);
+        FadeTrackTransitionAsync(GetAudioClip(newClipName));
     }
 
     private async Task FadeTrackTransitionAsync(AudioClip newClip)
@@ -134,5 +108,47 @@ public class AudioMixerController : MonoBehaviour
             mixer.SetFloat("MusicVolume", targetDecibels);
         }
         audioSource.Play();
+    }
+
+    // TODO: clip names should be consts
+    public void StartClip(string clipName)
+    {
+        if (!audioSource.isPlaying)
+        {
+            audioSource.clip = GetAudioClip(clipName);
+            audioSource.Play();
+        }
+    }
+
+    private AudioClip GetAudioClip(string clipName)
+    {
+        AudioClip newClip = defaultMusic;
+
+        if (clipName == "default")
+        {
+            newClip = defaultMusic;
+        }
+        else if (clipName == "minigame")
+        {
+            newClip = minigameMusic;
+        }
+        else if (clipName == "concert")
+        {
+            newClip = concertMusic;
+        }
+        else if (clipName == "conversation")
+        {
+            newClip = conversationMusic;
+        }
+        else if (clipName == "lastDay")
+        {
+            newClip = lastDayMusic;
+        }
+        else if (clipName == "final")
+        {
+            newClip = finalMusic;
+        }
+
+        return newClip;
     }
 }
