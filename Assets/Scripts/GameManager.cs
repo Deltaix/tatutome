@@ -26,10 +26,26 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private ushort currentDay;
-    private Utils.Time currentTime;
+    private static ushort currentDay;
+    private static Utils.Time currentTime;
+    private static Utils.Weekday currentWeekday;
     private List<Button> buttonsOnScene = new List<Button>();
     private bool tutorialRead;
+
+    public static int GetCurrentDay()
+    {
+        return currentDay;
+    }
+
+    public static Utils.Time GetCurrentTime()
+    {
+        return currentTime;
+    }
+
+    public static Utils.Weekday GetCurrentWeekday()
+    {
+        return currentWeekday;
+    }
 
     private void Awake()
     {
@@ -38,19 +54,23 @@ public class GameManager : MonoBehaviour
 
     public void Start()
     {
+        StartGame();
+    }
+
+    public async void StartGame()
+    {
+        InitializeVariables();
+        await LoadScene(Utils.BEDROOM_SCENE);
+        GameObject.Find("AudioManager").GetComponent<AudioMixerController>().StartClip("default");
+        LoadDayData();
+    }
+
+    private void InitializeVariables()
+    {
         currentDay = 1;
+        currentTime = Utils.Time.Day;
+        currentWeekday = Utils.Weekday.Sunday;
         tutorialRead = false;
-        StartDay();
-    }
-
-    public int GetCurrentDay()
-    {
-        return currentDay;
-    }
-
-    public Utils.Time GetCurrentTime()
-    {
-        return currentTime;
     }
 
     // TODO: reduce awaitables
@@ -61,7 +81,6 @@ public class GameManager : MonoBehaviour
             // SceneManager.LoadScene("BedroomScene");
             await LoadScene("BedroomScene");
         }
-        UIManager.Instance.UpdateDayCounter();
 
         LoadDayData();
     }
@@ -146,13 +165,14 @@ public class GameManager : MonoBehaviour
 
     private async Awaitable LoadScene(string sceneName)
     {
-        await UIManager.Instance.PlayTransition(true);
+        await UIManager.PlayTransition(true);
         if (SceneManager.GetActiveScene().name != sceneName)
         {
             SceneManager.LoadScene(sceneName);
             UIManager.Instance.LoadSceneUI(sceneName);
+            UIManager.UpdateWeekdayText();
         }
-        await UIManager.Instance.PlayTransition(false);
+        await UIManager.PlayTransition(false);
     }
 
     public async void EndDay()
@@ -171,7 +191,7 @@ public class GameManager : MonoBehaviour
         {
             BedroomController.Instance.SetBackground("BedroomDay_bg");
         }
-        UIManager.Instance.UpdateDayCounter();
+        UIManager.UpdateWeekdayText();
         UIManager.Instance.ShowIconTime(currentTime);
         DialogueManager.AddNotification("");
         LoadDayData();
@@ -220,6 +240,7 @@ public class GameManager : MonoBehaviour
         tutorialRead = isRead;
     }
 
+    /*
     [System.Serializable]
     public class DayData
     {
@@ -259,4 +280,5 @@ public class GameManager : MonoBehaviour
         public string name;
         public string dialogueNode;
     }
+    */
 }
