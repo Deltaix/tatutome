@@ -15,9 +15,8 @@ public class UIManager : MonoBehaviour
     private CanvasGroup currentSceneCanvasGroup;
 
     [SerializeField]
-    private static Animator transition;
+    private Animator transition;
     private GameObject currentUI;
-    public static UIManager Instance;
 
     [SerializeField]
     private Image characterImageHolder;
@@ -52,7 +51,7 @@ public class UIManager : MonoBehaviour
     private AnimatedUIController hideDayCornerController;
 
     [SerializeField]
-    private static CanvasGroup complementaryUI;
+    private CanvasGroup complementaryUI;
 
     [SerializeField]
     private Image chatNotifIcon;
@@ -66,13 +65,31 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private CanvasGroup finalButtonCanvas;
 
+    private static UIManager _instance;
+
+    public static UIManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindAnyObjectByType<UIManager>();
+                if (_instance == null)
+                {
+                    GameObject singleton = new GameObject("UIManager");
+                    _instance = singleton.AddComponent<UIManager>();
+                }
+            }
+            return _instance;
+        }
+    }
+
     void Awake()
     {
-        Instance = this;
         DontDestroyOnLoad(this);
     }
 
-    public static async Awaitable LoadScene(string sceneName)
+    public async Awaitable LoadScene(string sceneName)
     {
         if (SceneManager.GetActiveScene().name != sceneName)
         {
@@ -102,7 +119,6 @@ public class UIManager : MonoBehaviour
     }
 
     // TODO: Legacy, might delete later
-
     public void LoadSceneUI(string sceneName)
     {
         if (canvas == null)
@@ -196,7 +212,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public static void UpdateWeekdayText()
+    public void UpdateWeekdayText()
     {
         GameObject dayCounterObject = GameObject.Find("WeekdayText");
         if (
@@ -204,7 +220,7 @@ public class UIManager : MonoBehaviour
             && dayCounterObject.TryGetComponent(out TMP_Text tmpTextComponent)
         )
         {
-            tmpTextComponent.text = Utils.GetWeekdayName(GameManager.GetCurrentWeekday());
+            tmpTextComponent.text = Utils.GetWeekdayName(GameManager.Instance.GetCurrentWeekday());
         }
     }
 
@@ -214,7 +230,7 @@ public class UIManager : MonoBehaviour
         await Awaitable.WaitForSecondsAsync(2.5f);
     }
 
-    public static async Awaitable PlayTransition(bool fadeIn)
+    public async Awaitable PlayTransition(bool fadeIn)
     {
         // TODO: Add crossfades to utils?
         transition.Play(fadeIn ? "Crossfade_In" : "Crossfade_Out");
@@ -294,7 +310,7 @@ public class UIManager : MonoBehaviour
     public async void OnParkClick()
     {
         await BedroomController.StaticChangeBackground("Park");
-        if (GameManager.GetCurrentDay() == 3)
+        if (GameManager.Instance.GetCurrentDay() == 3)
         {
             DialogueManager.Instance.StartNode("bellamy");
         }
@@ -307,11 +323,11 @@ public class UIManager : MonoBehaviour
     public async void OnPubClick()
     {
         await BedroomController.StaticChangeBackground("Pub");
-        if (GameManager.GetCurrentDay() == 4)
+        if (GameManager.Instance.GetCurrentDay() == 4)
         {
             DialogueManager.Instance.StartNode("concierto");
         }
-        else if (GameManager.GetCurrentDay() == 7)
+        else if (GameManager.Instance.GetCurrentDay() == 7)
         {
             DialogueManager.Instance.StartNode("Day7_escenafinal");
         }
@@ -324,7 +340,7 @@ public class UIManager : MonoBehaviour
     public async void OnGymClick()
     {
         await BedroomController.StaticChangeBackground("Gym");
-        if (GameManager.GetCurrentDay() == 6)
+        if (GameManager.Instance.GetCurrentDay() == 6)
         {
             DialogueManager.Instance.StartNode("Gym_Day6");
         }
@@ -337,7 +353,7 @@ public class UIManager : MonoBehaviour
     public async void OnStreetClick()
     {
         await BedroomController.StaticChangeBackground("Street");
-        if (GameManager.GetCurrentDay() == 5)
+        if (GameManager.Instance.GetCurrentDay() == 5)
         {
             DialogueManager.Instance.StartNode("Street_Day5");
         }
@@ -552,7 +568,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public static void ToggleComplementaryUI(bool shown)
+    public void ToggleComplementaryUI(bool shown)
     {
         complementaryUI.alpha = shown ? 1 : 0;
         complementaryUI.interactable = shown;
