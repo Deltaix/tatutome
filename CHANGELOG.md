@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Utils class to hold constants, enums and widely used functions.
-- `Weekday` enum for future use.
+- Added a utils class to hold constants, enums and widely used functions.
+- Added a `Weekday` enum for future use.
 
 ### Changed
 
@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 ### Fixed
+
+- Fixed a visual bug where UI was appearing sooner than expected
 
 ## Previous Releases
 
