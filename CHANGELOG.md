@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added a utils class to hold constants, enums and widely used functions.
-- Added a `Weekday` enum for future use.
+- Added a `Weekday` enum and helper methods to read its name and get the next day.
 - Added a new `StartClip` method in `AudioMixerController` to start playing a clip.
 
 ### Changed

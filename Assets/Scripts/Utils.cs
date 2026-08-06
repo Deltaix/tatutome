@@ -18,4 +18,28 @@ public static class Utils
         Saturday,
         Sunday,
     }
+
+    public static string GetWeekdayName(Weekday day)
+    {
+        if (day == Weekday.Monday)
+            return "Monday";
+        if (day == Weekday.Tuesday)
+            return "Tuesday";
+        if (day == Weekday.Wednesday)
+            return "Wednesday";
+        if (day == Weekday.Thursday)
+            return "Thursday";
+        if (day == Weekday.Friday)
+            return "Friday";
+        if (day == Weekday.Saturday)
+            return "Saturday";
+        if (day == Weekday.Sunday)
+            return "Sunday";
+        return "";
+    }
+
+    public static Weekday GetNextDay(Weekday day)
+    {
+        return (Weekday)(((int)day + 1) % 7);
+    }
 }
