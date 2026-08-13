@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Replaced `currentTime` from a boolean to a enum with values `Day` and `Night` to improve readability.
-- First yarn node of the day is now loading searching the code `StartDayXX` for simplicity and standardization.
+- First yarn node of the day is now loading searching the code `DayStartXX` for simplicity and standardization.
 - Reworked `UIManager`'s `LoadScene` method to be simpler.
 - Reworked first day start up to a more legible and simpler version.
 

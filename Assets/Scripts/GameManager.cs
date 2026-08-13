@@ -139,7 +139,7 @@ public class GameManager : MonoBehaviour
         }
         */
         string dayNumberCode = currentDay < 10 ? "0" + currentDay : "" + currentDay;
-        DialogueManager.Instance.StartNode("StartDay" + dayNumberCode);
+        DialogueManager.Instance.StartNode("DayStart" + dayNumberCode);
     }
 
     public async Awaitable LoadMinigame()
