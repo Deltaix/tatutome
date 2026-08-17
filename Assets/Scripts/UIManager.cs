@@ -65,6 +65,11 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private CanvasGroup finalButtonCanvas;
 
+    [SerializeField]
+    private Image background;
+
+    private HashSet<string> timeBasedBackgrounds;
+
     private static UIManager _instance;
 
     public static UIManager Instance
@@ -87,6 +92,26 @@ public class UIManager : MonoBehaviour
     void Awake()
     {
         DontDestroyOnLoad(this);
+    }
+
+    void Start()
+    {
+        InitializeVariables();
+        InitializeTimeBasedBackgrounds();
+    }
+
+    private void InitializeVariables()
+    {
+        timeBasedBackgrounds = new HashSet<string>();
+    }
+
+    private void InitializeTimeBasedBackgrounds()
+    {
+        timeBasedBackgrounds.Add(Utils.Locations.BATHROOM);
+        timeBasedBackgrounds.Add(Utils.Locations.BEDROOM);
+        timeBasedBackgrounds.Add(Utils.Locations.KITCHEN);
+        timeBasedBackgrounds.Add(Utils.Locations.PARK);
+        timeBasedBackgrounds.Add(Utils.Locations.STREET);
     }
 
     public async Awaitable LoadScene(string sceneName)
@@ -309,7 +334,7 @@ public class UIManager : MonoBehaviour
 
     public async void OnParkClick()
     {
-        await BedroomController.Instance.ChangeBackground("Park");
+        await ChangeBackground(Utils.Locations.PARK);
         if (GameManager.Instance.GetCurrentDay() == 3)
         {
             DialogueManager.Instance.StartNode("bellamy");
@@ -322,7 +347,7 @@ public class UIManager : MonoBehaviour
 
     public async void OnPubClick()
     {
-        await BedroomController.Instance.ChangeBackground("Pub");
+        await ChangeBackground(Utils.Locations.PUB);
         if (GameManager.Instance.GetCurrentDay() == 4)
         {
             DialogueManager.Instance.StartNode("concierto");
@@ -339,7 +364,7 @@ public class UIManager : MonoBehaviour
 
     public async void OnGymClick()
     {
-        await BedroomController.Instance.ChangeBackground("Gym");
+        await ChangeBackground(Utils.Locations.GYM);
         if (GameManager.Instance.GetCurrentDay() == 6)
         {
             DialogueManager.Instance.StartNode("Gym_Day6");
@@ -352,7 +377,7 @@ public class UIManager : MonoBehaviour
 
     public async void OnStreetClick()
     {
-        await BedroomController.Instance.ChangeBackground("Street");
+        await ChangeBackground(Utils.Locations.STREET);
         if (GameManager.Instance.GetCurrentDay() == 5)
         {
             DialogueManager.Instance.StartNode("Street_Day5");
@@ -585,5 +610,29 @@ public class UIManager : MonoBehaviour
         finalButtonCanvas.alpha = 1;
         finalButtonCanvas.interactable = true;
         finalButtonCanvas.blocksRaycasts = true;
+    }
+
+    public async Awaitable ChangeBackground(string backgroundName)
+    {
+        string backgroundResource = backgroundName;
+        bool isDay = GameManager.Instance.IsDay();
+
+        if (timeBasedBackgrounds.Contains(backgroundName))
+        {
+            backgroundResource += isDay ? "Day" : "Night";
+        }
+        backgroundResource += "_bg";
+
+        await PlayTransition(true);
+        ShowIconTime(GameManager.Instance.GetCurrentTime());
+        SetBackground(backgroundResource);
+        await PlayTransition(false);
+    }
+
+    public void SetBackground(string backgroundResource)
+    {
+        Sprite sprite = Resources.Load<Sprite>($"Backgrounds/{backgroundResource}");
+        background.sprite = sprite;
+        background.transform.SetAsFirstSibling();
     }
 }

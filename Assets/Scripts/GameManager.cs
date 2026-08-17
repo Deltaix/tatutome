@@ -188,7 +188,7 @@ public class GameManager : MonoBehaviour
     public async Awaitable LoadBedroom()
     {
         await LoadScene("BedroomScene");
-        await BedroomController.Instance.ChangeBackground("Bedroom");
+        await UIManager.Instance.ChangeBackground(Utils.Locations.BEDROOM);
         UIManager.Instance.SetUIInteractable(true);
         GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip("default");
         if (currentDay == 3)
@@ -223,11 +223,11 @@ public class GameManager : MonoBehaviour
         await UIManager.Instance.PlayTransitionLong(true);
         if (currentDay == 1 || currentDay == 2)
         {
-            BedroomController.Instance.SetBackground("BlackBackground");
+            UIManager.Instance.SetBackground("BlackBackground");
         }
         else
         {
-            BedroomController.Instance.SetBackground("BedroomDay_bg");
+            UIManager.Instance.SetBackground("BedroomDay_bg");
         }
         UIManager.Instance.UpdateWeekdayText();
         UIManager.Instance.ShowIconTime(currentTime);

@@ -63,4 +63,15 @@ public static class Utils
     public static string JESSE_POINTS = "jesse_points";
     public static string ROBIN_POINTS = "robin_points";
     public static string YUE_POINTS = "yue_points";
+
+    public static class Locations
+    {
+        public const string BATHROOM = "Bathroom";
+        public const string BEDROOM = "Bedroom";
+        public const string GYM = "Gym";
+        public const string KITCHEN = "Kitchen";
+        public const string PARK = "Park";
+        public const string PUB = "Pub";
+        public const string STREET = "Street";
+    }
 }

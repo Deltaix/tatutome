@@ -26,9 +26,6 @@ public class BedroomController : MonoBehaviour
     }
 
     [SerializeField]
-    private Image background;
-
-    [SerializeField]
     private List<Button> buttons;
 
     private void Start()
@@ -65,37 +62,6 @@ public class BedroomController : MonoBehaviour
     public void OnMinigameClick()
     {
         GameManager.Instance.LoadMinigame();
-    }
-
-    // TODO: Move this to UIManager
-    public async Awaitable ChangeBackground(string backgroundName)
-    {
-        string backgroundResource = backgroundName;
-        bool isDay = GameManager.Instance.IsDay();
-
-        if (
-            backgroundName == "Bathroom"
-            || backgroundName == "Kitchen"
-            || backgroundName == "Bedroom"
-            || backgroundName == "Park"
-            || backgroundName == "Street"
-        )
-        {
-            backgroundResource += isDay ? "Day" : "Night";
-        }
-        backgroundResource += "_bg";
-
-        await UIManager.Instance.PlayTransition(true);
-        UIManager.Instance.ShowIconTime(GameManager.Instance.GetCurrentTime());
-        SetBackground(backgroundResource);
-        await UIManager.Instance.PlayTransition(false);
-    }
-
-    public void SetBackground(string backgroundResource)
-    {
-        Sprite sprite = Resources.Load<Sprite>($"Backgrounds/{backgroundResource}");
-        background.sprite = sprite;
-        background.transform.SetAsFirstSibling();
     }
 
     public List<Button> GetButtons()
