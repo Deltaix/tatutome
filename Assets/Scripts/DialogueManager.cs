@@ -28,12 +28,11 @@ public class DialogueManager : MonoBehaviour
     void Awake()
     {
         DontDestroyOnLoad(this);
-    }
-
-    void Start()
-    {
         InitializeVariables();
     }
+
+    // TODO: should delete start?
+    void Start() { }
 
     private void InitializeVariables()
     {
