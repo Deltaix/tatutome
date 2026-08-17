@@ -45,4 +45,22 @@ public static class Utils
     {
         return (Weekday)(((int)day + 1) % 7);
     }
+
+    public static string PERSONALITY_INNOCENCE = "Innocence";
+    public static string PERSONALITY_SOCIABILITY = "Sociability";
+    public static string PERSONALITY_DILIGENCE = "Diligence";
+    public static string PERSONALITY_CHARM = "Charm";
+    public static string PERSONALITY_GENTLENESS = "Gentleness";
+
+    public static string SKILL_BOOKSMART = "Booksmart";
+    public static string SKILL_FITNESS = "Fitness";
+    public static string SKILL_TECH = "Tech";
+    public static string SKILL_MUSICALITY = "Musicality";
+    public static string SKILL_ARTISTRY = "Artistry";
+
+    public static string ADAM_POINTS = "adam_points";
+    public static string BELLAMY_POINTS = "bellamy_points";
+    public static string JESSE_POINTS = "jesse_points";
+    public static string ROBIN_POINTS = "robin_points";
+    public static string YUE_POINTS = "yue_points";
 }
