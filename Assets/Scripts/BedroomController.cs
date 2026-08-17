@@ -3,28 +3,33 @@ using UnityEngine;
 using UnityEngine.UI;
 using Yarn.Unity;
 
+// TODO: BedroomController? change name or move functionality to other class and erase
 public class BedroomController : MonoBehaviour
 {
-    public static BedroomController Instance { get; private set; }
+    private static BedroomController _instance;
+
+    public static BedroomController Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindAnyObjectByType<BedroomController>();
+                if (_instance == null)
+                {
+                    GameObject singleton = new GameObject("BedroomController");
+                    _instance = singleton.AddComponent<BedroomController>();
+                }
+            }
+            return _instance;
+        }
+    }
 
     [SerializeField]
     private Image background;
 
     [SerializeField]
     private List<Button> buttons;
-
-    private void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-            return;
-        }
-    }
 
     private void Start()
     {
@@ -62,14 +67,7 @@ public class BedroomController : MonoBehaviour
         GameManager.Instance.LoadMinigame();
     }
 
-    [YarnCommand("change_background")]
-    public static async Awaitable StaticChangeBackground(string backgroundName)
-    {
-        if (Instance != null)
-            await Instance.ChangeBackground(backgroundName);
-    }
-
-    private async Awaitable ChangeBackground(string backgroundName)
+    public async Awaitable ChangeBackground(string backgroundName)
     {
         string backgroundResource = backgroundName;
         bool isDay = GameManager.Instance.IsDay();

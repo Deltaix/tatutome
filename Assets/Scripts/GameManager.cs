@@ -188,7 +188,7 @@ public class GameManager : MonoBehaviour
     public async Awaitable LoadBedroom()
     {
         await LoadScene("BedroomScene");
-        await BedroomController.StaticChangeBackground("Bedroom");
+        await BedroomController.Instance.ChangeBackground("Bedroom");
         UIManager.Instance.SetUIInteractable(true);
         GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip("default");
         if (currentDay == 3)

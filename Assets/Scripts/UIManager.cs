@@ -309,7 +309,7 @@ public class UIManager : MonoBehaviour
 
     public async void OnParkClick()
     {
-        await BedroomController.StaticChangeBackground("Park");
+        await BedroomController.Instance.ChangeBackground("Park");
         if (GameManager.Instance.GetCurrentDay() == 3)
         {
             DialogueManager.Instance.StartNode("bellamy");
@@ -322,7 +322,7 @@ public class UIManager : MonoBehaviour
 
     public async void OnPubClick()
     {
-        await BedroomController.StaticChangeBackground("Pub");
+        await BedroomController.Instance.ChangeBackground("Pub");
         if (GameManager.Instance.GetCurrentDay() == 4)
         {
             DialogueManager.Instance.StartNode("concierto");
@@ -339,7 +339,7 @@ public class UIManager : MonoBehaviour
 
     public async void OnGymClick()
     {
-        await BedroomController.StaticChangeBackground("Gym");
+        await BedroomController.Instance.ChangeBackground("Gym");
         if (GameManager.Instance.GetCurrentDay() == 6)
         {
             DialogueManager.Instance.StartNode("Gym_Day6");
@@ -352,7 +352,7 @@ public class UIManager : MonoBehaviour
 
     public async void OnStreetClick()
     {
-        await BedroomController.StaticChangeBackground("Street");
+        await BedroomController.Instance.ChangeBackground("Street");
         if (GameManager.Instance.GetCurrentDay() == 5)
         {
             DialogueManager.Instance.StartNode("Street_Day5");

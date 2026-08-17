@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a new `StartClip` method in `AudioMixerController` to start playing a clip.
 - Added a `StatsManager` to track personality, skills and attraction stats.
 - Added flags to check game events e.g. Has the player met X? Has the player gifted Y to Z?
+- Added a `YarnCommands` script to hold all the commands needed.
 
 ### Changed
 
