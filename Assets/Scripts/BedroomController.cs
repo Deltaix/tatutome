@@ -67,6 +67,7 @@ public class BedroomController : MonoBehaviour
         GameManager.Instance.LoadMinigame();
     }
 
+    // TODO: Move this to UIManager
     public async Awaitable ChangeBackground(string backgroundName)
     {
         string backgroundResource = backgroundName;
@@ -81,16 +82,9 @@ public class BedroomController : MonoBehaviour
         )
         {
             backgroundResource += isDay ? "Day" : "Night";
-            backgroundResource += "_bg";
         }
-        else if (backgroundName == "Black")
-        {
-            backgroundResource += "Background";
-        }
-        else
-        {
-            backgroundResource += "_bg";
-        }
+        backgroundResource += "_bg";
+
         await UIManager.Instance.PlayTransition(true);
         UIManager.Instance.ShowIconTime(GameManager.Instance.GetCurrentTime());
         SetBackground(backgroundResource);
