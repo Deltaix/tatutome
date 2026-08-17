@@ -33,7 +33,15 @@ public class StatsManager : MonoBehaviour
 
     void Start()
     {
+        InitializeVariables();
         InitializeStats();
+    }
+
+    private void InitializeVariables()
+    {
+        stats = new List<Stat>();
+        statByName = new Dictionary<string, Stat>();
+        statByType = new Dictionary<StatType, List<Stat>>();
     }
 
     private void InitializeStats()
