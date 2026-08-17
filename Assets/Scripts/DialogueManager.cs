@@ -4,15 +4,41 @@ using Yarn.Unity;
 
 public class DialogueManager : MonoBehaviour
 {
+    private static DialogueManager _instance;
+
+    public static DialogueManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindAnyObjectByType<DialogueManager>();
+                if (_instance == null)
+                {
+                    GameObject singleton = new GameObject("DialogueManager");
+                    _instance = singleton.AddComponent<DialogueManager>();
+                }
+            }
+            return _instance;
+        }
+    }
     private DialogueRunner dialogueRunner;
-    public static DialogueManager Instance;
-    private static string notification = "";
+    private string notification;
 
     void Awake()
     {
-        Instance = this;
-        dialogueRunner = GetComponent<DialogueRunner>();
         DontDestroyOnLoad(this);
+    }
+
+    void Start()
+    {
+        InitializeVariables();
+    }
+
+    private void InitializeVariables()
+    {
+        dialogueRunner = GetComponent<DialogueRunner>();
+        notification = "";
     }
 
     public async void StartNode(string nodeName)
@@ -27,25 +53,25 @@ public class DialogueManager : MonoBehaviour
     }
 
     [YarnCommand("end_day")]
-    public static void EndDay()
+    public void EndDay()
     {
         GameManager.Instance.EndDay();
     }
 
     [YarnCommand("enter_character")]
-    public static void EnterCharacter(string characterName)
+    public void EnterCharacter(string characterName)
     {
         UIManager.Instance.ShowCharacter(characterName, true);
     }
 
     [YarnCommand("exit_character")]
-    public static void ExitCharacter(string characterName)
+    public void ExitCharacter(string characterName)
     {
         UIManager.Instance.ShowCharacter(characterName, false);
     }
 
     [YarnCommand("add_notification")]
-    public static void AddNotification(string notificationName)
+    public void AddNotification(string notificationName)
     {
         notification = notificationName;
         Debug.Log("new notification: " + notification);
@@ -54,37 +80,37 @@ public class DialogueManager : MonoBehaviour
     }
 
     [YarnCommand("unlock")]
-    public static void Unlock(string place)
+    public void Unlock(string place)
     {
         UIManager.Instance.UnlockPlace(place);
     }
 
     [YarnCommand("start_night")]
-    public static void StartNight()
+    public void StartNight()
     {
         GameManager.Instance.StartNight();
     }
 
     [YarnCommand("tutorial_read")]
-    public static void TutorialRead()
+    public void TutorialRead()
     {
         GameManager.Instance.SetTutorialRead(true);
     }
 
     [YarnCommand("toggle_night")]
-    public static void ToggleNight(string location)
+    public void ToggleNight(string location)
     {
         UIManager.Instance.ToggleTime(location, false);
     }
 
     [YarnCommand("toggle_day")]
-    public static void ToggleDay(string location)
+    public void ToggleDay(string location)
     {
         UIManager.Instance.ToggleTime(location, true);
     }
 
     [YarnCommand("close_game")]
-    public static void CloseGame()
+    public void CloseGame()
     {
 #if UNITY_EDITOR
         EditorApplication.ExitPlaymode();
@@ -94,20 +120,20 @@ public class DialogueManager : MonoBehaviour
     }
 
     [YarnCommand("open_phone")]
-    public static void OpenPhone()
+    public void OpenPhone()
     {
         UIManager.Instance.ShowPhone(true);
         GameObject.Find("Sound").GetComponent<AnimatedUIController>().Open();
     }
 
     [YarnCommand("change_song")]
-    public static void ChangeSong(string newSong)
+    public void ChangeSong(string newSong)
     {
         GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip(newSong);
     }
 
     [YarnCommand("show_final_button")]
-    public static void ShowFinalButton()
+    public void ShowFinalButton()
     {
         UIManager.Instance.ShowFinalButton();
     }
