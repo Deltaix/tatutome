@@ -29,6 +29,7 @@ public class GameManager : MonoBehaviour
     private ushort currentDay;
     private Utils.Time currentTime;
     private Utils.Weekday currentWeekday;
+    private Dictionary<string, bool> gameFlags;
     private List<Button> buttonsOnScene = new List<Button>();
     private bool tutorialRead;
 
@@ -60,6 +61,7 @@ public class GameManager : MonoBehaviour
     public async void StartGame()
     {
         InitializeVariables();
+        InitializeFlags();
         await LoadScene(Utils.BEDROOM_SCENE);
         GameObject.Find("AudioManager").GetComponent<AudioMixerController>().StartClip("default");
         LoadDayData();
@@ -71,6 +73,42 @@ public class GameManager : MonoBehaviour
         currentTime = Utils.Time.Day;
         currentWeekday = Utils.Weekday.Sunday;
         tutorialRead = false;
+        gameFlags = new Dictionary<string, bool>();
+    }
+
+    private void InitializeFlags()
+    {
+        AddFlag("met_adam", false);
+        AddFlag("met_bellamy", false);
+        AddFlag("met_jesse", false);
+        AddFlag("met_robin", false);
+        AddFlag("met_yue", false);
+    }
+
+    public void AddFlag(string flagName, bool value)
+    {
+        if (!gameFlags.ContainsKey(flagName))
+        {
+            gameFlags.Add(flagName, value);
+        }
+    }
+
+    public void SetFlag(string flagName, bool value)
+    {
+        if (gameFlags.ContainsKey(flagName))
+        {
+            gameFlags[flagName] = value;
+        }
+    }
+
+    public bool GetFlag(string flagName)
+    {
+        if (gameFlags.ContainsKey(flagName))
+        {
+            return gameFlags[flagName];
+        }
+
+        return false;
     }
 
     // TODO: reduce awaitables

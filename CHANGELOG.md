@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a `Weekday` enum and helper methods to read its name and get the next day.
 - Added a new `StartClip` method in `AudioMixerController` to start playing a clip.
 - Added a `StatsManager` to track personality, skills and attraction stats.
+- Added flags to check game events e.g. Has the player met X? Has the player gifted Y to Z?
 
 ### Changed
 
