@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reworked `UIManager`'s `LoadScene` method to be simpler.
 - Reworked first day start up to a more legible and simpler version.
 - All singleton controllers have been cleaned up to follow the same pattern and deleted `static` methods.
+- Simplified yarn scripts with the new commands.
 
 ### Removed
 

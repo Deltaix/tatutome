@@ -1,28 +1,5 @@
 title: DayStart01
 ---
-//PERSONALIDAD
-<<declare $innocence = 50>>
-<<declare $sociability = 50>>
-<<declare $diligence = 50>>
-<<declare $charm = 50>>
-<<declare $gentleness = 50>>
-//SKILLS
-<<declare $booksmart = 0>>
-<<declare $fitness = 0>>
-<<declare $tech= 0>>
-<<declare $musicality = 0>>
-<<declare $artistry = 0>>
-//ROMANCEPUNTOS
-<<declare $adampoints = 0>>
-<<declare $robinpoints = 0>>
-<<declare $jessepoints = 0>>
-<<declare $bellamypoints = 0>>
-<<declare $yuepoints = 0>>
-<<declare $metadam = false>>
-<<declare $metbellamy = false>>
-<<declare $metjesse = false>>
-<<declare $metyue = false>>
-<<declare $metrobin = false>>
 Aisha: Iris! Are you ready yet?
 Iris: Just finishing up!
 <<change_background Bathroom>>
