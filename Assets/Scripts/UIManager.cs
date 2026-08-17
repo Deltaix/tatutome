@@ -70,6 +70,9 @@ public class UIManager : MonoBehaviour
 
     private HashSet<string> timeBasedBackgrounds;
 
+    private Image dayIcon;
+    private Image nightIcon;
+
     private static UIManager _instance;
 
     public static UIManager Instance
@@ -103,6 +106,8 @@ public class UIManager : MonoBehaviour
     private void InitializeVariables()
     {
         timeBasedBackgrounds = new HashSet<string>();
+        dayIcon = GameObject.Find("Day Icon").GetComponent<Image>();
+        nightIcon = GameObject.Find("Night Icon").GetComponent<Image>();
     }
 
     private void InitializeTimeBasedBackgrounds()
@@ -118,7 +123,7 @@ public class UIManager : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name != sceneName)
         {
-            await PlayTransition(true);
+            await PlayTransition(true, 1.5f);
             SceneManager.LoadScene(sceneName);
 
             switch (sceneName)
@@ -135,7 +140,7 @@ public class UIManager : MonoBehaviour
                 */
             }
 
-            await PlayTransition(false);
+            await PlayTransition(false, 1.5f);
         }
         else
         {
@@ -249,17 +254,10 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public async Awaitable PlayTransitionLong(bool fadeIn)
+    public async Awaitable PlayTransition(bool fadeIn, float duration)
     {
-        transition.Play(fadeIn ? "Crossfade_In" : "Crossfade_Out");
-        await Awaitable.WaitForSecondsAsync(2.5f);
-    }
-
-    public async Awaitable PlayTransition(bool fadeIn)
-    {
-        // TODO: Add crossfades to utils?
-        transition.Play(fadeIn ? "Crossfade_In" : "Crossfade_Out");
-        await Awaitable.WaitForSecondsAsync(1.5f);
+        transition.Play(fadeIn ? Utils.Animations.CROSSFADE_IN : Utils.Animations.CROSSFADE_OUT);
+        await Awaitable.WaitForSecondsAsync(duration);
     }
 
     public void OnPhoneClick()
@@ -525,12 +523,9 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void ShowIconTime(Utils.Time currentTime)
+    public void UpdateTimeIcon()
     {
-        Image dayIcon = GameObject.Find("Day Icon").GetComponent<Image>();
-        Image nightIcon = GameObject.Find("Night Icon").GetComponent<Image>();
-
-        if (currentTime == Utils.Time.Day)
+        if (GameManager.Instance.GetCurrentTime() == Utils.Time.Day)
         {
             dayIcon.enabled = true;
             nightIcon.enabled = false;
@@ -614,19 +609,24 @@ public class UIManager : MonoBehaviour
 
     public async Awaitable ChangeBackground(string backgroundName)
     {
-        string backgroundResource = backgroundName;
+        await PlayTransition(true, 1.5f);
+        UpdateTimeIcon();
+        SetBackground(GetBackgroundFilename(backgroundName));
+        await PlayTransition(false, 1.5f);
+    }
+
+    private string GetBackgroundFilename(string backgroundName)
+    {
+        string fileName = backgroundName;
         bool isDay = GameManager.Instance.IsDay();
 
         if (timeBasedBackgrounds.Contains(backgroundName))
         {
-            backgroundResource += isDay ? "Day" : "Night";
+            fileName += isDay ? "Day" : "Night";
         }
-        backgroundResource += "_bg";
+        fileName += "_bg";
 
-        await PlayTransition(true);
-        ShowIconTime(GameManager.Instance.GetCurrentTime());
-        SetBackground(backgroundResource);
-        await PlayTransition(false);
+        return fileName;
     }
 
     public void SetBackground(string backgroundResource)

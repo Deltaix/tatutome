@@ -203,14 +203,14 @@ public class GameManager : MonoBehaviour
 
     private async Awaitable LoadScene(string sceneName)
     {
-        await UIManager.Instance.PlayTransition(true);
+        await UIManager.Instance.PlayTransition(true, 1.5f);
         if (SceneManager.GetActiveScene().name != sceneName)
         {
             SceneManager.LoadScene(sceneName);
             UIManager.Instance.LoadSceneUI(sceneName);
             UIManager.Instance.UpdateWeekdayText();
         }
-        await UIManager.Instance.PlayTransition(false);
+        await UIManager.Instance.PlayTransition(false, 1.5f);
     }
 
     public async void EndDay()
@@ -220,7 +220,7 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.ToggleCorner(false);
         UIManager.Instance.ShowPhone(false);
         UIManager.Instance.ToggleDayCorner(false);
-        await UIManager.Instance.PlayTransitionLong(true);
+        await UIManager.Instance.PlayTransition(true, 2.5f);
         if (currentDay == 1 || currentDay == 2)
         {
             UIManager.Instance.SetBackground("BlackBackground");
@@ -230,16 +230,16 @@ public class GameManager : MonoBehaviour
             UIManager.Instance.SetBackground("BedroomDay_bg");
         }
         UIManager.Instance.UpdateWeekdayText();
-        UIManager.Instance.ShowIconTime(currentTime);
+        UIManager.Instance.UpdateTimeIcon();
         DialogueManager.Instance.AddNotification("");
         LoadDayData();
-        await UIManager.Instance.PlayTransitionLong(false);
+        await UIManager.Instance.PlayTransition(false, 2.5f);
     }
 
     public void StartNight()
     {
         currentTime = Utils.Time.Night;
-        UIManager.Instance.ShowIconTime(currentTime);
+        UIManager.Instance.UpdateTimeIcon();
     }
 
     public bool IsDay()

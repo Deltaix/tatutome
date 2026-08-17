@@ -74,4 +74,10 @@ public static class Utils
         public const string PUB = "Pub";
         public const string STREET = "Street";
     }
+
+    public static class Animations
+    {
+        public const string CROSSFADE_IN = "Crossfade_In";
+        public const string CROSSFADE_OUT = "Crossfade_Out";
+    }
 }

@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using Yarn.Unity;
 
 // TODO: BedroomController? change name or move functionality to other class and erase
+// TODO: Remove BedroomBackground in BedroomScene
 public class BedroomController : MonoBehaviour
 {
     private static BedroomController _instance;
