@@ -79,5 +79,7 @@ public static class Utils
     {
         public const string CROSSFADE_IN = "Crossfade_In";
         public const string CROSSFADE_OUT = "Crossfade_Out";
+        public const string FADE_IN = "Fade In";
+        public const string FADE_OUT = "Fade Out";
     }
 }

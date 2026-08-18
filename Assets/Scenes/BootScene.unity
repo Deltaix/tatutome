@@ -6484,7 +6484,7 @@ GameObject:
   - component: {fileID: 1225928961}
   - component: {fileID: 1225928963}
   m_Layer: 5
-  m_Name: Image
+  m_Name: CharacterImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -38607,24 +38607,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5efe9d3119ba2084db92e164d9f404e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  backgroundsDatabase: {fileID: 11400000, guid: 6aea1504e8b75c34ea27ae1e1672b7d7, type: 2}
+  backgroundImageRenderer: {fileID: 339907310}
+  characterDatabase: {fileID: 11400000, guid: aec395eb1e7fb774cbcf6daa1b0bf619, type: 2}
+  characterImageRenderer: {fileID: 1225928961}
+  characterAnimator: {fileID: 1225928963}
   canvas: {fileID: 8150228082401614380}
   globalCanvasGroup: {fileID: 775811000}
   transition: {fileID: 655623513}
-  characterImageHolder: {fileID: 1225928961}
-  characterAnimator: {fileID: 1225928963}
-  characterSprites:
-  - characterName: Aisha
-    characterSprite: {fileID: 21300000, guid: 7fd6632227ad33b41b29728883dd66cd, type: 3}
-  - characterName: Adam
-    characterSprite: {fileID: 21300000, guid: 514aef033bc605f408d796ad82f95d0b, type: 3}
-  - characterName: Bellamy
-    characterSprite: {fileID: 21300000, guid: 573d2a0af54013a4fadd628b77a1a145, type: 3}
-  - characterName: Jesse
-    characterSprite: {fileID: 21300000, guid: f643e9ea37c7f114db2d7c6e981bcd99, type: 3}
-  - characterName: Robin
-    characterSprite: {fileID: 21300000, guid: 0b78511c508eccd49b754db8a5714afa, type: 3}
-  - characterName: Yue
-    characterSprite: {fileID: 21300000, guid: 2396624caa0b91f4f92f1df16157e3fe, type: 3}
   locations:
   - locationName: CoffeeShop
     mapButton: {fileID: 1401722343}
@@ -38657,7 +38647,6 @@ MonoBehaviour:
   notifMovil: {fileID: 1705758131}
   textCanvas: {fileID: 2958262987371346549}
   finalButtonCanvas: {fileID: 0}
-  background: {fileID: 339907310}
 --- !u!114 &8150228082401614382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41457,24 +41446,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5efe9d3119ba2084db92e164d9f404e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  backgroundsDatabase: {fileID: 0}
+  backgroundImageRenderer: {fileID: 0}
+  characterDatabase: {fileID: 0}
+  characterImageRenderer: {fileID: 0}
+  characterAnimator: {fileID: 1359943091}
   canvas: {fileID: 9144393086228880239}
   globalCanvasGroup: {fileID: 143371667008692081}
   transition: {fileID: 768117241}
-  characterImageHolder: {fileID: 1359943094}
-  characterAnimator: {fileID: 1359943091}
-  characterSprites:
-  - characterName: Aisha
-    characterSprite: {fileID: 21300000, guid: 7fd6632227ad33b41b29728883dd66cd, type: 3}
-  - characterName: Adam
-    characterSprite: {fileID: 21300000, guid: 514aef033bc605f408d796ad82f95d0b, type: 3}
-  - characterName: Bellamy
-    characterSprite: {fileID: 21300000, guid: 573d2a0af54013a4fadd628b77a1a145, type: 3}
-  - characterName: Jesse
-    characterSprite: {fileID: 21300000, guid: f643e9ea37c7f114db2d7c6e981bcd99, type: 3}
-  - characterName: Robin
-    characterSprite: {fileID: 21300000, guid: 0b78511c508eccd49b754db8a5714afa, type: 3}
-  - characterName: Yue
-    characterSprite: {fileID: 21300000, guid: 2396624caa0b91f4f92f1df16157e3fe, type: 3}
   locations:
   - locationName: CoffeeShop
     mapButton: {fileID: 6752133167271719519}
@@ -41507,7 +41486,6 @@ MonoBehaviour:
   notifMovil: {fileID: 0}
   textCanvas: {fileID: 0}
   finalButtonCanvas: {fileID: 0}
-  background: {fileID: 0}
 --- !u!1 &9144771673084962956
 GameObject:
   m_ObjectHideFlags: 0

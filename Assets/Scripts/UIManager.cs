@@ -7,6 +7,23 @@ using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
+    [Header("Backgrounds")]
+    [SerializeField]
+    private BackgroundData backgroundsDatabase;
+
+    [SerializeField]
+    private Image backgroundImageRenderer;
+
+    [Header("Characters")]
+    [SerializeField]
+    private CharacterData characterDatabase;
+
+    [SerializeField]
+    private Image characterImageRenderer;
+
+    [SerializeField]
+    private Animator characterAnimator;
+
     [SerializeField]
     private Canvas canvas;
 
@@ -18,20 +35,6 @@ public class UIManager : MonoBehaviour
     private Animator transition;
     private GameObject currentUI;
 
-    [SerializeField]
-    private Image characterImageHolder;
-
-    [SerializeField]
-    private Animator characterAnimator;
-
-    // TODO: change to const array in single class
-    [System.Serializable]
-    public struct CharacterSpriteMap
-    {
-        public string characterName;
-        public Sprite characterSprite;
-    }
-
     [System.Serializable]
     public class MapLocation
     {
@@ -42,7 +45,6 @@ public class UIManager : MonoBehaviour
         public bool availableAtNight;
     }
 
-    public List<CharacterSpriteMap> characterSprites;
     public List<MapLocation> locations;
 
     private HashSet<string> unlockedLocations = new HashSet<string>();
@@ -65,13 +67,14 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private CanvasGroup finalButtonCanvas;
 
-    [SerializeField]
-    private Image background;
-
+    // Rework starts here
     private HashSet<string> timeBasedBackgrounds;
 
     private Image dayIcon;
     private Image nightIcon;
+
+    private Dictionary<string, Sprite> backgroundsByName;
+    private Dictionary<string, Sprite> charactersByName;
 
     private static UIManager _instance;
 
@@ -100,6 +103,8 @@ public class UIManager : MonoBehaviour
     void Start()
     {
         InitializeVariables();
+        InitializeBackgrounds();
+        InitializeCharacters();
         InitializeTimeBasedBackgrounds();
     }
 
@@ -108,6 +113,32 @@ public class UIManager : MonoBehaviour
         timeBasedBackgrounds = new HashSet<string>();
         dayIcon = GameObject.Find("Day Icon").GetComponent<Image>();
         nightIcon = GameObject.Find("Night Icon").GetComponent<Image>();
+        backgroundsByName = new Dictionary<string, Sprite>();
+        charactersByName = new Dictionary<string, Sprite>();
+    }
+
+    private void InitializeBackgrounds()
+    {
+        if (backgroundsDatabase != null && backgroundsDatabase.backgrounds != null)
+        {
+            foreach (BackgroundData.BackgroundEntry entry in backgroundsDatabase.backgrounds)
+            {
+                backgroundsByName.Add(entry.backgroundName, entry.sprite);
+            }
+        }
+    }
+
+    // TODO: This could be "per-scene" to keep memory low aka only load the characters that are going to appear
+    // but its more like for the future when we have expressions
+    private void InitializeCharacters()
+    {
+        if (characterDatabase != null && characterDatabase.characters != null)
+        {
+            foreach (CharacterData.CharacterEntry entry in characterDatabase.characters)
+            {
+                charactersByName.Add(entry.characterName, entry.sprite);
+            }
+        }
     }
 
     private void InitializeTimeBasedBackgrounds()
@@ -446,26 +477,25 @@ public class UIManager : MonoBehaviour
 
     public void ShowCharacter(string name, bool isEntering)
     {
-        if (isEntering)
+        if (charactersByName.ContainsKey(name))
         {
-            Sprite foundSprite = characterSprites
-                .Find(x => x.characterName.ToLower() == name.ToLower())
-                .characterSprite;
-
-            if (foundSprite != null)
+            Sprite characterSprite = charactersByName[name];
+            if (isEntering)
             {
-                characterImageHolder.sprite = foundSprite;
-
-                characterAnimator.Play("Fade In");
+                if (characterSprite != null)
+                {
+                    characterImageRenderer.sprite = characterSprite;
+                    characterAnimator.Play(Utils.Animations.FADE_IN);
+                }
             }
             else
             {
-                Debug.LogError($"Sprite for character '{name}' not found.");
+                characterAnimator.Play(Utils.Animations.FADE_OUT);
             }
         }
         else
         {
-            characterAnimator.Play("Fade Out");
+            Debug.LogError($"Sprite for character '{name}' not found.");
         }
     }
 
@@ -611,8 +641,19 @@ public class UIManager : MonoBehaviour
     {
         await PlayTransition(true, 1.5f);
         UpdateTimeIcon();
-        SetBackground(GetBackgroundFilename(backgroundName));
+        SetBackground(backgroundName);
         await PlayTransition(false, 1.5f);
+    }
+
+    public void SetBackground(string backgroundName)
+    {
+        string backgroundFilename = GetBackgroundFilename(backgroundName);
+        if (backgroundsByName.ContainsKey(backgroundFilename))
+        {
+            Sprite sprite = backgroundsByName[backgroundFilename];
+            backgroundImageRenderer.sprite = sprite;
+            backgroundImageRenderer.transform.SetAsFirstSibling();
+        }
     }
 
     private string GetBackgroundFilename(string backgroundName)
@@ -627,12 +668,5 @@ public class UIManager : MonoBehaviour
         fileName += "_bg";
 
         return fileName;
-    }
-
-    public void SetBackground(string backgroundResource)
-    {
-        Sprite sprite = Resources.Load<Sprite>($"Backgrounds/{backgroundResource}");
-        background.sprite = sprite;
-        background.transform.SetAsFirstSibling();
     }
 }

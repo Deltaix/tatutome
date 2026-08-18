@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8957d00b27cf6a74fa0eac2dfaaad5a3
+guid: 444738fdb19e79e4ba431947dc90398f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4388646096557545845
-    second: PubBackground_0
+      213: -5505345443348536864
+    second: Street_bg_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: PubBackground_0
+      name: Street_bg_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b8668c190a56813c0800000000000000
-      internalID: -4388646096557545845
+      spriteID: 0e12563ec751993b0800000000000000
+      internalID: -5505345443348536864
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      PubBackground_0: -4388646096557545845
+      Street_bg_0: -5505345443348536864
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

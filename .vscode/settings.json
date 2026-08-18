@@ -54,5 +54,6 @@
       ]
     }
   ],
-  "dotnet.preferCSharpExtension": true
+  "dotnet.preferCSharpExtension": true,
+  "cSpell.enableFiletypes": ["yarnspinner"]
 }

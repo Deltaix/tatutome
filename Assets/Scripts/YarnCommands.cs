@@ -8,4 +8,10 @@ public class YarnCommands : MonoBehaviour
     {
         await UIManager.Instance.ChangeBackground(backgroundName);
     }
+
+    [YarnCommand("enter_character")]
+    public static void EnterCharacter(string characterName)
+    {
+        UIManager.Instance.ShowCharacter(characterName, true);
+    }
 }

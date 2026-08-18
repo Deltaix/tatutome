@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: be6a72c2ec6dd0b47b32a30931a0ec46
+guid: 4c57e58b1623eb54fb8e5943a7ba580b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7273147813511358799
-    second: BathroomBackground_0
+      213: -2267957404374817708
+    second: BarStage_bg_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BathroomBackground_0
+      name: BarStage_bg_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f49e04fc6696fe460800000000000000
-      internalID: 7273147813511358799
+      spriteID: 454a582c1c89680e0800000000000000
+      internalID: -2267957404374817708
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BathroomBackground_0: 7273147813511358799
+      BarStage_bg_0: -2267957404374817708
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

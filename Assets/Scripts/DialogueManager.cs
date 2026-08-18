@@ -57,12 +57,6 @@ public class DialogueManager : MonoBehaviour
         GameManager.Instance.EndDay();
     }
 
-    [YarnCommand("enter_character")]
-    public void EnterCharacter(string characterName)
-    {
-        UIManager.Instance.ShowCharacter(characterName, true);
-    }
-
     [YarnCommand("exit_character")]
     public void ExitCharacter(string characterName)
     {

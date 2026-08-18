@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: aa3df1a0b9cf8b74281a8d92433fd8de
+guid: 70ab1e70d018afe4ca0561354268818b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -517538539307588840
-    second: CoffeeBackground_0
+      213: 5114642046043814499
+    second: Bar_bg_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CoffeeBackground_0
+      name: Bar_bg_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8132ff6c07551d8f0800000000000000
-      internalID: -517538539307588840
+      spriteID: 36af7b3a7dbdaf640800000000000000
+      internalID: 5114642046043814499
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      CoffeeBackground_0: -517538539307588840
+      Bar_bg_0: 5114642046043814499
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

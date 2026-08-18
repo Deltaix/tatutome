@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 69ce74c066534ad46828282255eb9dfa
+guid: 3d7d460fb166e0e4b8ada082f9c6166e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3808327296473899443
-    second: KitchenBackground_0
+      213: 4008171346285504797
+    second: BathroomDay_bg_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KitchenBackground_0
+      name: BathroomDay_bg_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3b120ceaf75e9d430800000000000000
-      internalID: 3808327296473899443
+      spriteID: d192f3e6a92ef9730800000000000000
+      internalID: 4008171346285504797
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      KitchenBackground_0: 3808327296473899443
+      BathroomDay_bg_0: 4008171346285504797
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
