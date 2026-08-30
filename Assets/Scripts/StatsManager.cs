@@ -66,9 +66,9 @@ public class StatsManager : MonoBehaviour
 
         foreach (Stat stat in stats)
         {
-            statByName.Add(stat.GetName(), stat);
+            statByName.Add(stat.Name, stat);
 
-            StatType statType = stat.GetStatType();
+            StatType statType = stat.Type;
             if (!statByType.ContainsKey(statType))
             {
                 statByType[statType] = new List<Stat>();
@@ -77,31 +77,64 @@ public class StatsManager : MonoBehaviour
         }
     }
 
+    public void ChangeStatValue(string statName, int increaseAmount)
+    {
+        Stat foundStat = FindStatByName(statName);
+        if (foundStat != null)
+        {
+            Debug.Log("current value of " + foundStat.Name + " is " + foundStat.CurrentValue);
+            foundStat.CurrentValue = foundStat.CurrentValue + increaseAmount;
+            Debug.Log("new value of " + foundStat.Name + " is " + foundStat.CurrentValue);
+        }
+    }
+
+    private Stat FindStatByName(string statName)
+    {
+        return stats.Find(x => x.Name == statName);
+    }
+
     private class Stat
     {
-        private string name;
-        private StatType type;
-        private int currentValue;
-        private int minValue;
-        private int maxValue;
+        private string _name;
+        public string Name
+        {
+            get => _name;
+        }
+        private StatType _type;
+        public StatType Type
+        {
+            get => _type;
+        }
+        private int _currentValue;
+        public int CurrentValue
+        {
+            get => _currentValue;
+            set
+            {
+                if (value > _maxValue)
+                {
+                    _currentValue = _maxValue;
+                }
+                else if (value < _minValue)
+                {
+                    _currentValue = _minValue;
+                }
+                else
+                {
+                    _currentValue = value;
+                }
+            }
+        }
+        private int _minValue;
+        private int _maxValue;
 
         public Stat(string statName, StatType statType, int statValue)
         {
-            name = statName;
-            type = statType;
-            currentValue = statValue;
-            minValue = 0;
-            maxValue = 100;
-        }
-
-        public string GetName()
-        {
-            return name;
-        }
-
-        public StatType GetStatType()
-        {
-            return type;
+            _name = statName;
+            _type = statType;
+            _currentValue = statValue;
+            _minValue = 0;
+            _maxValue = 100;
         }
     }
 

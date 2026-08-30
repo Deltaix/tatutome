@@ -12,12 +12,12 @@ I certainly couldn't have done this a month ago. Even just getting out of bed fe
 <<enter_character Aisha>>
 Aisha: Aw, look at you! Even put on jewelry and everything!
 -> "See what I do for you?"
-    <<set $charm += 5>>
+    <<increase_stat Charm 5>>
     Iris: Never let it be said I don't show up for my friends.
     Aisha laughs.
     Aisha: I'm soooo honoured!
 -> "Is it too much?"
-    <<set $innocence += 5>>
+    <<increase_stat Innocence 5>>
     Iris: I can go back and change real fast.
     Aisha: No, I meant it in a good way! It's nice to see you so dolled up again.
     I blush a little, pleased.

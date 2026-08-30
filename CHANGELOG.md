@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a utils class to hold constants, enums and widely used functions.
 - Added a `Weekday` enum and helper methods to read its name and get the next day.
 - Added a new `StartClip` method in `AudioMixerController` to start playing a clip.
-- Added a `StatsManager` to track personality, skills and attraction stats.
+- Added a `StatsManager` to track personality, skills and attraction stats, also setting guards for upper and lower bounds.
 - Added flags to check game events e.g. Has the player met X? Has the player gifted Y to Z?
 - Added a `YarnCommands` script to hold all the commands needed.
 
