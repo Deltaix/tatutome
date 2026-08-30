@@ -82,9 +82,7 @@ public class StatsManager : MonoBehaviour
         Stat foundStat = FindStatByName(statName);
         if (foundStat != null)
         {
-            Debug.Log("current value of " + foundStat.Name + " is " + foundStat.CurrentValue);
             foundStat.CurrentValue = foundStat.CurrentValue + increaseAmount;
-            Debug.Log("new value of " + foundStat.Name + " is " + foundStat.CurrentValue);
         }
     }
 
