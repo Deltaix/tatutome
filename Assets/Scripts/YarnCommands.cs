@@ -21,9 +21,21 @@ public class YarnCommands : MonoBehaviour
         UIManager.Instance.ShowCharacter(characterName, true);
     }
 
+    [YarnCommand("exit_character")]
+    public static void ExitCharacter(string characterName)
+    {
+        UIManager.Instance.ShowCharacter(characterName, false);
+    }
+
     [YarnCommand("increase_stat")]
     public static void IncreaseStat(string statName, int increaseAmount)
     {
         StatsManager.Instance.ChangeStatValue(statName, increaseAmount);
+    }
+
+    [YarnCommand("start_night")]
+    public static void StartNight()
+    {
+        GameManager.Instance.StartNight();
     }
 }

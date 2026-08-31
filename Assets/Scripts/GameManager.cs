@@ -239,7 +239,6 @@ public class GameManager : MonoBehaviour
     public void StartNight()
     {
         currentTime = Utils.Time.Night;
-        UIManager.Instance.UpdateTimeIcon();
     }
 
     public bool IsDay()

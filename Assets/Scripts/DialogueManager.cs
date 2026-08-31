@@ -57,12 +57,6 @@ public class DialogueManager : MonoBehaviour
         GameManager.Instance.EndDay();
     }
 
-    [YarnCommand("exit_character")]
-    public void ExitCharacter(string characterName)
-    {
-        UIManager.Instance.ShowCharacter(characterName, false);
-    }
-
     [YarnCommand("add_notification")]
     public void AddNotification(string notificationName)
     {
@@ -76,12 +70,6 @@ public class DialogueManager : MonoBehaviour
     public void Unlock(string place)
     {
         UIManager.Instance.UnlockPlace(place);
-    }
-
-    [YarnCommand("start_night")]
-    public void StartNight()
-    {
-        GameManager.Instance.StartNight();
     }
 
     [YarnCommand("tutorial_read")]

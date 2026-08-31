@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Major `UIManager` overhaul, made simpler and more modular to avoid coupling and unnecessary variables.
 - Reworked first day start up to a more legible and simpler version.
 - All singleton controllers have been cleaned up to follow the same pattern and deleted `static` methods.
-- Simplified yarn scripts with the new commands.
+- Simplified yarn scripts with the new commands and moved them to `YarnCommands` instead of `DialogueManager`.
 - Moved background change responsibility from `BedroomController` to `UIManager`
 
 ### Removed

@@ -53,7 +53,7 @@ I really [i]could[/i] use the money, couldn't I?
 I chat idly with Aisha on the way home; she's preoccupied with her midterms coming up soon, and I'm preoccupied with the job opening.
 She encourages me to apply again, but I'm still hesitant.
 <<start_night>>
-<<change_background BedroomNight>>
+<<change_background Bedroom>>
 ... Even as I open the door to my room that is really a spare guest room and not meant to be lived in.
 I'm sleeping on my friend's sofa bed at twenty-three, so I guess I [i]really[/i] need some cash flow stat.
 Of course I already have been looking for a job, but it's been...
@@ -62,10 +62,10 @@ Part-time jobs will do for now, they won't be enough to make a living long-term.
 And I can't go on like this much longer. Aisha is already doing me a huge favour letting me stay in the apartment.
 Of course, I pay my share of the expenses and do the housework and stuff, but...
 -> I feel terrible squatting with her.
-    <<set $gentleness += 5>>
+    <<increase_stat Gentleness 5>>
     Aisha says it's totally fine and she'll help me as long as it takes, but I know sharing this space is not ideal. The flat was [i]not[/i] meant for two people to live in, and she wouldn't have to share it at all if it weren't for me.
 -> I want my own space. Badly.
-    <<set $gentleness -= 5>>
+    <<decrease_stat Gentleness 5>>
     This flat was [i]not[/i] meant for two people to live in, and it's exhausting to always be mindful of how long I'm in the bathroom or how many dishes I use. Aisha is a great friend and I couldn't have got better without her, but I'll go nuts if I have to do this much longer.
 Besides, I love her down, but...
 Well. She reminds me of what I left behind, is all.
