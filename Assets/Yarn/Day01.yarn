@@ -71,10 +71,10 @@ Besides, I love her down, but...
 Well. She reminds me of what I left behind, is all.
 Sighing, I decide to check my phone and look at the job listing after all.
 //aquí puedes abrir el teléfono y ver tus notis y pues estará la del café.
-<<add_notification CoffeeShopOpeningNotification>>
+<<add_notification CoffeeShopOpening>>
 ===
 
-title: CoffeeShopOpeningNotification
+title: CoffeeShopOpening
 ---
 [i]IF YOU CAN MAKE A HALF-DECENT LATTE, PLEASE RESPOND TO THIS AD.[/i]
 [i]A Latte of Love recently reopened its doors bigger and better than ever, and we are in dire need of new baristas.[/i]

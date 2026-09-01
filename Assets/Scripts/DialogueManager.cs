@@ -57,15 +57,6 @@ public class DialogueManager : MonoBehaviour
         GameManager.Instance.EndDay();
     }
 
-    [YarnCommand("add_notification")]
-    public void AddNotification(string notificationName)
-    {
-        notification = notificationName;
-        Debug.Log("new notification: " + notification);
-        bool showNotification = notification != "";
-        UIManager.Instance.ShowNotificationIcon(showNotification);
-    }
-
     [YarnCommand("unlock")]
     public void Unlock(string place)
     {
@@ -186,7 +177,7 @@ public class DialogueManager : MonoBehaviour
             UIManager.Instance.ShowPhone(false);
             GameObject.Find("Sound").GetComponent<AnimatedUIController>().Close();
             StartNode(notification);
-            AddNotification("");
+            // AddNotification("");
         }
     }
 }

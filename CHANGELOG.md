@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a `StatsManager` to track personality, skills and attraction stats, also setting guards for upper and lower bounds.
 - Added flags to check game events e.g. Has the player met X? Has the player gifted Y to Z?
 - Added a `YarnCommands` script to hold all the commands needed.
+- Added a notification system to be able to track more than one notification at a time and more data like sender or notification title.
 
 ### Changed
 

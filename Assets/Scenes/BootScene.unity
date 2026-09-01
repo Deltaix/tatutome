@@ -5064,6 +5064,7 @@ GameObject:
   - component: {fileID: 1050738370}
   - component: {fileID: 1050738369}
   - component: {fileID: 1050738371}
+  - component: {fileID: 1050738372}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -5110,6 +5111,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 775b2ab2e1a0c7a45bed620ffdbbfe85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
+--- !u!114 &1050738372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050738368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 648403f1e586033458679000c2886744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhoneManager
+  notificationsDatabase: {fileID: 11400000, guid: 387bcb0ec9cede346bee727a2f29801c, type: 2}
 --- !u!1 &1074063533
 GameObject:
   m_ObjectHideFlags: 0

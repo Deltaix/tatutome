@@ -1,0 +1,105 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class PhoneManager : MonoBehaviour
+{
+    [SerializeField]
+    private NotificationData notificationsDatabase;
+    private List<Notification> notifications;
+    private static PhoneManager _instance;
+
+    public static PhoneManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindAnyObjectByType<PhoneManager>();
+                if (_instance == null)
+                {
+                    GameObject singleton = new GameObject("PhoneManager");
+                    _instance = singleton.AddComponent<PhoneManager>();
+                }
+            }
+            return _instance;
+        }
+    }
+
+    void Awake()
+    {
+        DontDestroyOnLoad(this);
+    }
+
+    void Start()
+    {
+        InitializeNotifications();
+    }
+
+    private void InitializeNotifications()
+    {
+        notifications = new List<Notification>();
+        if (notificationsDatabase != null && notificationsDatabase.notifications != null)
+        {
+            foreach (
+                NotificationData.NotificationEntry entry in notificationsDatabase.notifications
+            )
+            {
+                notifications.Add(
+                    new Notification(entry.notificationName, entry.sender, entry.notificationNode)
+                );
+            }
+        }
+    }
+
+    public void AddNotification(string notificationNode)
+    {
+        Notification foundNotification = FindNotificationByNode(notificationNode);
+        if (foundNotification != null)
+        {
+            foundNotification.IsShown = true;
+            UIManager.Instance.UpdateNotificationIcon();
+        }
+    }
+
+    private Notification FindNotificationByNode(string notificationNode)
+    {
+        return notifications.Find(x => x.Name == notificationNode);
+    }
+
+    public bool HasUnreadNotifications()
+    {
+        return notifications.Any(x => x.IsShown && !x.IsRead);
+    }
+
+    private class Notification
+    {
+        private string _name;
+        public string Name
+        {
+            get => _name;
+        }
+        private string _sender;
+        private string _messageNode;
+        private bool _isShown;
+        public bool IsShown
+        {
+            get => _isShown;
+            set => _isShown = value;
+        }
+        private bool _isRead;
+        public bool IsRead
+        {
+            get => _isRead;
+        }
+
+        public Notification(string name, string sender, string messageNode)
+        {
+            _name = name;
+            _sender = sender;
+            _messageNode = messageNode;
+            _isShown = false;
+            _isRead = false;
+        }
+    }
+}

@@ -3,6 +3,12 @@ using Yarn.Unity;
 
 public class YarnCommands : MonoBehaviour
 {
+    [YarnCommand("add_notification")]
+    public static void AddNotification(string notificationNode)
+    {
+        PhoneManager.Instance.AddNotification(notificationNode);
+    }
+
     [YarnCommand("change_background")]
     public static async Awaitable ChangeBackground(string backgroundName)
     {

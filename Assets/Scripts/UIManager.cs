@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -291,6 +290,14 @@ public class UIManager : MonoBehaviour
         await Awaitable.WaitForSecondsAsync(duration);
     }
 
+    public void UpdateNotificationIcon()
+    {
+        if (PhoneManager.Instance.HasUnreadNotifications())
+        {
+            ShowNotificationIcon(true);
+        }
+    }
+
     public void OnPhoneClick()
     {
         GameObject phone = GameObject.Find("Phone");
@@ -569,8 +576,6 @@ public class UIManager : MonoBehaviour
 
     public void ShowNotificationIcon(bool shown)
     {
-        Debug.Log("called with: " + shown);
-
         chatNotifIcon.enabled = shown;
         notifMovil.enabled = shown;
     }

@@ -231,7 +231,7 @@ public class GameManager : MonoBehaviour
         }
         UIManager.Instance.UpdateWeekdayText();
         UIManager.Instance.UpdateTimeIcon();
-        DialogueManager.Instance.AddNotification("");
+        // DialogueManager.Instance.AddNotification("");
         LoadDayData();
         await UIManager.Instance.PlayTransition(false, 2.5f);
     }
