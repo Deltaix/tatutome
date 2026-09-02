@@ -49,9 +49,6 @@ public class UIManager : MonoBehaviour
     private HashSet<string> unlockedLocations = new HashSet<string>();
 
     [SerializeField]
-    private AnimatedUIController hideDayCornerController;
-
-    [SerializeField]
     private CanvasGroup complementaryUI;
 
     [SerializeField]
@@ -74,6 +71,8 @@ public class UIManager : MonoBehaviour
 
     private Dictionary<string, Sprite> backgroundsByName;
     private Dictionary<string, Sprite> charactersByName;
+
+    private AnimationsController animationsController;
 
     private static UIManager _instance;
 
@@ -114,6 +113,7 @@ public class UIManager : MonoBehaviour
         nightIcon = GameObject.Find("Night Icon").GetComponent<Image>();
         backgroundsByName = new Dictionary<string, Sprite>();
         charactersByName = new Dictionary<string, Sprite>();
+        animationsController = GetComponent<AnimationsController>();
     }
 
     private void InitializeBackgrounds()
@@ -305,21 +305,6 @@ public class UIManager : MonoBehaviour
     {
         GameObject phone = GameObject.Find("PhoneMain");
         phone.GetComponent<AnimatedUIController>().Close();
-    }
-
-    public void ToggleCorner(bool shown)
-    {
-        GameObject rightCorner = GameObject.Find("BG Detail R");
-        AnimatedUIController uiController = rightCorner.GetComponent<AnimatedUIController>();
-
-        if (shown)
-        {
-            uiController.Open();
-        }
-        else
-        {
-            uiController.Close();
-        }
     }
 
     public void OnMapsClick()
@@ -603,16 +588,10 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void HideDayCorner(bool shown)
+    public void ShowUI(bool show)
     {
-        if (shown)
-        {
-            hideDayCornerController.Open("Hide");
-        }
-        else
-        {
-            hideDayCornerController.Close("Hide");
-        }
+        animationsController.ShowUI(show);
+        SetTextCanvasBlocking(show);
     }
 
     public void ToggleComplementaryUI(bool shown)
@@ -622,7 +601,7 @@ public class UIManager : MonoBehaviour
         complementaryUI.blocksRaycasts = shown;
     }
 
-    public void ToggleTextCanvas(bool shown)
+    private void SetTextCanvasBlocking(bool shown)
     {
         textCanvas.blocksRaycasts = shown;
     }

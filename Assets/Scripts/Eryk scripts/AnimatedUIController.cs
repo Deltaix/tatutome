@@ -44,4 +44,11 @@ public class AnimatedUIController : MonoBehaviour
         if (openButton != null)
             openButton.interactable = true;
     }
+
+    public void SetBool(string parameter, bool boolValue)
+    {
+        animator.SetBool(parameter, boolValue);
+        if (openButton != null)
+            openButton.interactable = !boolValue;
+    }
 }

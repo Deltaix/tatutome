@@ -124,6 +124,7 @@ public class DialogueManager : MonoBehaviour
 
     private void OnNodeComplete(string nodeName)
     {
+        /*
         if (nodeName == notification)
         {
             notification = "";
@@ -154,20 +155,23 @@ public class DialogueManager : MonoBehaviour
         {
             UIManager.Instance.ToggleComplementaryUI(false);
         }
-
-        UIManager.Instance.ToggleTextCanvas(false);
+        */
+        UIManager.Instance.ShowUI(false);
     }
 
     private void OnNodeStart(string nodeName)
     {
+        /*
         // UIManager.Instance.SetUIInteractable(false);
         if (nodeName != "exit_game")
         {
-            UIManager.Instance.HideDayCorner(true);
+            // UIManager.Instance.HideDayCorner(true);
             UIManager.Instance.ToggleCorner(true);
         }
 
         UIManager.Instance.ToggleTextCanvas(true);
+        */
+        UIManager.Instance.ShowUI(true);
     }
 
     public void ReadNotification()

@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added flags to check game events e.g. Has the player met X? Has the player gifted Y to Z?
 - Added a `YarnCommands` script to hold all the commands needed.
 - Added a notification system to be able to track more than one notification at a time and more data like sender or notification title.
+- Added a new controller for animations so `UIManager` is less crowded.
 
 ### Changed
 
@@ -25,7 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reworked first day start up to a more legible and simpler version.
 - All singleton controllers have been cleaned up to follow the same pattern and deleted `static` methods.
 - Simplified yarn scripts with the new commands and moved them to `YarnCommands` instead of `DialogueManager`.
-- Moved background change responsibility from `BedroomController` to `UIManager`
+- Moved background change responsibility from `BedroomController` to `UIManager`.
 
 ### Removed
 

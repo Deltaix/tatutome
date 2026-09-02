@@ -2936,7 +2936,7 @@ GameObject:
   - component: {fileID: 581138724}
   - component: {fileID: 581138726}
   m_Layer: 5
-  m_Name: BG Detail R
+  m_Name: PhoneCorner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9566,7 +9566,7 @@ GameObject:
   - component: {fileID: 1616303396}
   - component: {fileID: 1616303400}
   m_Layer: 5
-  m_Name: BG Detail L
+  m_Name: DayCorner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23762,6 +23762,7 @@ GameObject:
   - component: {fileID: 8150228082401614381}
   - component: {fileID: 8150228082401614383}
   - component: {fileID: 8150228082401614382}
+  - component: {fileID: 8150228082401614384}
   m_Layer: 5
   m_Name: Global Canvas
   m_TagString: Untagged
@@ -38655,7 +38656,6 @@ MonoBehaviour:
     phoneButton: {fileID: 1319886123}
     availableAtDay: 1
     availableAtNight: 0
-  hideDayCornerController: {fileID: 1616303400}
   complementaryUI: {fileID: 788728137}
   chatNotifIcon: {fileID: 26918869}
   notifMovil: {fileID: 1705758131}
@@ -38697,6 +38697,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsReader
   dialogueRunner: {fileID: 8309902628983655968}
+--- !u!114 &8150228082401614384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3416868784489649847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 792ae06f5f5a94d4eb32de57970b9f63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationsController
+  dayCorner: {fileID: 1616303394}
+  phoneCorner: {fileID: 581138724}
 --- !u!114 &8154257311366044724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41494,7 +41508,6 @@ MonoBehaviour:
     phoneButton: {fileID: 0}
     availableAtDay: 1
     availableAtNight: 0
-  hideDayCornerController: {fileID: 0}
   complementaryUI: {fileID: 0}
   chatNotifIcon: {fileID: 0}
   notifMovil: {fileID: 0}

@@ -217,7 +217,7 @@ public class GameManager : MonoBehaviour
     {
         currentDay++;
         currentTime = Utils.Time.Day;
-        UIManager.Instance.ToggleCorner(false);
+        // UIManager.Instance.ToggleCorner(false); <-- PhoneCorner
         UIManager.Instance.ShowPhone(false);
         UIManager.Instance.ToggleDayCorner(false);
         await UIManager.Instance.PlayTransition(true, 2.5f);
