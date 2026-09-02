@@ -84,5 +84,13 @@ public static class Utils
         public const string FADE_OUT = "Fade Out";
         public const string HIDE = "Hide";
         public const string INCREASE = "Increase";
+        public const string MAP = "Map";
+        public const string OPEN = "Open";
+    }
+
+    public enum MapSource
+    {
+        Main,
+        Phone,
     }
 }
