@@ -290,14 +290,6 @@ public class UIManager : MonoBehaviour
         await Awaitable.WaitForSecondsAsync(duration);
     }
 
-    public void UpdateNotificationIcon()
-    {
-        if (PhoneManager.Instance.HasUnreadNotifications())
-        {
-            ShowNotificationIcon(true);
-        }
-    }
-
     public void OnPhoneClick()
     {
         GameObject phone = GameObject.Find("Phone");

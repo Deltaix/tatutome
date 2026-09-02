@@ -54,17 +54,22 @@ public class PhoneManager : MonoBehaviour
 
     public void AddNotification(string notificationNode)
     {
+        bool hadUnreadNotifications = HasUnreadNotifications();
+
         Notification foundNotification = FindNotificationByNode(notificationNode);
         if (foundNotification != null)
         {
             foundNotification.IsShown = true;
-            UIManager.Instance.UpdateNotificationIcon();
+            if (!hadUnreadNotifications)
+            {
+                UIManager.Instance.ShowNotificationIcon(true);
+            }
         }
     }
 
     private Notification FindNotificationByNode(string notificationNode)
     {
-        return notifications.Find(x => x.Name == notificationNode);
+        return notifications.Find(x => x.MessageNode == notificationNode);
     }
 
     public bool HasUnreadNotifications()
@@ -75,12 +80,12 @@ public class PhoneManager : MonoBehaviour
     private class Notification
     {
         private string _name;
-        public string Name
-        {
-            get => _name;
-        }
         private string _sender;
         private string _messageNode;
+        public string MessageNode
+        {
+            get => _messageNode;
+        }
         private bool _isShown;
         public bool IsShown
         {
