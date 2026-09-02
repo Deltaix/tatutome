@@ -9720,18 +9720,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1624459879}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -1.7187499}
+  m_LocalScale: {x: 0.5729166, y: 0.5729166, z: 0.5729166}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2958262987371346545}
   - {fileID: 8020628925942206364}
-  m_Father: {fileID: 2355361764572553257}
+  m_Father: {fileID: 4747703129596745926}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 550, y: 253.99998}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1633252955
@@ -10138,7 +10138,7 @@ GameObject:
   - component: {fileID: 1705758132}
   - component: {fileID: 1705758131}
   m_Layer: 0
-  m_Name: NotifMovil
+  m_Name: Phone Notif
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12188,45 +12188,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 534251728}
-        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
-        m_MethodName: Open
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1616303394}
-        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
-        m_MethodName: Open
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 581138724}
-        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
-        m_MethodName: Open
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1049867791}
-        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
-        m_MethodName: Open
+      - m_Target: {fileID: 8150228082401614384}
+        m_TargetAssemblyTypeName: AnimationsController, Assembly-CSharp
+        m_MethodName: OnPhoneIconClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -20138,7 +20102,6 @@ RectTransform:
   m_Children:
   - {fileID: 339907312}
   - {fileID: 1225928960}
-  - {fileID: 1624459880}
   - {fileID: 4747703129596745926}
   - {fileID: 996373906}
   - {fileID: 947698384}
@@ -27606,7 +27569,8 @@ Transform:
   m_LocalPosition: {x: -960, y: -443.34546, z: 0}
   m_LocalScale: {x: 1.7454545, y: 1.7454545, z: 1.7454545}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1624459880}
   m_Father: {fileID: 2355361764572553257}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!222 &4747764685251996922
@@ -38627,6 +38591,8 @@ MonoBehaviour:
   characterDatabase: {fileID: 11400000, guid: aec395eb1e7fb774cbcf6daa1b0bf619, type: 2}
   characterImageRenderer: {fileID: 1225928961}
   characterAnimator: {fileID: 1225928963}
+  chatNotifIcon: {fileID: 26918869}
+  phoneNotif: {fileID: 1705758131}
   canvas: {fileID: 8150228082401614380}
   globalCanvasGroup: {fileID: 775811000}
   transition: {fileID: 655623513}
@@ -38657,8 +38623,6 @@ MonoBehaviour:
     availableAtDay: 1
     availableAtNight: 0
   complementaryUI: {fileID: 788728137}
-  chatNotifIcon: {fileID: 26918869}
-  notifMovil: {fileID: 1705758131}
   textCanvas: {fileID: 2958262987371346549}
   finalButtonCanvas: {fileID: 0}
 --- !u!114 &8150228082401614382
@@ -38709,8 +38673,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 792ae06f5f5a94d4eb32de57970b9f63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationsController
-  dayCorner: {fileID: 1616303394}
-  phoneCorner: {fileID: 581138724}
+  dayCorner: {fileID: 1616303395}
+  phoneCorner: {fileID: 581138725}
+  phone: {fileID: 534251729}
+  soundBars: {fileID: 1049867792}
 --- !u!114 &8154257311366044724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41479,6 +41445,8 @@ MonoBehaviour:
   characterDatabase: {fileID: 0}
   characterImageRenderer: {fileID: 0}
   characterAnimator: {fileID: 1359943091}
+  chatNotifIcon: {fileID: 0}
+  phoneNotif: {fileID: 0}
   canvas: {fileID: 9144393086228880239}
   globalCanvasGroup: {fileID: 143371667008692081}
   transition: {fileID: 768117241}
@@ -41509,8 +41477,6 @@ MonoBehaviour:
     availableAtDay: 1
     availableAtNight: 0
   complementaryUI: {fileID: 0}
-  chatNotifIcon: {fileID: 0}
-  notifMovil: {fileID: 0}
   textCanvas: {fileID: 0}
   finalButtonCanvas: {fileID: 0}
 --- !u!1 &9144771673084962956

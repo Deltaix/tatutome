@@ -23,6 +23,13 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private Animator characterAnimator;
 
+    [Header("Notifications")]
+    [SerializeField]
+    private Image chatNotifIcon;
+
+    [SerializeField]
+    private Image phoneNotif;
+
     [SerializeField]
     private Canvas canvas;
 
@@ -50,12 +57,6 @@ public class UIManager : MonoBehaviour
 
     [SerializeField]
     private CanvasGroup complementaryUI;
-
-    [SerializeField]
-    private Image chatNotifIcon;
-
-    [SerializeField]
-    private Image notifMovil;
 
     [SerializeField]
     private CanvasGroup textCanvas;
@@ -554,7 +555,7 @@ public class UIManager : MonoBehaviour
     public void ShowNotificationIcon(bool shown)
     {
         chatNotifIcon.enabled = shown;
-        notifMovil.enabled = shown;
+        phoneNotif.enabled = shown;
     }
 
     public void ShowPhone(bool shown)

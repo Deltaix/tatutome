@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added flags to check game events e.g. Has the player met X? Has the player gifted Y to Z?
 - Added a `YarnCommands` script to hold all the commands needed.
 - Added a notification system to be able to track more than one notification at a time and more data like sender or notification title.
-- Added a new controller for animations so `UIManager` is less crowded.
+- Added a new controller for animations so `UIManager` is less crowded, aiming to deprecate `AnimatedUIController`.
 
 ### Changed
 
