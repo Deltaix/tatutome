@@ -156,7 +156,7 @@ public class DialogueManager : MonoBehaviour
             UIManager.Instance.ToggleComplementaryUI(false);
         }
         */
-        UIManager.Instance.ShowUI(false);
+        UIManager.Instance.NodeEnd(dialogueRunner.Dialogue.GetHeaderValue(nodeName, "tags"));
     }
 
     private void OnNodeStart(string nodeName)
@@ -171,7 +171,7 @@ public class DialogueManager : MonoBehaviour
 
         UIManager.Instance.ToggleTextCanvas(true);
         */
-        UIManager.Instance.ShowUI(true);
+        UIManager.Instance.NodeStart();
     }
 
     public void ReadNotification()

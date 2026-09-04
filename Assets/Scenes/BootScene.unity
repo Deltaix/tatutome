@@ -4591,8 +4591,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1917130388}
-        m_TargetAssemblyTypeName: DialogueManager, Assembly-CSharp
+      - m_Target: {fileID: 1050738372}
+        m_TargetAssemblyTypeName: PhoneManager, Assembly-CSharp
         m_MethodName: ReadNotification
         m_Mode: 1
         m_Arguments:
@@ -8867,9 +8867,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 534251728}
-        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
-        m_MethodName: Close
+      - m_Target: {fileID: 8150228082401614384}
+        m_TargetAssemblyTypeName: AnimationsController, Assembly-CSharp
+        m_MethodName: OnPhoneCloseClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8878,54 +8878,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1616303394}
-        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
-        m_MethodName: Close
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 581138724}
-        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
-        m_MethodName: Close
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2103609393}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 1049867791}
-        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
-        m_MethodName: Close
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &1774255190
 MonoBehaviour:
@@ -36313,6 +36265,7 @@ MonoBehaviour:
   characterImageRenderer: {fileID: 1225928961}
   characterAnimator: {fileID: 1225928963}
   chatNotifIcon: {fileID: 26918869}
+  chatButton: {fileID: 1088552128}
   phoneNotif: {fileID: 1705758131}
   canvas: {fileID: 8150228082401614380}
   globalCanvasGroup: {fileID: 775811000}
@@ -39168,6 +39121,7 @@ MonoBehaviour:
   characterImageRenderer: {fileID: 0}
   characterAnimator: {fileID: 1359943091}
   chatNotifIcon: {fileID: 0}
+  chatButton: {fileID: 0}
   phoneNotif: {fileID: 0}
   canvas: {fileID: 9144393086228880239}
   globalCanvasGroup: {fileID: 143371667008692081}

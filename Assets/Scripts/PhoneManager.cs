@@ -77,6 +77,25 @@ public class PhoneManager : MonoBehaviour
         return notifications.Any(x => x.IsShown && !x.IsRead);
     }
 
+    // TODO: In the future it should take an index to know which one
+    public void ReadNotification()
+    {
+        Notification notification = FindFirstUnread();
+        notification.IsRead = true;
+        UIManager.Instance.OnNotificationStart();
+        DialogueManager.Instance.StartNode(notification.MessageNode);
+        if (!HasUnreadNotifications())
+        {
+            UIManager.Instance.ShowNotificationIcon(false);
+        }
+    }
+
+    // TODO: When read notification takes an index, this wont make sense so delete it
+    private Notification FindFirstUnread()
+    {
+        return notifications.First(x => x.IsShown && !x.IsRead);
+    }
+
     private class Notification
     {
         private string _name;
@@ -96,6 +115,7 @@ public class PhoneManager : MonoBehaviour
         public bool IsRead
         {
             get => _isRead;
+            set => _isRead = value;
         }
 
         public Notification(string name, string sender, string messageNode)

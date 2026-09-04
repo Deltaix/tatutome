@@ -83,10 +83,10 @@ Iris: Well. That's certainly a direct approach.
 Iris: Oh, shoot, the pay's actually not bad at all...
 Still. Customer service...
 -> Hm. I'm excited to try, I think.
-    <<set $sociability += 5>>
+    <<increase_stat Sociability 5>>
     It might do me good - step away from any thoughts of studying for a while and just try something new.
 -> Sounds nightmarish.
-    <<set $sociability -= 5>>
+    <<decrease_stat Sociability 5>>
     But alas, the cash will do me a world of good. I can use the experience, if nothing else.
 But they might've received offers already... 
 Well. I could always go tomorrow and ask.

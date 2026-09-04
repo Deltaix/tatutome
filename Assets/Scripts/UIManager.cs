@@ -28,6 +28,9 @@ public class UIManager : MonoBehaviour
     private Image chatNotifIcon;
 
     [SerializeField]
+    private Button chatButton;
+
+    [SerializeField]
     private Image phoneNotif;
 
     [SerializeField]
@@ -332,9 +335,9 @@ public class UIManager : MonoBehaviour
         mapPhoneAnimator.Close();
     }
 
-    public void OnMsgClick()
+    public void OnNotificationStart()
     {
-        DialogueManager.Instance.ReadNotification();
+        animationsController.NotificationStart();
     }
 
     public async void OnCoffeeShopClick()
@@ -555,6 +558,7 @@ public class UIManager : MonoBehaviour
     public void ShowNotificationIcon(bool shown)
     {
         chatNotifIcon.enabled = shown;
+        chatButton.enabled = shown;
         phoneNotif.enabled = shown;
     }
 
@@ -589,10 +593,14 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void ShowUI(bool show)
+    public void NodeStart()
     {
-        animationsController.ShowUI(show);
-        SetTextCanvasBlocking(show);
+        animationsController.NodeStart();
+    }
+
+    public void NodeEnd(string tag)
+    {
+        animationsController.NodeEnd(tag);
     }
 
     public void ToggleComplementaryUI(bool shown)

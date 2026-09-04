@@ -19,10 +19,23 @@ public class AnimationsController : MonoBehaviour
 
     private Utils.MapSource mapSource;
 
-    public void ShowUI(bool show)
+    public void NodeStart()
     {
-        Animate(dayCorner, Utils.Animations.HIDE, show);
-        Animate(phoneCorner, Utils.Animations.HIDE, show);
+        HideEverything();
+    }
+
+    public void NodeEnd(string tag)
+    {
+        if (tag == Utils.Tags.CLOSE_TO_PHONE)
+        {
+            Animate(dayCorner, Utils.Animations.HIDE, false);
+            OnPhoneIconClick();
+        }
+        else
+        {
+            Animate(phoneCorner, Utils.Animations.HIDE, false);
+            Animate(dayCorner, Utils.Animations.HIDE, false);
+        }
     }
 
     public void OnPhoneIconClick()
@@ -31,6 +44,22 @@ public class AnimationsController : MonoBehaviour
         Animate(dayCorner, Utils.Animations.INCREASE, true);
         Animate(phone, Utils.Animations.ENABLE, true);
         Animate(soundBars, Utils.Animations.ENABLE, true);
+    }
+
+    public void OnPhoneCloseClick()
+    {
+        Animate(phoneCorner, Utils.Animations.HIDE, false);
+        Animate(dayCorner, Utils.Animations.INCREASE, false);
+        Animate(phone, Utils.Animations.ENABLE, false);
+        Animate(soundBars, Utils.Animations.ENABLE, false);
+    }
+
+    public void NotificationStart()
+    {
+        Animate(phone, Utils.Animations.ENABLE, false);
+        Animate(soundBars, Utils.Animations.ENABLE, false);
+        Animate(dayCorner, Utils.Animations.INCREASE, false);
+        Animate(dayCorner, Utils.Animations.HIDE, true);
     }
 
     public void OnMapIconClick()
@@ -69,6 +98,22 @@ public class AnimationsController : MonoBehaviour
             Animate(phone, Utils.Animations.ENABLE, true);
             Animate(soundBars, Utils.Animations.ENABLE, true);
         }
+    }
+
+    private void HideEverything()
+    {
+        Animate(phoneCorner, Utils.Animations.MAP, false);
+        Animate(phoneCorner, Utils.Animations.HIDE, true);
+
+        Animate(dayCorner, Utils.Animations.MAP, false);
+        Animate(dayCorner, Utils.Animations.INCREASE, false);
+        Animate(dayCorner, Utils.Animations.HIDE, true);
+
+        Animate(phone, Utils.Animations.ENABLE, false);
+
+        Animate(map, Utils.Animations.OPEN, false);
+
+        Animate(soundBars, Utils.Animations.ENABLE, false);
     }
 
     private void Animate(Animator animator, string parameter, bool show)

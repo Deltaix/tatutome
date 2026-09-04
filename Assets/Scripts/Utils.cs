@@ -88,6 +88,11 @@ public static class Utils
         public const string OPEN = "Open";
     }
 
+    public static class Tags
+    {
+        public const string CLOSE_TO_PHONE = "close_to_phone";
+    }
+
     public enum MapSource
     {
         Main,
