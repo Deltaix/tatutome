@@ -44,4 +44,10 @@ public class YarnCommands : MonoBehaviour
     {
         GameManager.Instance.StartNight();
     }
+
+    [YarnCommand("unlock")]
+    public static void Unlock(string location)
+    {
+        GameManager.Instance.Unlock(location);
+    }
 }

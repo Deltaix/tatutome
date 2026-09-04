@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a notification system to be able to track more than one notification at a time and more data like sender or notification title.
 - Added a new controller for animations so `UIManager` is less crowded, aiming to deprecate `AnimatedUIController`.
 - Added tags managing to differentiate nodes.
+- Added a `MapController` to handle which locations should be shown in map and what the buttons do.
 
 ### Changed
 

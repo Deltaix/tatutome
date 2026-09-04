@@ -4212,6 +4212,7 @@ GameObject:
   - component: {fileID: 1050738369}
   - component: {fileID: 1050738371}
   - component: {fileID: 1050738372}
+  - component: {fileID: 1050738373}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -4231,6 +4232,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0328f3e325321f4ea098665febc97fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  mapController: {fileID: 1050738373}
 --- !u!4 &1050738370
 Transform:
   m_ObjectHideFlags: 0
@@ -4271,6 +4273,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhoneManager
   notificationsDatabase: {fileID: 11400000, guid: 387bcb0ec9cede346bee727a2f29801c, type: 2}
+--- !u!114 &1050738373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050738368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4001f504486bc943b2198ab472e23ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocationsController
+  locationsDatabase: {fileID: 11400000, guid: a7822d6f2c2d3224f9226c907143f3d3, type: 2}
+  locationsButtons:
+  - {fileID: 1319886123}
+  - {fileID: 12847210}
+  - {fileID: 938799692}
+  - {fileID: 165938845}
+  - {fileID: 1573992971}
 --- !u!1 &1074063533
 GameObject:
   m_ObjectHideFlags: 0

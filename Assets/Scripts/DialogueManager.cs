@@ -57,12 +57,6 @@ public class DialogueManager : MonoBehaviour
         GameManager.Instance.EndDay();
     }
 
-    [YarnCommand("unlock")]
-    public void Unlock(string place)
-    {
-        UIManager.Instance.UnlockPlace(place);
-    }
-
     [YarnCommand("tutorial_read")]
     public void TutorialRead()
     {

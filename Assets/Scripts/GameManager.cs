@@ -33,6 +33,9 @@ public class GameManager : MonoBehaviour
     private List<Button> buttonsOnScene = new List<Button>();
     private bool tutorialRead;
 
+    [SerializeField]
+    private MapController mapController;
+
     public int GetCurrentDay()
     {
         return currentDay;
@@ -65,6 +68,7 @@ public class GameManager : MonoBehaviour
         await LoadScene(Utils.BEDROOM_SCENE);
         GameObject.Find("AudioManager").GetComponent<AudioMixerController>().StartClip("default");
         LoadDayData();
+        mapController.RefreshMap();
     }
 
     private void InitializeVariables()
@@ -180,6 +184,11 @@ public class GameManager : MonoBehaviour
         DialogueManager.Instance.StartNode("DayStart" + dayNumberCode);
     }
 
+    public void Unlock(string location)
+    {
+        mapController.Unlock(location);
+    }
+
     public async Awaitable LoadMinigame()
     {
         await LoadScene("MinigameScene");
@@ -239,6 +248,7 @@ public class GameManager : MonoBehaviour
     public void StartNight()
     {
         currentTime = Utils.Time.Night;
+        mapController.RefreshMap();
     }
 
     public bool IsDay()
