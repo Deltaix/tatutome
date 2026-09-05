@@ -603,6 +603,11 @@ public class UIManager : MonoBehaviour
         animationsController.NodeEnd(tag);
     }
 
+    public void EndDay()
+    {
+        animationsController.EndDay();
+    }
+
     public void ToggleComplementaryUI(bool shown)
     {
         complementaryUI.alpha = shown ? 1 : 0;

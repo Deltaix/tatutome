@@ -226,23 +226,14 @@ public class GameManager : MonoBehaviour
     {
         currentDay++;
         currentTime = Utils.Time.Day;
-        // UIManager.Instance.ToggleCorner(false); <-- PhoneCorner
-        UIManager.Instance.ShowPhone(false);
-        UIManager.Instance.ToggleDayCorner(false);
+        UIManager.Instance.EndDay();
+
         await UIManager.Instance.PlayTransition(true, 2.5f);
-        if (currentDay == 1 || currentDay == 2)
-        {
-            UIManager.Instance.SetBackground("BlackBackground");
-        }
-        else
-        {
-            UIManager.Instance.SetBackground("BedroomDay_bg");
-        }
+
         UIManager.Instance.UpdateWeekdayText();
         UIManager.Instance.UpdateTimeIcon();
-        // DialogueManager.Instance.AddNotification("");
+
         LoadDayData();
-        await UIManager.Instance.PlayTransition(false, 2.5f);
     }
 
     public void StartNight()

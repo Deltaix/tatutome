@@ -21,6 +21,12 @@ public class YarnCommands : MonoBehaviour
         StatsManager.Instance.ChangeStatValue(statName, -decreaseAmount);
     }
 
+    [YarnCommand("end_day")]
+    public static void EndDay()
+    {
+        GameManager.Instance.EndDay();
+    }
+
     [YarnCommand("enter_character")]
     public static void EnterCharacter(string characterName)
     {

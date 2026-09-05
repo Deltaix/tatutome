@@ -38,6 +38,11 @@ public class AnimationsController : MonoBehaviour
         }
     }
 
+    public void EndDay()
+    {
+        HideEverything();
+    }
+
     public void OnPhoneIconClick()
     {
         Animate(phoneCorner, Utils.Animations.HIDE, true);
