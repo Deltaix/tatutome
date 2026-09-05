@@ -8169,9 +8169,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 168691368961350690}
-        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
-        m_MethodName: Open
+      - m_Target: {fileID: 8150228082401614384}
+        m_TargetAssemblyTypeName: AnimationsController, Assembly-CSharp
+        m_MethodName: OnStatsWidgetClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8185,6 +8185,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VerticalPageSnap, Assembly-CSharp
         m_MethodName: set_enabled
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1454433841}
+        m_TargetAssemblyTypeName: StatsUI, Assembly-CSharp
+        m_MethodName: Refresh
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -11776,21 +11788,6 @@ RectTransform:
   m_AnchoredPosition: {x: 43, y: 244}
   m_SizeDelta: {x: 171.7182, y: 202.38182}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &168691368961350690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7096576364168118502}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a0b6bae32dc43d49941df4ba335ac16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnimatedUIController
-  animator: {fileID: 1563257509044342778}
-  openButton: {fileID: 5430989953658872454}
-  enableParameter: Open
 --- !u!222 &174935952576932650
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21296,9 +21293,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 168691368961350690}
-        m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
-        m_MethodName: Close
+      - m_Target: {fileID: 8150228082401614384}
+        m_TargetAssemblyTypeName: AnimationsController, Assembly-CSharp
+        m_MethodName: OnStatsWidgetClose
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -27438,7 +27435,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 168691368961350690}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: AnimatedUIController, Assembly-CSharp
         m_MethodName: Open
         m_Mode: 1
@@ -32402,7 +32399,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7541918658560824562}
   - component: {fileID: 1563257509044342778}
-  - component: {fileID: 168691368961350690}
   m_Layer: 5
   m_Name: Stats
   m_TagString: Untagged
@@ -36373,6 +36369,7 @@ MonoBehaviour:
   phone: {fileID: 534251729}
   soundBars: {fileID: 1049867792}
   map: {fileID: 1376768846}
+  stats: {fileID: 1563257509044342778}
 --- !u!114 &8154257311366044724
 MonoBehaviour:
   m_ObjectHideFlags: 0
