@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using Yarn.Unity;
 
@@ -13,6 +14,16 @@ public class YarnCommands : MonoBehaviour
     public static async Awaitable ChangeBackground(string backgroundName)
     {
         await UIManager.Instance.ChangeBackground(backgroundName);
+    }
+
+    [YarnCommand("close_game")]
+    public static void CloseGame()
+    {
+#if UNITY_EDITOR
+        EditorApplication.ExitPlaymode();
+#else
+        Application.Quit();
+#endif
     }
 
     [YarnCommand("decrease_stat")]

@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 using Yarn.Unity;
 
@@ -67,16 +66,6 @@ public class DialogueManager : MonoBehaviour
     public void ToggleDay(string location)
     {
         UIManager.Instance.ToggleTime(location, true);
-    }
-
-    [YarnCommand("close_game")]
-    public void CloseGame()
-    {
-#if UNITY_EDITOR
-        EditorApplication.ExitPlaymode();
-#else
-        Application.Quit();
-#endif
     }
 
     [YarnCommand("open_phone")]

@@ -77,6 +77,11 @@ public class StatsManager : MonoBehaviour
         }
     }
 
+    public int GetCurrentValue(string statName)
+    {
+        return FindStatByName(statName).CurrentValue;
+    }
+
     public void ChangeStatValue(string statName, int increaseAmount)
     {
         Stat foundStat = FindStatByName(statName);

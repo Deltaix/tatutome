@@ -17,6 +17,9 @@ public class AnimationsController : MonoBehaviour
     [SerializeField]
     private Animator map;
 
+    [SerializeField]
+    private Animator stats;
+
     private Utils.MapSource mapSource;
 
     public void NodeStart()
@@ -57,6 +60,17 @@ public class AnimationsController : MonoBehaviour
         Animate(dayCorner, Utils.Animations.INCREASE, false);
         Animate(phone, Utils.Animations.ENABLE, false);
         Animate(soundBars, Utils.Animations.ENABLE, false);
+        Animate(stats, Utils.Animations.OPEN, false);
+    }
+
+    public void OnStatsWidgetClick()
+    {
+        Animate(stats, Utils.Animations.OPEN, true);
+    }
+
+    public void OnStatsWidgetClose()
+    {
+        Animate(stats, Utils.Animations.OPEN, false);
     }
 
     public void NotificationStart()
@@ -119,6 +133,8 @@ public class AnimationsController : MonoBehaviour
         Animate(map, Utils.Animations.OPEN, false);
 
         Animate(soundBars, Utils.Animations.ENABLE, false);
+
+        Animate(stats, Utils.Animations.OPEN, false);
     }
 
     private void Animate(Animator animator, string parameter, bool show)
