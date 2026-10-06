@@ -75,12 +75,6 @@ public class DialogueManager : MonoBehaviour
         GameObject.Find("Sound").GetComponent<AnimatedUIController>().Open();
     }
 
-    [YarnCommand("change_song")]
-    public void ChangeSong(string newSong)
-    {
-        GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip(newSong);
-    }
-
     [YarnCommand("show_final_button")]
     public void ShowFinalButton()
     {

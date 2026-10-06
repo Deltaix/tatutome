@@ -16,6 +16,18 @@ public class YarnCommands : MonoBehaviour
         await UIManager.Instance.ChangeBackground(backgroundName);
     }
 
+    [YarnCommand("change_song")]
+    public static void ChangeSong(string newSong)
+    {
+        AudioMixerController.Instance.ChangeClip(newSong);
+    }
+
+    [YarnFunction("check_stat")]
+    public static int Check(string stat)
+    {
+        return StatsManager.Instance.GetCurrentValue(stat);
+    }
+
     [YarnCommand("close_game")]
     public static void CloseGame()
     {
@@ -48,6 +60,12 @@ public class YarnCommands : MonoBehaviour
     public static void ExitCharacter(string characterName)
     {
         UIManager.Instance.ShowCharacter(characterName, false);
+    }
+
+    [YarnCommand("flag")]
+    public static void Flag(string flagName)
+    {
+        FlagsManager.Instance.SetFlag(flagName);
     }
 
     [YarnCommand("increase_stat")]

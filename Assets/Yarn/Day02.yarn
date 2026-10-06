@@ -54,11 +54,11 @@ Iris: Hi. I'll have...
 Barista: Okay, coming right up.
 Iris: By the way...
 -> I'm sorry to bother you, but is the part-time position still open...?
-    <<set $gentleness += 5>>
+    <<increase_stat Gentleness 5>>
     Barista: Oh my god, [i]yes[/i] it is. Please tell me you want it. Do you want it?
     Iris: Um, yes?
 -> I saw your ad for the part-time job. How do I apply?
-    <<set $gentleness -= 5>>
+    <<decrease_stat Gentleness 5>>
     Barista: Oh, thank goodness, I thought no one would ever ask!
 Barista: When can you start?
 Iris: Oh, um. Whenever, really? I thought...
@@ -86,12 +86,12 @@ Iris: Pardon?
 Adam: No, [i]Python[/i]. It's all the rage nowadays. Employers love it.
 Oh, right. He's a programmer, isn't he?
 -> I don't know if that's my thing.
-    <<set $adampoints-= 5>>
+    <<decrease_stat adam_points 5>>
     Iris: I don't really know a lot about computer stuff. It might be more trouble than it's worth.
     He shrugs.
     Adam: Suit yourself. I have to go.
 -> I only know a little HTML.
-    <<set $adampoints += 5>>
+    <<increase_stat adam_points 5>>
     Iris: I tweaked my Rumblr a lot, back in the day. I used to know quite a few commands and stuff...
     Adam: HTML is not a programming language.
     Iris: Oh.
@@ -102,7 +102,7 @@ Oh, right. He's a programmer, isn't he?
     I laugh. I certainly hope that was a joke, even though he didn't [i]say[/i] it like it was.
     Adam: Speaking of which, I have to go.
 -> Should I? Would [i]you[/i] teach me?
-    <<set $adampoints += 10>>
+    <<increase_stat adam_points 10>>
     Adam's smile widens, becomes a little more genuine than it was before.
     Adam: You could sign up for my class, if you'd like. It's a flexible program.
     I smile back, as charmly as I can manage. Making it as clear as I can that the programming lessons would just be a nice little bonus.
@@ -114,7 +114,7 @@ Oh, right. He's a programmer, isn't he?
 Iris: Off to work?
 Adam: More like off mining. Trying to drill [i]something[/i] into thick twenty-year-old skulls.
 Iris: Ha! Well, I wish you luck with that.
-<<if $adampoints >= 3>>
+<<if check_stat(adam_points) >= 3>>
     He smiles again. I'm starting to notice that it's really a [i]very[/i] nice smile.
     Not that the large, strong arms don't help his case, honestly.
     Adam: To you as well. Don't give up on your career just yet, yes? You're still young.
@@ -125,7 +125,7 @@ Iris: Ha! Well, I wish you luck with that.
     Iris: Thank you for cheering on me. Have a good day at work!
 <<endif>>
 <<exit_character Adam>>
-<<set $metadam = true>>
+<<flag met_adam>>
 It was nice of him to give me advice. And I got the job! It's a relief to know I'll have my needs covered for now.
 I sit down, satisfied, to text Aisha the good news. When I finally have a sip of my drink, I realize that turned out really yummy, too!
 Having this much luck in a single morning is almost suspicious. I'm a bit afraid to walk out and have a bird shit directly on my head.
@@ -133,9 +133,10 @@ They say that's good luck too, though, so maybe things are just working out for 
 This is nice. It feels nice. I'm glad I did come, after all.
 <<unlock CoffeeShop>>
 <<start_night>>
-<<change_background BedroomNight>>
+<<change_background Bedroom>>
 <<change_song default>>
 <<jump PisoDay2>>
+
 ===
 title: PisoDay2
 ---
@@ -144,7 +145,7 @@ I'm a bit nervous about my first shift tomorrow, but I'm sure I'll do fine. It's
 Is it?
 Anyway, I have some time left this evening still. I should...
 -> Read something.
-    <<set $booksmart += 5>>
+    <<increase_stat Booksmart 5>>
     Oh, so Mr Darcy wanted to give her the letter.
     ...
     Mr Wickham did what!?
@@ -153,7 +154,7 @@ Anyway, I have some time left this evening still. I should...
     Shit, it's this late already? Oh, but it's getting good. Maybe just a couple more pages before bed...
     <<end_day>>
 -> Make some art.
-    <<set $artistry += 5>>
+    <<increase_stat Artistry 5>>
     It's been a while since I last picked up a pen. It used to bring up unpleasant memories, but...
     Well, if I'm going to start over, then I should probably start over with this too. I used to love doing it, so...
     For tonight, I just copy a few designs I'd saved on Pointerest, getting lost in the little details.
@@ -174,7 +175,7 @@ Anyway, I have some time left this evening still. I should...
     Aisha: There's something up with my laptop today. I was trying to save part of our project for finals, and then it all crashed. Now I can't find it.
     Iris: I don't know if I can help much, but let me see...
     <<exit_character Aisha>>
-    <<set $tech += 5>>
+    <<increase_stat Tech 5>>
     It takes us both a while of struggling and cursing technology, but we manage to find the file and even recover the text she'd lost when it crashed.
     I do my best to clean up her computer afterwards, but I'm not as confident with it as I'd like.
     Damn. Maybe I [i]should[/i] sign up for Adam's classes after all.
