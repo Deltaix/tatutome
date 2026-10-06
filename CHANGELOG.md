@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a new controller for animations so `UIManager` is less crowded, aiming to deprecate `AnimatedUIController`.
 - Added tags managing to differentiate nodes.
 - Added a `MapController` to handle which locations should be shown in map and what the buttons do.
+- Added a `FlagsController` to keep track of events.
 
 ### Changed
 
