@@ -88,6 +88,16 @@ public static class Utils
         public const string OPEN = "Open";
     }
 
+    public static class Songs
+    {
+        public const string CONCERT = "concert";
+        public const string CONVERSATION = "conversation";
+        public const string DEFAULT = "default";
+        public const string FINAL = "final";
+        public const string LAST_DAY = "lastDay";
+        public const string MINIGAME = "minigame";
+    }
+
     public static class Tags
     {
         public const string CLOSE_TO_PHONE = "close_to_phone";

@@ -5,6 +5,25 @@ using UnityEngine.UI;
 
 public class AudioMixerController : MonoBehaviour
 {
+    private static AudioMixerController _instance;
+
+    public static AudioMixerController Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindAnyObjectByType<AudioMixerController>();
+                if (_instance == null)
+                {
+                    GameObject singleton = new GameObject("AudioMixerController");
+                    _instance = singleton.AddComponent<AudioMixerController>();
+                }
+            }
+            return _instance;
+        }
+    }
+
     [Header("Audio Mixer")]
     [SerializeField]
     private AudioMixer mixer;
@@ -122,33 +141,14 @@ public class AudioMixerController : MonoBehaviour
 
     private AudioClip GetAudioClip(string clipName)
     {
-        AudioClip newClip = defaultMusic;
-
-        if (clipName == "default")
+        return clipName switch
         {
-            newClip = defaultMusic;
-        }
-        else if (clipName == "minigame")
-        {
-            newClip = minigameMusic;
-        }
-        else if (clipName == "concert")
-        {
-            newClip = concertMusic;
-        }
-        else if (clipName == "conversation")
-        {
-            newClip = conversationMusic;
-        }
-        else if (clipName == "lastDay")
-        {
-            newClip = lastDayMusic;
-        }
-        else if (clipName == "final")
-        {
-            newClip = finalMusic;
-        }
-
-        return newClip;
+            Utils.Songs.CONCERT => concertMusic,
+            Utils.Songs.CONVERSATION => conversationMusic,
+            Utils.Songs.FINAL => finalMusic,
+            Utils.Songs.LAST_DAY => lastDayMusic,
+            Utils.Songs.MINIGAME => minigameMusic,
+            _ => defaultMusic,
+        };
     }
 }
