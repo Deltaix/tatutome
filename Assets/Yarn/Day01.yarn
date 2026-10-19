@@ -9,7 +9,7 @@ Well. Would you look at that? I look... good. I look - alive!
 That's what fresh air and rebuilding your life does to you, I guess.
 I certainly couldn't have done this a month ago. Even just getting out of bed felt like an impossible feat.
 <<change_background Kitchen>>
-<<enter_character Aisha>>
+<<enter_character aisha>>
 Aisha: Aw, look at you! Even put on jewelry and everything!
 -> "See what I do for you?"
     <<increase_stat Charm 5>>
@@ -22,10 +22,10 @@ Aisha: Aw, look at you! Even put on jewelry and everything!
     Aisha: No, I meant it in a good way! It's nice to see you so dolled up again.
     I blush a little, pleased.
 Aisha: Let's go, then! Oh, I'm so excited for sushi!
-<<exit_character Aisha>>
+<<exit_character aisha>>
 <<change_background Sushi>>
 Iris: Oh my god, this is [i]so[/i] good! I'd forgotten how yummy this place is.
-<<enter_character Aisha>>
+<<enter_character aisha>>
 Aisha: Well, you'd better eat up, then! It's my treat tonight.
 Iris: What? Oh, no, Aisha, that's...
 Aisha: No no no, too late! We're celebrating, remember? Twice over, too!
@@ -47,7 +47,7 @@ Aisha: You know, I thought it might be a good fit for you.
 Iris: What, really? I don't know...
 I don't think I'd be that great with customer service. Or rather, I don't know if I'd be up for it...
 Aisha: Nonsense! Besides, they'd probably give you free coffee.
-<<exit_character Aisha>>
+<<exit_character aisha>>
 I laugh that off, but start thinking about it as Aisha pays for both of us.
 I really [i]could[/i] use the money, couldn't I?
 I chat idly with Aisha on the way home; she's preoccupied with her midterms coming up soon, and I'm preoccupied with the job opening.

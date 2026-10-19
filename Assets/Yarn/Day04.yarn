@@ -19,7 +19,7 @@ Come to think of it, I've yet to see him by himself anywhere.
     I mean, he's so stupidly arrogant sometimes. Is that considered attractive nowadays, or?
 He sees me then - or so it seems, because he waves at me, but he still turns back to speak to the people beside him.
 He likes to do that, I've noticed. Making me wait for his attention, like it's some sort of rare treat.
-<<enter_character Jesse>>
+<<enter_character jesse>>
 <<change_song conversation>>
 Jesse: Well well. If it isn't my favourite poser.
 -> "Oh, yes. I'm a total poser. That's why I came to see [i]you[/i]."
@@ -95,7 +95,7 @@ Jesse: No problem, Sharpie. Be seein' you.
 title: endconvo
 position: 12,462
 ---
-<<exit_character Jesse>>
+<<exit_character jesse>>
 He winks at me as he leaves. [i]Winks[/i]. How he doesn't cringe at himself is beyond comprehension.
 A few people give me stares.
 <<if $gentleness >= 50>>

@@ -12,7 +12,7 @@ I'd hoped for a [i]quiet[/i] walk... Whatever.
 In this setting, Bellamy is easy enough to spot - a speck of dark hair and clothes over a background of nearly-neon green grass.
 He's wearing his headphones, no doubt hoping for a quiet reading session he wasn't getting without.
 I tap him on the shoulder, half-hoping to startle him. Ruffle his feathers a little. To my disappointment, he turns to me, completely unimpressed.
-<<enter_character Bellamy>>
+<<enter_character bellamy>>
 <<change_song conversation>>
 Bellamy: Hello, Iris.
 I sigh.
@@ -65,7 +65,7 @@ Iris: All right, I've kept you from your book long enough. Be careful of the sun
 He nods, already putting his headphones back on.
 Bellamy: I'll see you around.
 <<set $metbellamy = true>>
-<<exit_character Bellamy>>
+<<exit_character bellamy>>
 <<toggle_night Park>>
 <<toggle_day CoffeeShop>>
 <<start_night>>

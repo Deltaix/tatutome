@@ -15,7 +15,7 @@ Receptionist: Oh hey, Iris! It's good to see you!
 I'm about to reply when I notice the person who's at the desk, filling out what I can only assume are the sign-up forms. I can't believe my eyes at first, and by the look of it, neither can he.
 For a full five seconds, we stare at each other in silence, until our brains catch up to what we're actually seeing.
 Iris: Robin??
-<<enter_character Robin>>
+<<enter_character robin>>
 <<change_song conversation>>
 Robin: Iris? What the fuck?
 Iris: What the fuck yourself! What are you doing here?
@@ -93,7 +93,7 @@ Robin: I just... saw you doing it, so I thought...
     But he doesn't even let me finish the sentence.
     Robin: It's fine. We can't go back to the way it was. I understand that.
     Robin: Have a good workout, yeah?
-    <<exit_character Robin>>
+    <<exit_character robin>>
     And just like that, he leaves.
     <<jump end>>
 -> Because of me? That's so cute.
@@ -142,7 +142,7 @@ I don't know if I should go too much into it, to be honest. Robin is a good guy,
     I soften a little at this, smiling.
     Iris: And that. Now I'm going to go because it's getting late.
     Robin: Okay, okay, fine. Have a good workout, yeah?
-    <<exit_character Robin>>
+    <<exit_character robin>>
     I watch him leave with my hands on my hips. I'm still not sure I'll ever understand this man, or if we're even really friends, but his heart is probably in the right place after all.
     <<jump end>>
 -> Say something neutral and change the subject.
@@ -159,7 +159,7 @@ I don't know if I should go too much into it, to be honest. Robin is a good guy,
     <<if $robinpoints <= 3>>
         Robin: It's fine. We can't go back to the way it was. I understand that.
         Robin: Have a good workout, yeah?
-        <<exit_character Robin>>
+        <<exit_character robin>>
         He turns his back on me and leaves, just like that.
         I almost want to stop him, but I have no idea what I'd even say. He's right, after all. It can't go back to the way it was.
         <<jump end>>
@@ -180,7 +180,7 @@ I don't know if I should go too much into it, to be honest. Robin is a good guy,
             I put a lock of hair behind my ear, suddenly a little embarrassed. His entire face changes when he's smiling. He looks - cute.
             Iris: Okay. See you.
             Robin: Have a good workout!
-            <<exit_character Robin>>
+            <<exit_character robin>>
             He turns to leave, and I am left watching, wondering what all of this possibly means.
             <<jump end>>
         -> "I don't know."
@@ -190,7 +190,7 @@ I don't know if I should go too much into it, to be honest. Robin is a good guy,
             Robin: Fine. Yeah.
             Before I can think of anything else to say, he turns to leave.
             Robin: Have a good workout.
-            <<exit_character Robin>>
+            <<exit_character robin>>
             Just like that. I almost want to stop him, but he's right, after all. It can't go back to the way it was.
             <<jump end>>
     <<endif>>

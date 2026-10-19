@@ -14,7 +14,7 @@ I still remember the last time I tried to pull this. Aisha did come in the room 
 I didn't sleep as much as I would've liked, to be honest. I was a little nervous, I think, and I was - dreaming.
 //escenario baño. podemos dejar escoger el escenario en casa
 <<change_background Bathroom>>
-<<enter_character Aisha>>
+<<enter_character aisha>>
 Aisha is still using the bathroom this morning. She's finishing up her makeup, as stylish and beautiful as ever.
 Aisha: Look who dragged herself out of bed! I'm so proud.
 I answer with a muffled mumble, and she laughs as she scoots over to give me an inch of space over the sink, just enough for me to wash the sleep off my eyes.
@@ -26,7 +26,7 @@ Aisha takes one last look at herself in the mirror before nodding her satisfacti
 Aisha: Good luck! You'll do great, don't worry.
 Iris: Thanks. You have a good day in class.
 Aisha: Appreciate the sentiment, bestie, but you know I never do.
-<<exit_character Aisha>>
+<<exit_character aisha>>
 I snort, and then she's off. To class.
 The same class I should be at.
 That's how we first met - we took the same bus, back when I still lived at my other apartment. She was always really nice to me, even back then.
@@ -66,7 +66,7 @@ I thought this would be harder, truth be told. But the barista practically groan
 Barista: Thank fucking [i]god[/i] I'm not working another shift alone - you start tomorrow. Now move, please.
 Iris: Tomorrow. Great. Oh -
 Right. I'm blocking the line. As soon as I scoot over, I notice the man behind me.
-<<enter_character Adam>>
+<<enter_character adam>>
 <<change_song conversation>>
 Iris: Adam! Sorry, I'm holding you up, aren't I?
 Adam: It's not a problem.
@@ -114,7 +114,7 @@ Oh, right. He's a programmer, isn't he?
 Iris: Off to work?
 Adam: More like off mining. Trying to drill [i]something[/i] into thick twenty-year-old skulls.
 Iris: Ha! Well, I wish you luck with that.
-<<if check_stat(adam_points) >= 3>>
+<<if check_stat("adam_points") >= 3>>
     He smiles again. I'm starting to notice that it's really a [i]very[/i] nice smile.
     Not that the large, strong arms don't help his case, honestly.
     Adam: To you as well. Don't give up on your career just yet, yes? You're still young.
@@ -124,7 +124,7 @@ Iris: Ha! Well, I wish you luck with that.
     I hide my laugh behind my drink.
     Iris: Thank you for cheering on me. Have a good day at work!
 <<endif>>
-<<exit_character Adam>>
+<<exit_character adam>>
 <<flag met_adam>>
 It was nice of him to give me advice. And I got the job! It's a relief to know I'll have my needs covered for now.
 I sit down, satisfied, to text Aisha the good news. When I finally have a sip of my drink, I realize that turned out really yummy, too!
@@ -162,7 +162,7 @@ Anyway, I have some time left this evening still. I should...
     <<end_day>>
 -> Yap with Aisha.
     I knock on Aisha's door and find her sitting at her desk.
-    <<enter_character Aisha>>
+    <<enter_character aisha>>
     Aisha: Hey, love! How was your day?
     Iris: Good! I got the job, actually.
     Aisha: Really!? Oh, good for you, Iris! I knew you could do it!
@@ -174,7 +174,7 @@ Anyway, I have some time left this evening still. I should...
     Iris: What's up?
     Aisha: There's something up with my laptop today. I was trying to save part of our project for finals, and then it all crashed. Now I can't find it.
     Iris: I don't know if I can help much, but let me see...
-    <<exit_character Aisha>>
+    <<exit_character aisha>>
     <<increase_stat Tech 5>>
     It takes us both a while of struggling and cursing technology, but we manage to find the file and even recover the text she'd lost when it crashed.
     I do my best to clean up her computer afterwards, but I'm not as confident with it as I'd like.

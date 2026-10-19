@@ -16,7 +16,7 @@ I think for a moment; he was so curt last time we spoke, I'd almost made up my m
 Keyword [i]might[/i], but I myself was rude to everyone back then, too. I would've liked to have the same chance, so I decide to try again today.
 Iris: Hey.
 Yue quickly turns around, as if startled, and there's the trace of a pout in the shape of his mouth when he realizes it's me.
-<<enter_character Yue>>
+<<enter_character yue>>
 <<change_song conversation>>
 Yue: Oh. It's you.
 -> "Happy to see you too?"
@@ -117,7 +117,7 @@ Iris: Yes?
 Yue: I'll see you around?
 Iris: Sure. Have a good day in class tomorrow.
 <<set $metyue = true>>
-<<exit_character Yue>>
+<<exit_character yue>>
 He only nods, waves me goodbye with a small gesture of his hand, and I understand I've been dismissed. I snort, amused, and turn away to start a slow walk back home.
 I've hardly done anything, but I feel like I understand him a bit better now. Maybe he [i]is[/i] just shy, or too worried about how he's perceived, or...
 Maybe it's about me? Am I delusional if I think it's about me...?
@@ -142,7 +142,7 @@ Yue: No, it's fine. You don't understand, anyway.
 Iris: What? What don't I...?
 But he doesn't look back, hiding his face from mine. He sounds - disappointed?
 Yue: Go home, Iris.
-<<exit_character Yue>>
+<<exit_character yue>>
 And just like that, I'm effectively dismissed from the conversation.
 I leave, feeling like I made things even more awkward between us - for no reason, either. But he didn't have to be so harsh about it, did he? I didn't think...
 Well, I suppose I just didn't think.
