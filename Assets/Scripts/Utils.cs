@@ -46,17 +46,17 @@ public static class Utils
         return (Weekday)(((int)day + 1) % 7);
     }
 
-    public static string PERSONALITY_INNOCENCE = "Innocence";
-    public static string PERSONALITY_SOCIABILITY = "Sociability";
-    public static string PERSONALITY_DILIGENCE = "Diligence";
-    public static string PERSONALITY_CHARM = "Charm";
-    public static string PERSONALITY_GENTLENESS = "Gentleness";
+    public static string PERSONALITY_INNOCENCE = "innocence";
+    public static string PERSONALITY_SOCIABILITY = "sociability";
+    public static string PERSONALITY_DILIGENCE = "diligence";
+    public static string PERSONALITY_CHARM = "charm";
+    public static string PERSONALITY_GENTLENESS = "gentleness";
 
-    public static string SKILL_BOOKSMART = "Booksmart";
-    public static string SKILL_FITNESS = "Fitness";
-    public static string SKILL_TECH = "Tech";
-    public static string SKILL_MUSICALITY = "Musicality";
-    public static string SKILL_ARTISTRY = "Artistry";
+    public static string SKILL_BOOKSMART = "booksmart";
+    public static string SKILL_FITNESS = "fitness";
+    public static string SKILL_TECH = "tech";
+    public static string SKILL_MUSICALITY = "musicality";
+    public static string SKILL_ARTISTRY = "artistry";
 
     public static string ADAM_POINTS = "adam_points";
     public static string BELLAMY_POINTS = "bellamy_points";
