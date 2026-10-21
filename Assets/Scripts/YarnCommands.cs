@@ -22,7 +22,7 @@ public class YarnCommands : MonoBehaviour
         AudioMixerController.Instance.ChangeClip(newSong);
     }
 
-    [YarnFunction("check_stat")]
+    [YarnFunction("check")]
     public static int Check(string stat)
     {
         return StatsManager.Instance.GetCurrentValue(stat);
