@@ -13,39 +13,39 @@ MonoBehaviour:
   m_Name: Backgrounds
   m_EditorClassIdentifier: Assembly-CSharp::Backgrounds
   backgrounds:
-  - backgroundName: Bar_bg
+  - backgroundName: bar_bg
     sprite: {fileID: 21300000, guid: 774670c772f9ce642b170e5edb40e4fd, type: 3}
-  - backgroundName: BarCrowd_bg
+  - backgroundName: bar_crowd_bg
     sprite: {fileID: 21300000, guid: a06c0cf0f13657849b87851fe343ec59, type: 3}
-  - backgroundName: BarStage_bg
+  - backgroundName: bar_stage_bg
     sprite: {fileID: 21300000, guid: ba14ec9c0e9252245bef825a90a8c208, type: 3}
-  - backgroundName: BathroomDay_bg
+  - backgroundName: bathroom_day_bg
     sprite: {fileID: 21300000, guid: af4c22f6a22c8bc48be319779990ae25, type: 3}
-  - backgroundName: BathroomNight_bg
+  - backgroundName: bathroom_night_bg
     sprite: {fileID: 21300000, guid: e27140255edefa049adac45ff4a29fd2, type: 3}
-  - backgroundName: BedroomDay_bg
+  - backgroundName: bedroom_day_bg
     sprite: {fileID: 21300000, guid: 18f7ed1e973533f4ba9f756b16f57f41, type: 3}
-  - backgroundName: BedroomNight_bg
+  - backgroundName: bedroom_night_bg
     sprite: {fileID: 21300000, guid: bcaccc35ebf233140a3499ebf091e319, type: 3}
-  - backgroundName: Black_bg
+  - backgroundName: black_bg
     sprite: {fileID: 21300000, guid: 1467664f28d55174b92a5d3bda9f7cd2, type: 3}
-  - backgroundName: Coffee_bg
+  - backgroundName: coffee_bg
     sprite: {fileID: 21300000, guid: 0fdeecd7727fc1740b90dabeb2ed850e, type: 3}
-  - backgroundName: Gym_bg
+  - backgroundName: gym_bg
     sprite: {fileID: 21300000, guid: 6abca618dda247848b698904143e45ee, type: 3}
-  - backgroundName: KitchenDay_bg
+  - backgroundName: kitchen_day_bg
     sprite: {fileID: 21300000, guid: b33d404ffc66c974e91a2df7306b1975, type: 3}
-  - backgroundName: KitchenNight_bg
+  - backgroundName: kitchen_night_bg
     sprite: {fileID: 21300000, guid: c7989893d8e9ba34595a68cc3888c30a, type: 3}
-  - backgroundName: ParkDay_bg
+  - backgroundName: park_day_bg
     sprite: {fileID: 21300000, guid: 6b7d61dd0ca4d994991685a2fbed1723, type: 3}
-  - backgroundName: ParkNight_bg
+  - backgroundName: park_night_bg
     sprite: {fileID: 21300000, guid: 97a64a833cfd65b4995c8b5568b34891, type: 3}
-  - backgroundName: StreetDay_bg
+  - backgroundName: street_day_bg
     sprite: {fileID: 21300000, guid: 444738fdb19e79e4ba431947dc90398f, type: 3}
-  - backgroundName: StreetNight_bg
+  - backgroundName: street_night_bg
     sprite: {fileID: 21300000, guid: 844dc59f20b3ac042afabb1baa47796f, type: 3}
-  - backgroundName: Sushi_bg
+  - backgroundName: sushi_bg
     sprite: {fileID: 21300000, guid: e70b18c890813c146b8966a443e2fbf7, type: 3}
-  - backgroundName: ThankYou_bg
+  - backgroundName: thank_you_bg
     sprite: {fileID: 21300000, guid: 7cc005a5d7f4b9f46920d33fbc0d447f, type: 3}

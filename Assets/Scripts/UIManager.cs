@@ -653,7 +653,7 @@ public class UIManager : MonoBehaviour
 
         if (timeBasedBackgrounds.Contains(backgroundName))
         {
-            fileName += isDay ? "Day" : "Night";
+            fileName += isDay ? "_day" : "_night";
         }
         fileName += "_bg";
 

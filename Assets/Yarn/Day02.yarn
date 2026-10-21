@@ -1,19 +1,19 @@
 title: DayStart02
 ---
-<<change_background Black>>
+<<change_background black>>
 BEEP. BEEP. BEEP. BEEP.
 I mutter a curse under my breath, but categorically refuse to open my eyes. I slap the air, blindly, until I hit my phone screen by complete accident and the persistent sound stops.
 Ah, bliss. I roll over on the bed, nuzzling my cheek to the pillow.
 BEEP. BEEP. BEEP. BEEP.
 Ugh, damn it.
-<<change_background Bedroom>>
+<<change_background bedroom>>
 I rub the sleep out of my eyes, groaning softly. I really don't want to get up. I don't. It's so nice and comfortable here. And [i]safe[/i] and [i]warm[/i] and...
 Aisha: Iris, you know what happens if you snooze again!
 Iris: I'm up, I'm up!
 I still remember the last time I tried to pull this. Aisha did come in the room and dragged me out by my feet. My butt was sore for a week. So I [i]am[/i] up.
 I didn't sleep as much as I would've liked, to be honest. I was a little nervous, I think, and I was - dreaming.
 //escenario baño. podemos dejar escoger el escenario en casa
-<<change_background Bathroom>>
+<<change_background bathroom>>
 <<enter_character aisha>>
 Aisha is still using the bathroom this morning. She's finishing up her makeup, as stylish and beautiful as ever.
 Aisha: Look who dragged herself out of bed! I'm so proud.
@@ -44,7 +44,7 @@ Okay! Let's do this!
 
 title: CafeDay2
 ---
-<<change_background Coffee>>
+<<change_background coffee>>
 There are quite a few people here in the morning.
 Iris: Hi. I'll have...
 -> An espresso. Double.
@@ -133,7 +133,7 @@ They say that's good luck too, though, so maybe things are just working out for 
 This is nice. It feels nice. I'm glad I did come, after all.
 <<unlock CoffeeShop>>
 <<start_night>>
-<<change_background Bedroom>>
+<<change_background bedroom>>
 <<change_song default>>
 <<jump PisoDay2>>
 

@@ -66,13 +66,13 @@ public static class Utils
 
     public static class Locations
     {
-        public const string BATHROOM = "Bathroom";
-        public const string BEDROOM = "Bedroom";
-        public const string GYM = "Gym";
-        public const string KITCHEN = "Kitchen";
-        public const string PARK = "Park";
-        public const string PUB = "Pub";
-        public const string STREET = "Street";
+        public const string BATHROOM = "bathroom";
+        public const string BEDROOM = "bedroom";
+        public const string GYM = "gym";
+        public const string KITCHEN = "kitchen";
+        public const string PARK = "park";
+        public const string PUB = "pub";
+        public const string STREET = "street";
     }
 
     public static class Animations
