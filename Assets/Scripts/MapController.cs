@@ -34,7 +34,7 @@ public class MapController : MonoBehaviour
 
     public void Unlock(string name)
     {
-        Location locationFound = FindByName(name);
+        Location locationFound = FindByName(Utils.FirstCharacterToUpper(name));
         locationFound.Unlocked = true;
         RefreshMap();
     }
@@ -57,6 +57,19 @@ public class MapController : MonoBehaviour
             {
                 location.MapButton.gameObject.SetActive(false);
             }
+        }
+    }
+
+    public void ToggleTime(string name, bool isDay)
+    {
+        Location locationFound = FindByName(Utils.FirstCharacterToUpper(name));
+        if (isDay)
+        {
+            locationFound.AvailableAtDay = !locationFound.AvailableAtDay;
+        }
+        else
+        {
+            locationFound.AvailableAtNight = !locationFound.AvailableAtNight;
         }
     }
 
@@ -87,11 +100,13 @@ public class MapController : MonoBehaviour
         public bool AvailableAtDay
         {
             get => _availableAtDay;
+            set => _availableAtDay = value;
         }
         private bool _availableAtNight;
         public bool AvailableAtNight
         {
             get => _availableAtNight;
+            set => _availableAtNight = value;
         }
         private bool _unlocked;
         public bool Unlocked

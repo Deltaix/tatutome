@@ -223,7 +223,7 @@ public class UIManager : MonoBehaviour
         GameManager.Instance.AddButtonToScene(phoneButton);
         phoneButton.gameObject.SetActive(false);
         Button mapsButton = GameObject.Find("MapsButton")?.GetComponent<Button>();
-        mapsButton.onClick.AddListener(OnMapsClick);
+        // mapsButton.onClick.AddListener(OnMapsClick);
     }
 
     private void LoadBedroomSceneUI()
@@ -309,17 +309,6 @@ public class UIManager : MonoBehaviour
     {
         GameObject phone = GameObject.Find("PhoneMain");
         phone.GetComponent<AnimatedUIController>().Close();
-    }
-
-    public void OnMapsClick()
-    {
-        RefreshMap();
-        /*
-        CanvasGroup mapCanvasGroup = GameObject.Find("Map").GetComponent<CanvasGroup>();
-        mapCanvasGroup.alpha = 1;
-        mapCanvasGroup.interactable = true;
-        mapCanvasGroup.blocksRaycasts = true;
-        */
     }
 
     public void OnCloseMapClick()
@@ -484,60 +473,6 @@ public class UIManager : MonoBehaviour
         else
         {
             Debug.LogError($"Sprite for character '{name}' not found.");
-        }
-    }
-
-    public void UnlockPlace(string place)
-    {
-        unlockedLocations.Add(place);
-    }
-
-    public void ToggleTime(string place, bool isDay)
-    {
-        MapLocation foundLocation = new MapLocation();
-        foreach (MapLocation location in locations)
-        {
-            if (location.locationName == place)
-            {
-                foundLocation = location;
-                break;
-            }
-        }
-
-        if (foundLocation != null)
-        {
-            if (isDay)
-            {
-                foundLocation.availableAtDay = !foundLocation.availableAtDay;
-            }
-            else
-            {
-                foundLocation.availableAtNight = !foundLocation.availableAtNight;
-            }
-        }
-        else
-        {
-            Debug.LogWarning($"Location '{place}' was not found in the list!");
-        }
-    }
-
-    private void RefreshMap()
-    {
-        bool isDaytime = GameManager.Instance.IsDay();
-
-        foreach (MapLocation location in locations)
-        {
-            bool hasBeenUnlocked = unlockedLocations.Contains(location.locationName);
-            bool isCorrectTime =
-                (isDaytime && location.availableAtDay) || (!isDaytime && location.availableAtNight);
-            bool shouldBeActive = hasBeenUnlocked && isCorrectTime;
-
-            location.mapButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
-            location.phoneButton.gameObject.SetActive(hasBeenUnlocked && isCorrectTime);
-
-            Debug.Log(
-                $"Location: {location.locationName} | Should be active: {shouldBeActive} | PhoneButton actual state: {location.phoneButton.gameObject.activeSelf}"
-            );
         }
     }
 

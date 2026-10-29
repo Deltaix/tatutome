@@ -108,4 +108,9 @@ public static class Utils
         Main,
         Phone,
     }
+
+    public static string FirstCharacterToUpper(string anyString)
+    {
+        return anyString[0].ToString().ToUpper() + anyString.Substring(1);
+    }
 }

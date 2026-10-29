@@ -11106,7 +11106,8 @@ MonoBehaviour:
   typewriterStyle: 1
   lettersPerSecond: 60
   wordsPerSecond: 10
-  customTypewriter: {fileID: 0}
+  customTypewriter:
+    targetObject: {fileID: 0}
   eventHandlers:
   - {fileID: 2134828987}
 --- !u!225 &2133577186
@@ -20153,7 +20154,8 @@ MonoBehaviour:
   typewriterStyle: 1
   lettersPerSecond: 60
   wordsPerSecond: 10
-  customTypewriter: {fileID: 0}
+  customTypewriter:
+    targetObject: {fileID: 0}
   eventHandlers:
   - {fileID: 8877867825743794309}
 --- !u!114 &2959579949524231942
@@ -22835,6 +22837,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3859336322408557080}
   - component: {fileID: 3859336322408557083}
+  - component: {fileID: 3859336322408557084}
   m_Layer: 0
   m_Name: Line Advancer
   m_TagString: Untagged
@@ -22860,15 +22863,33 @@ MonoBehaviour:
   multiAdvanceIsCancel: 1
   advanceRequestsBeforeCancellingLine: 2
   inputMode: 1
-  hurryUpLineAction: {fileID: 0}
-  nextLineAction: {fileID: 0}
-  hurryUpOptionsAction: {fileID: 0}
-  cancelDialogueAction: {fileID: 0}
-  enableActions: 1
-  hurryUpLineAxis: Jump
-  nextLineAxis: Cancel
-  hurryUpOptionsAxis: Jump
-  cancelDialogueAxis: 
+  hasTransferredLegacyMapping: 1
+  legacyHurryUpLineAction: {fileID: 0}
+  legacyNextLineAction: {fileID: 0}
+  legacyHurryUpOptionsAction: {fileID: 0}
+  legacyCancelDialogueAction: {fileID: 0}
+  legacyEnableActions: 1
+  legacyHurryUpLineAxis: Jump
+  legacyNextLineAxis: Cancel
+  legacyHurryUpOptionsAxis: Jump
+  legacyCancelDialogueAxis: 
+  legacyHurryUpLineKeyCode: 32
+  legacyNextLineKeyCode: 27
+  legacyHurryUpOptionsKeyCode: 32
+  legacyCancelDialogueKeyCode: 0
+--- !u!114 &3859336322408557084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3859336322408557082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad15240c88dde41159620e5f27277386, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: YarnSpinner.Unity::Yarn.Unity.LineAdvancerInput.KeyCodes
+  lineAdvancer: {fileID: 3859336322408557083}
   hurryUpLineKeyCode: 32
   nextLineKeyCode: 27
   hurryUpOptionsKeyCode: 32

@@ -12,12 +12,12 @@ I certainly couldn't have done this a month ago. Even just getting out of bed fe
 <<enter_character aisha>>
 Aisha: Aw, look at you! Even put on jewelry and everything!
 -> "See what I do for you?"
-    <<increase_stat Charm 5>>
+    <<increase charm 5>>
     Iris: Never let it be said I don't show up for my friends.
     Aisha laughs.
     Aisha: I'm soooo honoured!
 -> "Is it too much?"
-    <<increase_stat Innocence 5>>
+    <<increase innocence 5>>
     Iris: I can go back and change real fast.
     Aisha: No, I meant it in a good way! It's nice to see you so dolled up again.
     I blush a little, pleased.
@@ -62,10 +62,10 @@ Part-time jobs will do for now, they won't be enough to make a living long-term.
 And I can't go on like this much longer. Aisha is already doing me a huge favour letting me stay in the apartment.
 Of course, I pay my share of the expenses and do the housework and stuff, but...
 -> I feel terrible squatting with her.
-    <<increase_stat Gentleness 5>>
+    <<increase gentleness 5>>
     Aisha says it's totally fine and she'll help me as long as it takes, but I know sharing this space is not ideal. The flat was [i]not[/i] meant for two people to live in, and she wouldn't have to share it at all if it weren't for me.
 -> I want my own space. Badly.
-    <<decrease_stat Gentleness 5>>
+    <<decrease gentleness 5>>
     This flat was [i]not[/i] meant for two people to live in, and it's exhausting to always be mindful of how long I'm in the bathroom or how many dishes I use. Aisha is a great friend and I couldn't have got better without her, but I'll go nuts if I have to do this much longer.
 Besides, I love her down, but...
 Well. She reminds me of what I left behind, is all.
@@ -83,10 +83,10 @@ Iris: Well. That's certainly a direct approach.
 Iris: Oh, shoot, the pay's actually not bad at all...
 Still. Customer service...
 -> Hm. I'm excited to try, I think.
-    <<increase_stat Sociability 5>>
+    <<increase sociability 5>>
     It might do me good - step away from any thoughts of studying for a while and just try something new.
 -> Sounds nightmarish.
-    <<decrease_stat Sociability 5>>
+    <<decrease sociability 5>>
     But alas, the cash will do me a world of good. I can use the experience, if nothing else.
 But they might've received offers already... 
 Well. I could always go tomorrow and ask.

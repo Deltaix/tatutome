@@ -43,6 +43,7 @@ public class FlagsManager : MonoBehaviour
     private void InitializeStats()
     {
         flags.Add("met_adam", false);
+        flags.Add("met_bellamy", false);
     }
 
     public bool GetCurrentValue(string flagName)

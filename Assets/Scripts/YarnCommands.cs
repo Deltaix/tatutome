@@ -38,7 +38,7 @@ public class YarnCommands : MonoBehaviour
 #endif
     }
 
-    [YarnCommand("decrease_stat")]
+    [YarnCommand("decrease")]
     public static void DecreaseStat(string statName, int decreaseAmount)
     {
         StatsManager.Instance.ChangeStatValue(statName, -decreaseAmount);
@@ -68,10 +68,22 @@ public class YarnCommands : MonoBehaviour
         FlagsManager.Instance.SetFlag(flagName);
     }
 
-    [YarnCommand("increase_stat")]
+    [YarnCommand("increase")]
     public static void IncreaseStat(string statName, int increaseAmount)
     {
         StatsManager.Instance.ChangeStatValue(statName, increaseAmount);
+    }
+
+    [YarnCommand("toggle_day")]
+    public void ToggleDay(string location)
+    {
+        GameManager.Instance.ToggleTime(location, true);
+    }
+
+    [YarnCommand("toggle_night")]
+    public void ToggleNight(string location)
+    {
+        GameManager.Instance.ToggleTime(location, false);
     }
 
     [YarnCommand("start_night")]

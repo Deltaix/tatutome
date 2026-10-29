@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: Location
   m_EditorClassIdentifier: Assembly-CSharp::LocationsData
   locationsData:
-  - locationName: gym
+  - locationName: Gym
     availableAtDay: 1
     availableAtNight: 0
-  - locationName: park
+  - locationName: Park
     availableAtDay: 1
     availableAtNight: 1
-  - locationName: street
+  - locationName: Street
     availableAtDay: 0
     availableAtNight: 1
-  - locationName: bar
+  - locationName: Bar
     availableAtDay: 0
     availableAtNight: 1
-  - locationName: cafe
+  - locationName: Cafe
     availableAtDay: 1
     availableAtNight: 0

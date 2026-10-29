@@ -129,7 +129,6 @@ public class AudioMixerController : MonoBehaviour
         audioSource.Play();
     }
 
-    // TODO: clip names should be consts
     public void StartClip(string clipName)
     {
         if (!audioSource.isPlaying)

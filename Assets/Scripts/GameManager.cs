@@ -186,7 +186,12 @@ public class GameManager : MonoBehaviour
 
     public void Unlock(string location)
     {
-        mapController.Unlock(location);
+        mapController.Unlock(Utils.FirstCharacterToUpper(location));
+    }
+
+    public void ToggleTime(string location, bool isDay)
+    {
+        mapController.ToggleTime(Utils.FirstCharacterToUpper(location), isDay);
     }
 
     public async Awaitable LoadMinigame()

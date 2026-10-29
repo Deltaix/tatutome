@@ -203,7 +203,7 @@ I sigh, hoisting my gym bag up on my shoulder, and finally walk into the gym. I'
 <<set $fitness += 10>>
 Ugh. Everything hurts like a bitch.
 Note to self - do [i]not[/i] stop going to the gym for so long again.
-<<toggle_day CoffeeShop>>
+<<toggle_day cafe>>
 <<start_night>>
 <<change_background BedroomNight>>
 <<change_song default>>

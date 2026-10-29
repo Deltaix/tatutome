@@ -11,8 +11,8 @@ title: notificacion_DIA2
 Well, that first shift wasn't too bad, but that was [i]exhausting[/i]. I'm not used to the café yet, but it was actually kind of fun.
 Hm, it's still early. I think I'll take a walk, clear my head a little.
 Maybe go to the park. I should probably go touch some grass.
-<<toggle_day CoffeeShop>>
-<<unlock Park>>
+<<toggle_day cafe>>
+<<unlock park>>
 ===
 title: notificacion_DIA4
 ---
@@ -26,14 +26,14 @@ On the other hand, it's been so long since I went to a concert that I really fee
 Ugh, but Aisha has class first thing tomorrow and she can't come with me. I'd rather not stay out late alone...
 ... [i]and[/i] I have work, don't I? Fuck.
 ... Maybe I'll just go for a drink and go home?
-<<unlock Pub>>
+<<unlock bar>>
 ===
 title: notificacion_DIA5
 ---
 //la prota se levanta pensando
 I saw the weather is going to be really nice today. It's almost summer, after all.
 I bet it'll be really pleasant in the area down the promenade. Maybe I should go for a walk later!
-<<unlock Street>>
+<<unlock street>>
 ===
 title: notificacion_DIA6
 ---
@@ -44,14 +44,14 @@ title: notificacion_DIA6
 Crap. I [i]have[/i] been neglecting the gym, haven't I? With job-seeking and everything...
 I hate these apps that call you out like that.
 Especially because it works on me. I actually feel bad. Maybe I will pop in for a workout today.
-<<unlock Gym>>
+<<unlock gym>>
 ===
 title: notificacion_DIA7_Pub
 ---
 //notificación del pub: Harmonic Revolution
 [i]CANCEL YOUR PLANS FOR TONIGHT! The Bralettes are back in town for one night only!![/i]
 [i]Tix available at the booth while supplies last![/i]
-<<toggle_night Street>>
+<<toggle_night street>>
 <<return>>
 //preguntar a Sara
 ===

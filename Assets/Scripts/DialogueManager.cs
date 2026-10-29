@@ -56,18 +56,6 @@ public class DialogueManager : MonoBehaviour
         GameManager.Instance.SetTutorialRead(true);
     }
 
-    [YarnCommand("toggle_night")]
-    public void ToggleNight(string location)
-    {
-        UIManager.Instance.ToggleTime(location, false);
-    }
-
-    [YarnCommand("toggle_day")]
-    public void ToggleDay(string location)
-    {
-        UIManager.Instance.ToggleTime(location, true);
-    }
-
     [YarnCommand("open_phone")]
     public void OpenPhone()
     {
