@@ -231,6 +231,7 @@ public class GameManager : MonoBehaviour
     {
         currentDay++;
         currentTime = Utils.Time.Day;
+        mapController.RefreshMap();
         UIManager.Instance.EndDay();
 
         await UIManager.Instance.PlayTransition(true, 2.5f);
