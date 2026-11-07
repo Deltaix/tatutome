@@ -92,6 +92,7 @@ public class AnimationsController : MonoBehaviour
     public void OnPhoneMapClick()
     {
         Animate(phoneCorner, Utils.Animations.MAP, true);
+        Animate(phoneCorner, Utils.Animations.HIDE, false);
         Animate(dayCorner, Utils.Animations.MAP, true);
         Animate(dayCorner, Utils.Animations.INCREASE, false);
         Animate(map, Utils.Animations.OPEN, true);
@@ -111,6 +112,7 @@ public class AnimationsController : MonoBehaviour
         else
         {
             Animate(phoneCorner, Utils.Animations.MAP, false);
+            Animate(phoneCorner, Utils.Animations.HIDE, true);
             Animate(dayCorner, Utils.Animations.MAP, false);
             Animate(dayCorner, Utils.Animations.INCREASE, true);
             Animate(map, Utils.Animations.OPEN, false);
