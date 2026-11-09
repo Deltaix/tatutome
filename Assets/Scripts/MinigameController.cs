@@ -167,7 +167,6 @@ public class MinigameController : MonoBehaviour
         }
         else if (!tutorialRead)
         {
-            tutorialRead = GameManager.Instance.IsTutorialRead();
             if (tutorialRead)
                 ActivateUI(true);
         }

@@ -50,12 +50,6 @@ public class DialogueManager : MonoBehaviour
         await dialogueRunner.StartDialogue(nodeName);
     }
 
-    [YarnCommand("tutorial_read")]
-    public void TutorialRead()
-    {
-        GameManager.Instance.SetTutorialRead(true);
-    }
-
     [YarnCommand("open_phone")]
     public void OpenPhone()
     {

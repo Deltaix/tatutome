@@ -332,7 +332,7 @@ public class UIManager : MonoBehaviour
     public async void OnCoffeeShopClick()
     {
         await GameManager.Instance.LoadMinigame();
-        if (!GameManager.Instance.IsTutorialRead())
+        if (!FlagsManager.Instance.GetCurrentValue("tutorial_read"))
         {
             DialogueManager.Instance.StartNode("tutorialcafe");
         }

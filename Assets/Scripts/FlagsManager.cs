@@ -44,11 +44,12 @@ public class FlagsManager : MonoBehaviour
     {
         flags.Add("met_adam", false);
         flags.Add("met_bellamy", false);
+        flags.Add("tutorial_read", false);
     }
 
     public bool GetCurrentValue(string flagName)
     {
-        return flags.ContainsKey(flagName) ? flags.ContainsKey(flagName) : false;
+        return flags.ContainsKey(flagName) ? flags[flagName] : false;
     }
 
     public void SetFlag(string flagName)
