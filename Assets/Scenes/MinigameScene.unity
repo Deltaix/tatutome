@@ -479,7 +479,7 @@ GameObject:
   - component: {fileID: 114776425}
   - component: {fileID: 114776426}
   m_Layer: 5
-  m_Name: Fondo
+  m_Name: MinigameBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -574,7 +574,7 @@ GameObject:
   - component: {fileID: 130931379}
   - component: {fileID: 130931378}
   m_Layer: 0
-  m_Name: Cruasan3
+  m_Name: Croissant3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -625,8 +625,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1982874693
+  m_SortingLayer: 2
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9bde7384cd1320340b076f8be1028ea8, type: 3}
@@ -647,12 +647,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 130931377}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: -2}
-  m_LocalScale: {x: 0.8636015, y: 0.8636015, z: 107.9502}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.833336, y: -0, z: -6.999531}
+  m_LocalScale: {x: 0.71966815, y: 0.71966815, z: 107.9502}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 701695478}
+  m_Father: {fileID: 1613999693}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &133696737
 GameObject:
@@ -896,7 +896,7 @@ GameObject:
   - component: {fileID: 245852486}
   - component: {fileID: 245852487}
   m_Layer: 7
-  m_Name: Table3
+  m_Name: Table3Position
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -911,11 +911,11 @@ Transform:
   m_GameObject: {fileID: 245852484}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -615, y: -175, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: 0, y: -3.9230769, z: 0.9998153}
+  m_LocalScale: {x: 0.46153834, y: 0.46153834, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1189172135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &245852486
 SpriteRenderer:
@@ -1023,7 +1023,7 @@ GameObject:
   - component: {fileID: 273081516}
   - component: {fileID: 273081517}
   m_Layer: 0
-  m_Name: Mesa1
+  m_Name: Table1Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1038,11 +1038,11 @@ Transform:
   m_GameObject: {fileID: 273081515}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -615, y: 80, z: -1}
-  m_LocalScale: {x: 65, y: 65, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1679193253}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &273081517
 SpriteRenderer:
@@ -1223,7 +1223,7 @@ GameObject:
   - component: {fileID: 280449421}
   - component: {fileID: 280449422}
   m_Layer: 7
-  m_Name: Table2
+  m_Name: Table2Position
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1238,11 +1238,11 @@ Transform:
   m_GameObject: {fileID: 280449419}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -70, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: 9.461538, y: -2.3076923, z: 0.9998153}
+  m_LocalScale: {x: 0.46153834, y: 0.46153834, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 430635028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &280449421
 SpriteRenderer:
@@ -1339,6 +1339,42 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0.00000047683716}
   m_Radius: 0.50000006
+--- !u!1 &341103878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 341103879}
+  m_Layer: 0
+  m_Name: Table4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &341103879
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 341103878}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1690673770}
+  - {fileID: 2014772479}
+  - {fileID: 750943575}
+  - {fileID: 681172397}
+  - {fileID: 1023833799}
+  m_Father: {fileID: 1448636870}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &347251766
 GameObject:
   m_ObjectHideFlags: 0
@@ -1371,7 +1407,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 550443548}
-  - {fileID: 701695478}
   m_Father: {fileID: 822592654}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1484,7 +1519,7 @@ GameObject:
   - component: {fileID: 388231176}
   - component: {fileID: 388231175}
   m_Layer: 0
-  m_Name: Cruasan5
+  m_Name: Croissant5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1535,8 +1570,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1982874693
+  m_SortingLayer: 2
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9bde7384cd1320340b076f8be1028ea8, type: 3}
@@ -1557,12 +1592,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 388231174}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 3, y: 0, z: -4}
-  m_LocalScale: {x: 0.8636015, y: 0.8636015, z: 107.9502}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.8333383, y: -2.5000038, z: -8.999987}
+  m_LocalScale: {x: 0.71966815, y: 0.71966815, z: 107.9502}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 701695478}
+  m_Father: {fileID: 1613999693}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &424743199
 GameObject:
@@ -1767,6 +1802,78 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &430635027
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 430635028}
+  m_Layer: 0
+  m_Name: Table2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &430635028
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430635027}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 527071336}
+  - {fileID: 280449420}
+  - {fileID: 1312684819}
+  - {fileID: 1275759040}
+  - {fileID: 714626558}
+  m_Father: {fileID: 1448636870}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &451437771
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 451437772}
+  m_Layer: 5
+  m_Name: CafeKitchen
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &451437772
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 451437771}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 100, y: 100, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1317954837}
+  m_Father: {fileID: 1041756549}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &467578299
 GameObject:
   m_ObjectHideFlags: 0
@@ -1886,7 +1993,7 @@ GameObject:
   - component: {fileID: 527071336}
   - component: {fileID: 527071337}
   m_Layer: 0
-  m_Name: Mesa2
+  m_Name: Table2Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1901,11 +2008,11 @@ Transform:
   m_GameObject: {fileID: 527071335}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 80, z: -1}
-  m_LocalScale: {x: 65, y: 65, z: 1}
+  m_LocalPosition: {x: 9.461538, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 430635028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &527071337
 SpriteRenderer:
@@ -2484,11 +2591,11 @@ Transform:
   m_GameObject: {fileID: 614901737}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -855, y: -375, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: -3.6923077, y: -7, z: 0.9998153}
+  m_LocalScale: {x: 0.4615384, y: 0.4615384, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1189172135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &614901739
 CircleCollider2D:
@@ -2635,7 +2742,7 @@ GameObject:
   - component: {fileID: 641326616}
   - component: {fileID: 641326615}
   m_Layer: 5
-  m_Name: Button Table1
+  m_Name: Table1Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2648,16 +2755,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 641326613}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.9998153}
+  m_LocalScale: {x: 0.015384614, y: 0.015384614, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1679193253}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -631.13, y: 93.47001}
+  m_AnchoredPosition: {x: -0.24816895, y: 0.20722198}
   m_SizeDelta: {x: 634.72, y: 286.94}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &641326615
@@ -2781,11 +2888,11 @@ Transform:
   m_GameObject: {fileID: 681172396}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -250, y: -375, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: 5.6153846, y: -7, z: 0.9998153}
+  m_LocalScale: {x: 0.4615384, y: 0.4615384, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 341103879}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &681172398
 CircleCollider2D:
@@ -2893,7 +3000,7 @@ GameObject:
   - component: {fileID: 701695478}
   - component: {fileID: 701695479}
   m_Layer: 0
-  m_Name: Bandeja
+  m_Name: FoodTrail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2908,18 +3015,14 @@ Transform:
   m_GameObject: {fileID: 701695477}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 5.9899397, y: -292.62003, z: 0}
-  m_LocalScale: {x: 25, y: 25, z: 1}
+  m_LocalPosition: {x: -0.030762598, y: -1.0769198, z: 21.000242}
+  m_LocalScale: {x: 0.38461542, y: 0.38461542, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1436034867}
-  - {fileID: 1834497249}
-  - {fileID: 1702058937}
-  - {fileID: 130931379}
-  - {fileID: 941150940}
-  - {fileID: 388231176}
   - {fileID: 94812702}
-  m_Father: {fileID: 347251767}
+  - {fileID: 1436034867}
+  - {fileID: 1613999693}
+  m_Father: {fileID: 1317954837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
 --- !u!212 &701695479
 SpriteRenderer:
@@ -2966,8 +3069,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1982874693
+  m_SortingLayer: 2
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e30f6f6648f22c74d848495856a50a97, type: 3}
@@ -3007,11 +3110,11 @@ Transform:
   m_GameObject: {fileID: 714626557}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 235, y: 95, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: 13.076923, y: 0.23076911, z: 0.9998153}
+  m_LocalScale: {x: 0.4615384, y: 0.4615384, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 430635028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &714626559
 CircleCollider2D:
@@ -3229,7 +3332,7 @@ GameObject:
   - component: {fileID: 750943577}
   - component: {fileID: 750943576}
   m_Layer: 5
-  m_Name: Button Table4
+  m_Name: Table4Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3242,16 +3345,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 750943574}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.9998153}
+  m_LocalScale: {x: 0.015384614, y: 0.015384614, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 341103879}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 14.715, y: -372.24}
+  m_AnchoredPosition: {x: 9.6879225, y: -6.957489}
   m_SizeDelta: {x: 627.92, y: 281.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &750943576
@@ -3359,7 +3462,7 @@ GameObject:
   - component: {fileID: 774319356}
   - component: {fileID: 774319357}
   m_Layer: 8
-  m_Name: Mesa3
+  m_Name: Table3Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3374,11 +3477,11 @@ Transform:
   m_GameObject: {fileID: 774319355}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -615, y: -385, z: -5}
-  m_LocalScale: {x: 65, y: 65, z: 0}
+  m_LocalPosition: {x: 0, y: -7.1538463, z: -4.0000854}
+  m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1189172135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &774319357
 SpriteRenderer:
@@ -3427,7 +3530,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1982874693
   m_SortingLayer: 2
-  m_SortingOrder: 10
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 570a42522c7dd1444af9a5de4b1719e0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3451,7 +3554,7 @@ GameObject:
   - component: {fileID: 799056358}
   - component: {fileID: 799056359}
   m_Layer: 7
-  m_Name: Table1
+  m_Name: Table1Position
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3466,11 +3569,11 @@ Transform:
   m_GameObject: {fileID: 799056356}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -615, y: -70, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: 0, y: -2.3076923, z: 0.9998153}
+  m_LocalScale: {x: 0.46153834, y: 0.46153834, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1679193253}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &799056358
 SpriteRenderer:
@@ -3578,7 +3681,7 @@ GameObject:
   - component: {fileID: 822592654}
   - component: {fileID: 822592655}
   m_Layer: 0
-  m_Name: Cafetera
+  m_Name: CoffeeMaker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3593,14 +3696,14 @@ Transform:
   m_GameObject: {fileID: 822592653}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 855, y: 300, z: -5}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: -0.10768449, y: 4, z: -4.0000854}
+  m_LocalScale: {x: 0.46153846, y: 0.46153846, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 347251767}
   - {fileID: 1700661711}
   - {fileID: 910027255}
-  - {fileID: 347251767}
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1317954837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &822592655
 SpriteRenderer:
@@ -3873,7 +3976,7 @@ GameObject:
   - component: {fileID: 910027255}
   - component: {fileID: 910027254}
   m_Layer: 0
-  m_Name: "Caf\xE9"
+  m_Name: CoffeeCup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3964,7 +4067,7 @@ GameObject:
   - component: {fileID: 941150940}
   - component: {fileID: 941150939}
   m_Layer: 0
-  m_Name: Cruasan4
+  m_Name: Croissant4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4015,8 +4118,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1982874693
+  m_SortingLayer: 2
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9bde7384cd1320340b076f8be1028ea8, type: 3}
@@ -4037,12 +4140,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 941150938}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 1.5, y: 0, z: -3}
-  m_LocalScale: {x: 0.8636015, y: 0.8636015, z: 107.9502}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.833336, y: -1.2500015, z: -8.000172}
+  m_LocalScale: {x: 0.71966815, y: 0.71966815, z: 107.9502}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 701695478}
+  m_Father: {fileID: 1613999693}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &952763194
 GameObject:
@@ -4259,11 +4362,11 @@ Transform:
   m_GameObject: {fileID: 997412641}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -855, y: 95, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: -3.6923077, y: 0.23076911, z: 0.9998153}
+  m_LocalScale: {x: 0.4615384, y: 0.4615384, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1679193253}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &997412643
 SpriteRenderer:
@@ -4387,11 +4490,11 @@ Transform:
   m_GameObject: {fileID: 1023833798}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 235, y: -375, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: 13.076923, y: -7, z: 0.9998153}
+  m_LocalScale: {x: 0.4615384, y: 0.4615384, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 341103879}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &1023833800
 CircleCollider2D:
@@ -4586,30 +4689,10 @@ RectTransform:
   - {fileID: 1147824718}
   - {fileID: 632582886}
   - {fileID: 114776425}
-  - {fileID: 1317954837}
+  - {fileID: 451437772}
   - {fileID: 1507445281}
-  - {fileID: 273081516}
-  - {fileID: 527071336}
-  - {fileID: 774319356}
-  - {fileID: 1690673770}
-  - {fileID: 245852485}
-  - {fileID: 2014772479}
-  - {fileID: 280449420}
-  - {fileID: 799056357}
-  - {fileID: 997412642}
-  - {fileID: 1776523945}
-  - {fileID: 1275759040}
-  - {fileID: 714626558}
-  - {fileID: 614901738}
-  - {fileID: 1400821313}
-  - {fileID: 681172397}
-  - {fileID: 1023833799}
-  - {fileID: 822592654}
+  - {fileID: 1448636870}
   - {fileID: 133696738}
-  - {fileID: 1312684819}
-  - {fileID: 641326614}
-  - {fileID: 750943575}
-  - {fileID: 1199890207}
   - {fileID: 562629024}
   - {fileID: 830145052}
   m_Father: {fileID: 0}
@@ -5004,6 +5087,42 @@ Transform:
   - {fileID: 426427361}
   m_Father: {fileID: 1041756549}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1189172134
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1189172135}
+  m_Layer: 0
+  m_Name: Table3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1189172135
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1189172134}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 774319356}
+  - {fileID: 245852485}
+  - {fileID: 1199890207}
+  - {fileID: 614901738}
+  - {fileID: 1400821313}
+  m_Father: {fileID: 1448636870}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1199890206
 GameObject:
   m_ObjectHideFlags: 0
@@ -5017,7 +5136,7 @@ GameObject:
   - component: {fileID: 1199890209}
   - component: {fileID: 1199890208}
   m_Layer: 5
-  m_Name: Button Table3
+  m_Name: Table3Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5030,16 +5149,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1199890206}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.9998153}
+  m_LocalScale: {x: 0.015384614, y: 0.015384614, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1189172135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -645.15, y: -372.25}
+  m_AnchoredPosition: {x: -0.4638672, y: -6.957672}
   m_SizeDelta: {x: 629.71, y: 281.61}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1199890208
@@ -5241,11 +5360,11 @@ Transform:
   m_GameObject: {fileID: 1275759039}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -250, y: 95, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: 5.6153846, y: 0.23076911, z: 0.9998153}
+  m_LocalScale: {x: 0.4615384, y: 0.4615384, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 430635028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &1275759041
 CircleCollider2D:
@@ -5355,7 +5474,7 @@ GameObject:
   - component: {fileID: 1312684821}
   - component: {fileID: 1312684820}
   m_Layer: 5
-  m_Name: Button Table2
+  m_Name: Table2Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5368,16 +5487,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1312684818}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.9998153}
+  m_LocalScale: {x: 0.015384614, y: 0.015384614, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 430635028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 4.4, y: 93.47001}
+  m_AnchoredPosition: {x: 9.529231, y: 0.20722198}
   m_SizeDelta: {x: 607.29, y: 286.94}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1312684820
@@ -5485,7 +5604,7 @@ GameObject:
   - component: {fileID: 1317954837}
   - component: {fileID: 1317954838}
   m_Layer: 5
-  m_Name: Cocina
+  m_Name: KitchenCounter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5498,16 +5617,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1317954836}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -1}
-  m_LocalScale: {x: 65, y: 65, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.9998153}
+  m_LocalScale: {x: 0.65000004, y: 0.65000004, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Children:
+  - {fileID: 701695478}
+  - {fileID: 822592654}
+  m_Father: {fileID: 451437772}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 862, y: 40}
+  m_AnchoredPosition: {x: 8.619995, y: 0.3999977}
   m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!212 &1317954838
@@ -5733,11 +5854,11 @@ Transform:
   m_GameObject: {fileID: 1400821312}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -380, y: -375, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: 3.615385, y: -7, z: 0.9998153}
+  m_LocalScale: {x: 0.4615384, y: 0.4615384, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1189172135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &1400821314
 CircleCollider2D:
@@ -5846,7 +5967,7 @@ GameObject:
   - component: {fileID: 1436034868}
   - component: {fileID: 1436034869}
   m_Layer: 7
-  m_Name: Food
+  m_Name: FoodPosition
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5962,6 +6083,41 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!1 &1448636869
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1448636870}
+  m_Layer: 0
+  m_Name: Tables
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1448636870
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1448636869}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -615, y: 80, z: -0.9998153}
+  m_LocalScale: {x: 65, y: 65, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1679193253}
+  - {fileID: 430635028}
+  - {fileID: 1189172135}
+  - {fileID: 341103879}
+  m_Father: {fileID: 1041756549}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1455991928
 GameObject:
   m_ObjectHideFlags: 0
@@ -6313,7 +6469,7 @@ GameObject:
   - component: {fileID: 1507445281}
   - component: {fileID: 1507445282}
   m_Layer: 0
-  m_Name: Mostrador
+  m_Name: Counter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6468,6 +6624,42 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1527922331}
   m_CullTransparentMesh: 1
+--- !u!1 &1613999692
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1613999693}
+  m_Layer: 7
+  m_Name: Croissants
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1613999693
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1613999692}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: -7, z: 4.999901}
+  m_LocalScale: {x: 1.1999997, y: 1.1999997, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1834497249}
+  - {fileID: 1702058937}
+  - {fileID: 130931379}
+  - {fileID: 941150940}
+  - {fileID: 388231176}
+  m_Father: {fileID: 701695478}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1654719574
 GameObject:
   m_ObjectHideFlags: 0
@@ -6605,6 +6797,42 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1654719574}
   m_CullTransparentMesh: 1
+--- !u!1 &1679193252
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1679193253}
+  m_Layer: 0
+  m_Name: Table1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1679193253
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679193252}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 273081516}
+  - {fileID: 799056357}
+  - {fileID: 641326614}
+  - {fileID: 997412642}
+  - {fileID: 1776523945}
+  m_Father: {fileID: 1448636870}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1690673769
 GameObject:
   m_ObjectHideFlags: 0
@@ -6616,7 +6844,7 @@ GameObject:
   - component: {fileID: 1690673770}
   - component: {fileID: 1690673771}
   m_Layer: 8
-  m_Name: Mesa4
+  m_Name: Table4Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6631,11 +6859,11 @@ Transform:
   m_GameObject: {fileID: 1690673769}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -385, z: -5}
-  m_LocalScale: {x: 65, y: 65, z: 1}
+  m_LocalPosition: {x: 9.461538, y: -7.1538463, z: -4.0000854}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 341103879}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1690673771
 SpriteRenderer:
@@ -6684,7 +6912,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1982874693
   m_SortingLayer: 2
-  m_SortingOrder: 10
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 570a42522c7dd1444af9a5de4b1719e0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6708,7 +6936,7 @@ GameObject:
   - component: {fileID: 1700661712}
   - component: {fileID: 1700661713}
   m_Layer: 7
-  m_Name: Coffee
+  m_Name: CoffeePosition
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6774,8 +7002,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1982874693
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
@@ -6835,7 +7063,7 @@ GameObject:
   - component: {fileID: 1702058937}
   - component: {fileID: 1702058936}
   m_Layer: 0
-  m_Name: Cruasan2
+  m_Name: Croissant2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6886,8 +7114,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1982874693
+  m_SortingLayer: 2
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9bde7384cd1320340b076f8be1028ea8, type: 3}
@@ -6908,12 +7136,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1702058935}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -1.5, y: 0, z: -1}
-  m_LocalScale: {x: 0.8636015, y: 0.8636015, z: 107.9502}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.833336, y: 1.2499995, z: -5.999716}
+  m_LocalScale: {x: 0.71966815, y: 0.71966815, z: 107.9502}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 701695478}
+  m_Father: {fileID: 1613999693}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1776523944
 GameObject:
@@ -6942,11 +7170,11 @@ Transform:
   m_GameObject: {fileID: 1776523944}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -380, y: 95, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: 3.615385, y: 0.23076911, z: 0.9998153}
+  m_LocalScale: {x: 0.4615384, y: 0.4615384, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 1679193253}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &1776523946
 CircleCollider2D:
@@ -7054,7 +7282,7 @@ GameObject:
   - component: {fileID: 1834497249}
   - component: {fileID: 1834497248}
   m_Layer: 0
-  m_Name: Cruasan1
+  m_Name: Croissant1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7105,8 +7333,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1982874693
+  m_SortingLayer: 2
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9bde7384cd1320340b076f8be1028ea8, type: 3}
@@ -7127,12 +7355,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1834497247}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -3, y: 0, z: 0}
-  m_LocalScale: {x: 0.8636015, y: 0.8636015, z: 107.9502}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.833336, y: 2.5000002, z: -4.999901}
+  m_LocalScale: {x: 0.71966815, y: 0.71966815, z: 107.9502}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 701695478}
+  m_Father: {fileID: 1613999693}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1943728270
 GameObject:
@@ -7362,7 +7590,7 @@ GameObject:
   - component: {fileID: 2014772480}
   - component: {fileID: 2014772481}
   m_Layer: 7
-  m_Name: Table4
+  m_Name: Table4Position
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7377,11 +7605,11 @@ Transform:
   m_GameObject: {fileID: 2014772478}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -175, z: 0}
-  m_LocalScale: {x: 30, y: 30, z: 1}
+  m_LocalPosition: {x: 9.461538, y: -3.9230769, z: 0.9998153}
+  m_LocalScale: {x: 0.46153834, y: 0.46153834, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1041756549}
+  m_Father: {fileID: 341103879}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2014772480
 SpriteRenderer:
