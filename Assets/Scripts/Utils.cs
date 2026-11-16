@@ -103,6 +103,13 @@ public static class Utils
         public const string CLOSE_TO_PHONE = "close_to_phone";
     }
 
+    public static class Flags
+    {
+        public const string MET_ADAM = "met_adam";
+        public const string MET_BELLAMY = "met_bellamy";
+        public const string TUTORIAL_READ = "tutorial_read";
+    }
+
     public enum MapSource
     {
         Main,

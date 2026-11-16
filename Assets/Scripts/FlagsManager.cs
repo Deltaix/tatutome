@@ -42,9 +42,9 @@ public class FlagsManager : MonoBehaviour
 
     private void InitializeStats()
     {
-        flags.Add("met_adam", false);
-        flags.Add("met_bellamy", false);
-        flags.Add("tutorial_read", false);
+        flags.Add(Utils.Flags.MET_ADAM, false);
+        flags.Add(Utils.Flags.MET_BELLAMY, false);
+        flags.Add(Utils.Flags.TUTORIAL_READ, false);
     }
 
     public bool GetCurrentValue(string flagName)
@@ -57,6 +57,10 @@ public class FlagsManager : MonoBehaviour
         if (flags.ContainsKey(flagName))
         {
             flags[flagName] = true;
+            if (flagName == Utils.Flags.TUTORIAL_READ)
+            {
+                GameManager.Instance.SignalTutorialRead();
+            }
         }
     }
 }

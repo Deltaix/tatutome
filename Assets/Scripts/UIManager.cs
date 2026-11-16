@@ -196,7 +196,7 @@ public class UIManager : MonoBehaviour
         switch (sceneName)
         {
             case Utils.BEDROOM_SCENE:
-                // LoadBedroomSceneUI();
+                LoadBedroomSceneUI();
                 // LoadPhoneUI();
                 ToggleComplementaryUI(true);
                 break;
@@ -228,13 +228,12 @@ public class UIManager : MonoBehaviour
 
     private void LoadBedroomSceneUI()
     {
-        // HookBedroomButtons();
-        UpdateWeekdayText();
+        backgroundImageRenderer.enabled = false;
     }
 
     private void LoadMinigameSceneUI()
     {
-        // HookMinigameButtons();
+        backgroundImageRenderer.enabled = false;
     }
 
     private void HookBedroomButtons()

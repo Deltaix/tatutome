@@ -11,7 +11,6 @@ using Random = UnityEngine.Random;
 
 public class MinigameController : MonoBehaviour
 {
-    private List<GameObject> buttons;
     private int score;
     private int cookiesHeld;
     private int coffeesHeld;
@@ -80,31 +79,12 @@ public class MinigameController : MonoBehaviour
     // TODO: Replace with Awake?
     public void Start()
     {
-        GameObject.Find("AudioManager").GetComponent<AudioMixerController>().ChangeClip("minigame");
-        buttons = new List<GameObject>();
-        // allSeats = new List<GameObject>();
-        freeSeats = new List<int>();
-        clientsByTable = new Dictionary<string, List<GameObject>>();
-        score = 0;
-        cookiesHeld = 0;
-        coffeesHeld = 0;
-        itemsHeld = 0;
-        foodAvailable = 5;
-        coffeePrepared = false;
-        character = GameObject.Find("Player");
-        characterRenderer = character.GetComponent<SpriteRenderer>();
-        lastPositionName = "";
-        agent = character.GetComponent<NavMeshAgent>();
-        agent.updateRotation = false;
-        agent.updateUpAxis = false;
-        spawnElapsedTime = 0f;
-        nextSpawn = Random.Range(minTimeToSpawn, maxTimeToSpawn);
-        spawnerPosition = GameObject.Find("Spawner").transform.position;
+        AudioMixerController.Instance.ChangeClip("minigame");
         InitializeSeats();
         InitializeClientsByTable();
+        InitializeVars();
 
-        if (tutorialRead)
-            ActivateUI(true);
+        ActivateUI(tutorialRead);
     }
 
     public void Update()
@@ -161,14 +141,8 @@ public class MinigameController : MonoBehaviour
             if (currentTime >= minigameDuration)
             {
                 gameEnded = true;
-                // ActivateUI(false);
                 ShowScore();
             }
-        }
-        else if (!tutorialRead)
-        {
-            if (tutorialRead)
-                ActivateUI(true);
         }
     }
 
@@ -342,8 +316,6 @@ public class MinigameController : MonoBehaviour
             ClientController.Order order = clientController.GetOrder();
             string typeOfCoffee = order.typeOfCoffee;
             int numberOfFoods = order.numberOfFoods;
-            Debug.Log("type of coffee: " + typeOfCoffee);
-            Debug.Log("number of foods: " + numberOfFoods);
 
             if (typeOfCoffee != "none" && coffeesHeld > 0)
             {
@@ -398,20 +370,41 @@ public class MinigameController : MonoBehaviour
 
     private void InitializeSeats()
     {
+        freeSeats = new List<int>();
         for (int i = 1; i < 9; i++)
         {
-            // allSeats.Add(GameObject.Find("Seat" + i));
             freeSeats.Add(i);
         }
     }
 
     private void InitializeClientsByTable()
     {
+        clientsByTable = new Dictionary<string, List<GameObject>>();
         for (int i = 1; i <= 4; i++)
         {
             string key = "Table" + i;
             clientsByTable[key] = new List<GameObject>();
         }
+    }
+
+    private void InitializeVars()
+    {
+        score = 0;
+        cookiesHeld = 0;
+        coffeesHeld = 0;
+        itemsHeld = 0;
+        foodAvailable = 5;
+        coffeePrepared = false;
+        character = GameObject.Find("Player");
+        characterRenderer = character.GetComponent<SpriteRenderer>();
+        lastPositionName = "";
+        agent = character.GetComponent<NavMeshAgent>();
+        agent.updateRotation = false;
+        agent.updateUpAxis = false;
+        spawnElapsedTime = 0f;
+        nextSpawn = Random.Range(minTimeToSpawn, maxTimeToSpawn);
+        spawnerPosition = GameObject.Find("Spawner").transform.position;
+        tutorialRead = FlagsManager.Instance.GetCurrentValue(Utils.Flags.TUTORIAL_READ);
     }
 
     private void AddScore(float patience)
@@ -452,5 +445,11 @@ public class MinigameController : MonoBehaviour
                 break;
             }
         }
+    }
+
+    public void TutorialRead()
+    {
+        tutorialRead = true;
+        ActivateUI(tutorialRead);
     }
 }
