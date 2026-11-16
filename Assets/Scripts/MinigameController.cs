@@ -63,11 +63,11 @@ public class MinigameController : MonoBehaviour
     [SerializeField]
     private TMP_Text finalScoreText;
 
-    public GameObject[] cruasanes;
+    public GameObject[] croissants;
     public GameObject coffee;
 
     [SerializeField]
-    private List<SpriteRenderer> bandejas;
+    private List<SpriteRenderer> trays;
 
     [SerializeField]
     private Sprite croisantSprite;
@@ -126,7 +126,7 @@ public class MinigameController : MonoBehaviour
                 prepareFoodInterval += Time.deltaTime;
                 if (prepareFoodInterval >= 5.0f)
                 {
-                    cruasanes[foodAvailable].SetActive(true);
+                    croissants[foodAvailable].SetActive(true);
                     foodAvailable++;
                     UpdateFoodText();
                     prepareFoodInterval -= 5.0f;
@@ -242,7 +242,7 @@ public class MinigameController : MonoBehaviour
             coffee.SetActive(false);
             coffeesHeld++;
             itemsHeld++;
-            UpdateBandeja("coffee", true);
+            UpdateTray("coffee", true);
             coffeePrepared = false;
         }
         else if (!coffeePrepared)
@@ -255,10 +255,10 @@ public class MinigameController : MonoBehaviour
     {
         if (foodAvailable > 0 && itemsHeld < 3)
         {
-            cruasanes[foodAvailable - 1].SetActive(false);
+            croissants[foodAvailable - 1].SetActive(false);
             cookiesHeld++;
             itemsHeld++;
-            UpdateBandeja("croisant", true);
+            UpdateTray("croisant", true);
             foodAvailable--;
             Debug.Log("I have " + cookiesHeld + " croissants, " + foodAvailable + " left.");
             UpdateFoodText();
@@ -294,7 +294,7 @@ public class MinigameController : MonoBehaviour
 
     public void SetTable(GameObject client, int tableNumber)
     {
-        string tableKey = "Table" + tableNumber;
+        string tableKey = "Table" + tableNumber + "Position";
         Debug.Log("key: " + tableKey);
 
         if (clientsByTable.ContainsKey(tableKey))
@@ -309,7 +309,7 @@ public class MinigameController : MonoBehaviour
 
     private void CheckOrder()
     {
-        List<GameObject> clients = new List<GameObject>(clientsByTable[lastPositionName]);
+        List<GameObject> clients = clientsByTable[lastPositionName];
         foreach (GameObject client in clients)
         {
             ClientController clientController = client.GetComponent<ClientController>();
@@ -321,7 +321,7 @@ public class MinigameController : MonoBehaviour
             {
                 coffeesHeld--;
                 itemsHeld--;
-                UpdateBandeja("coffee", false);
+                UpdateTray("coffee", false);
                 order.coffeeServed = true;
             }
 
@@ -334,7 +334,7 @@ public class MinigameController : MonoBehaviour
                     numberOfFoods -= used;
                     cookiesHeld -= used;
                     itemsHeld -= used;
-                    UpdateBandeja("croisant", false);
+                    UpdateTray("croisant", false);
                     if (numberOfFoods <= 0)
                     {
                         order.foodServed = true;
@@ -425,23 +425,23 @@ public class MinigameController : MonoBehaviour
         UpdateScoreText();
     }
 
-    private void UpdateBandeja(string item, bool addItem)
+    private void UpdateTray(string item, bool addItem)
     {
         Sprite usedSprite = item == "coffee" ? coffeeSprite : croisantSprite;
         Debug.Log("usedSprite: " + usedSprite);
         Debug.Log("need to add " + addItem);
-        foreach (SpriteRenderer bandeja in bandejas)
+        foreach (SpriteRenderer tray in trays)
         {
-            Debug.Log("bandeja enabled? " + bandeja.enabled);
-            if (addItem && !bandeja.enabled)
+            Debug.Log("tray enabled? " + tray.enabled);
+            if (addItem && !tray.enabled)
             {
-                bandeja.sprite = usedSprite;
-                bandeja.enabled = true;
+                tray.sprite = usedSprite;
+                tray.enabled = true;
                 break;
             }
-            else if (!addItem && bandeja.enabled && bandeja.sprite == usedSprite)
+            else if (!addItem && tray.enabled && tray.sprite == usedSprite)
             {
-                bandeja.enabled = false;
+                tray.enabled = false;
                 break;
             }
         }

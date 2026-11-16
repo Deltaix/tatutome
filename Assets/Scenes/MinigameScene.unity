@@ -1610,7 +1610,7 @@ GameObject:
   - component: {fileID: 424743200}
   - component: {fileID: 424743201}
   m_Layer: 7
-  m_Name: Bandeja3
+  m_Name: Tray3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2347,7 +2347,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: fdafdasf
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -4725,7 +4725,7 @@ GameObject:
   - component: {fileID: 1050212219}
   - component: {fileID: 1050212220}
   m_Layer: 7
-  m_Name: Bandeja2
+  m_Name: Tray2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5305,14 +5305,14 @@ MonoBehaviour:
   canvasGroup: {fileID: 1041756550}
   scoreCanvasGroup: {fileID: 830145053}
   finalScoreText: {fileID: 1400716660}
-  cruasanes:
+  croissants:
   - {fileID: 1834497247}
   - {fileID: 1702058935}
   - {fileID: 130931377}
   - {fileID: 941150938}
   - {fileID: 388231174}
   coffee: {fileID: 910027253}
-  bandejas:
+  trays:
   - {fileID: 1455991930}
   - {fileID: 1050212220}
   - {fileID: 424743201}
@@ -6129,7 +6129,7 @@ GameObject:
   - component: {fileID: 1455991929}
   - component: {fileID: 1455991930}
   m_Layer: 7
-  m_Name: Bandeja1
+  m_Name: Tray1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
