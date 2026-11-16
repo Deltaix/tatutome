@@ -309,55 +309,58 @@ public class MinigameController : MonoBehaviour
 
     private void CheckOrder()
     {
-        List<GameObject> clients = clientsByTable[lastPositionName];
-        foreach (GameObject client in clients)
+        if (clientsByTable.ContainsKey(lastPositionName))
         {
-            ClientController clientController = client.GetComponent<ClientController>();
-            ClientController.Order order = clientController.GetOrder();
-            string typeOfCoffee = order.typeOfCoffee;
-            int numberOfFoods = order.numberOfFoods;
-
-            if (typeOfCoffee != "none" && coffeesHeld > 0)
+            List<GameObject> clients = clientsByTable[lastPositionName];
+            foreach (GameObject client in clients)
             {
-                coffeesHeld--;
-                itemsHeld--;
-                UpdateTray("coffee", false);
-                order.coffeeServed = true;
-            }
+                ClientController clientController = client.GetComponent<ClientController>();
+                ClientController.Order order = clientController.GetOrder();
+                string typeOfCoffee = order.typeOfCoffee;
+                int numberOfFoods = order.numberOfFoods;
 
-            if (numberOfFoods > 0)
-            {
-                if (cookiesHeld > 0)
+                if (typeOfCoffee != "none" && coffeesHeld > 0)
                 {
-                    int used = Math.Min(numberOfFoods, cookiesHeld);
+                    coffeesHeld--;
+                    itemsHeld--;
+                    UpdateTray("coffee", false);
+                    order.coffeeServed = true;
+                }
 
-                    numberOfFoods -= used;
-                    cookiesHeld -= used;
-                    itemsHeld -= used;
-                    UpdateTray("croisant", false);
-                    if (numberOfFoods <= 0)
+                if (numberOfFoods > 0)
+                {
+                    if (cookiesHeld > 0)
                     {
-                        order.foodServed = true;
+                        int used = Math.Min(numberOfFoods, cookiesHeld);
+
+                        numberOfFoods -= used;
+                        cookiesHeld -= used;
+                        itemsHeld -= used;
+                        UpdateTray("croisant", false);
+                        if (numberOfFoods <= 0)
+                        {
+                            order.foodServed = true;
+                        }
                     }
                 }
-            }
-            else
-            {
-                order.foodServed = true;
-            }
+                else
+                {
+                    order.foodServed = true;
+                }
 
-            if (order.coffeeServed && order.foodServed)
-            {
-                Debug.Log("order completed!");
-                AddScore(clientController.GetPatience());
-                StartCoroutine(clientController.Leave());
+                if (order.coffeeServed && order.foodServed)
+                {
+                    Debug.Log("order completed!");
+                    AddScore(clientController.GetPatience());
+                    StartCoroutine(clientController.Leave());
+                }
+                else
+                {
+                    string coffeeWaiting = order.coffeeServed ? "" : " and a coffee";
+                    Debug.Log("still waiting for " + numberOfFoods + " foods" + coffeeWaiting);
+                }
+                Debug.Log("I now have " + cookiesHeld + " cookies and " + coffeesHeld);
             }
-            else
-            {
-                string coffeeWaiting = order.coffeeServed ? "" : " and a coffee";
-                Debug.Log("still waiting for " + numberOfFoods + " foods" + coffeeWaiting);
-            }
-            Debug.Log("I now have " + cookiesHeld + " cookies and " + coffeesHeld);
         }
     }
 

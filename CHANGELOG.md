@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed a visual bug where UI was appearing sooner than expected.
 - Fixed a minor bug where the "Day/Time" corner was taking more time to appear than expected.
 - Now the minigame sprites properly render when passing through another one, instead of passing just "over" or "under".
+- Fixed a breaking bug that stopped the minigame if you went up to an empty table.
 
 ## Previous Releases
 
