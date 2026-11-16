@@ -164,7 +164,7 @@ public class MinigameController : MonoBehaviour
     {
         targetPositionName = target.name;
         MoveCharacterTo(target.position);
-        if (lastPositionName == "Coffee")
+        if (lastPositionName == "CoffeePosition")
         {
             GetCoffee();
         }
@@ -174,7 +174,7 @@ public class MinigameController : MonoBehaviour
     {
         targetPositionName = target.name;
         MoveCharacterTo(target.position);
-        if (lastPositionName == "Food")
+        if (lastPositionName == "FoodPosition")
         {
             GetCookie();
         }
@@ -195,11 +195,11 @@ public class MinigameController : MonoBehaviour
         if (position == targetPositionName || position == "")
         {
             lastPositionName = position;
-            if (position == "Food")
+            if (position == "FoodPosition")
             {
                 GetCookie();
             }
-            else if (position == "Coffee")
+            else if (position == "CoffeePosition")
             {
                 GetCoffee();
             }
