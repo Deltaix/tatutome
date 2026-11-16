@@ -152,6 +152,7 @@ public class MinigameController : MonoBehaviour
         scoreCanvasGroup.alpha = 1;
         scoreCanvasGroup.interactable = true;
         scoreCanvasGroup.blocksRaycasts = true;
+        UIManager.Instance.SetTextCanvasBlocking(true);
     }
 
     public void OnScoreClick()
@@ -453,6 +454,7 @@ public class MinigameController : MonoBehaviour
     public void TutorialRead()
     {
         tutorialRead = true;
+        UIManager.Instance.SetTextCanvasBlocking(!tutorialRead);
         ActivateUI(tutorialRead);
     }
 }

@@ -549,7 +549,7 @@ public class UIManager : MonoBehaviour
         complementaryUI.blocksRaycasts = shown;
     }
 
-    private void SetTextCanvasBlocking(bool shown)
+    public void SetTextCanvasBlocking(bool shown)
     {
         textCanvas.blocksRaycasts = shown;
     }
