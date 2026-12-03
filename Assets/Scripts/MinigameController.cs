@@ -89,17 +89,8 @@ public class MinigameController : MonoBehaviour
 
     public void Update()
     {
-        if (agent != null && characterRenderer != null)
-        {
-            if (agent.velocity.x > 0.1f)
-            {
-                character.transform.localScale = new Vector3(-40f, 40f, 40f);
-            }
-            else if (agent.velocity.x < -0.1f)
-            {
-                character.transform.localScale = new Vector3(40f, 40f, 40f);
-            }
-        }
+        characterRenderer.flipX = agent.velocity.x > 0.1f;
+
         if (tutorialRead && !gameEnded)
         {
             if (currentClients < maxClients)
@@ -149,7 +140,6 @@ public class MinigameController : MonoBehaviour
     public void ShowScore()
     {
         finalScoreText.text = finalScoreText.text + "\n" + score;
-        scoreCanvasGroup.alpha = 1;
         scoreCanvasGroup.interactable = true;
         scoreCanvasGroup.blocksRaycasts = true;
         UIManager.Instance.SetTextCanvasBlocking(true);
@@ -162,6 +152,7 @@ public class MinigameController : MonoBehaviour
 
     public void OnCoffeeClick(Transform target)
     {
+        Debug.Log("coffee clicked");
         targetPositionName = target.name;
         MoveCharacterTo(target.position);
         if (lastPositionName == "CoffeePosition")
@@ -172,6 +163,7 @@ public class MinigameController : MonoBehaviour
 
     public void OnCookieClick(Transform target)
     {
+        Debug.Log("croissant clicked");
         targetPositionName = target.name;
         MoveCharacterTo(target.position);
         if (lastPositionName == "FoodPosition")
@@ -275,7 +267,7 @@ public class MinigameController : MonoBehaviour
 
     private void UpdateCoffeeText(string newText)
     {
-        GameObject.Find("CoffeeButton").GetComponentInChildren<TMP_Text>().text = newText;
+        GameObject.Find("CoffeeText").GetComponentInChildren<TMP_Text>().text = newText;
     }
 
     private void UpdateScoreText()
@@ -409,6 +401,8 @@ public class MinigameController : MonoBehaviour
         nextSpawn = Random.Range(minTimeToSpawn, maxTimeToSpawn);
         spawnerPosition = GameObject.Find("Spawner").transform.position;
         tutorialRead = FlagsManager.Instance.GetCurrentValue(Utils.Flags.TUTORIAL_READ);
+        scoreCanvasGroup.interactable = false;
+        scoreCanvasGroup.blocksRaycasts = false;
     }
 
     private void AddScore(float patience)
