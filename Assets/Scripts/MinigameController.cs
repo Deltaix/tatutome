@@ -89,7 +89,14 @@ public class MinigameController : MonoBehaviour
 
     public void Update()
     {
-        characterRenderer.flipX = agent.velocity.x > 0.1f;
+        if (agent.velocity.x > 0.1f)
+        {
+            characterRenderer.flipX = true;
+        }
+        else if (agent.velocity.x < -0.1f)
+        {
+            characterRenderer.flipX = false;
+        }
 
         if (tutorialRead && !gameEnded)
         {
@@ -119,7 +126,7 @@ public class MinigameController : MonoBehaviour
                 {
                     croissants[foodAvailable].SetActive(true);
                     foodAvailable++;
-                    UpdateFoodText();
+                    // UpdateFoodText();
                     prepareFoodInterval -= 5.0f;
                 }
             }
@@ -254,7 +261,7 @@ public class MinigameController : MonoBehaviour
             UpdateTray("croisant", true);
             foodAvailable--;
             Debug.Log("I have " + cookiesHeld + " croissants, " + foodAvailable + " left.");
-            UpdateFoodText();
+            // UpdateFoodText();
         }
     }
 
